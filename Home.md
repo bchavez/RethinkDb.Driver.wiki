@@ -1,9 +1,11 @@
-Welcome to the RethinkDb.Driver wiki!
-Documentation
+**RethinkDb.Driver** is a ReQL driver for [RethinkDB](http://rethinkdb.com/). This driver is modeled closely after the official **Java** driver.
 
+This C# strives for 100% API compatibility and ReQL completeness.
 
-Driver Development
-* Building
+### Documentation
+
+### Driver Development
+* [Building](
 * Unit Tests
 * Protocol Debugging
 
