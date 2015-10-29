@@ -19,7 +19,7 @@ You should be able to follow any examples found in the official [ReQL documentat
 
 In the meantime, the ReQL **JavaScript** API documentation can suffice. However, there are some known deviations between the official **Java** API and **JavaScript** APIs. For example, specifying optional arguments:
 
-##### Optional arguments with getAll()
+##### Example Query with Optional Arguments
 ```javascript
 r.table('marvel').getAll('man_of_steel', {index:'code_name'}).run(conn, callback)
 ```
