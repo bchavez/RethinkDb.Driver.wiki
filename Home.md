@@ -15,8 +15,30 @@ dnu restore --fallbacksource https://www.myget.org/F/aspnetvnext/api/v2/
 
 ### Documentation
 
+#### Documentation
+You should be able to follow any examples found in the official [ReQL documentation](http://www.rethinkdb.com/api/javascript/) for the ***Java*** driver. However, the official **Java** driver documentation is *unavailable* at the time of this writing. 
+
+In the meantime, the ReQL **JavaScript** API documentation can suffice. However, there are some known deviations between the official **Java** API and **JavaScript** APIs. For example, specifying optional arguments:
+
+##### Optional arguments with getAll()
+```javascript
+r.table('marvel').getAll('man_of_steel', {index:'code_name'}).run(conn, callback)
+```
+The **Java** driver (and **C#** driver supports) the use of `.optArg()` method calls to specify optional arguments. The equivalent query in **Java** (and **C#**) is shown below:
+```csharp
+Cursor<Foo> foo = r.db(DbName).table("marvel")
+                   .getAll("man_of_steel")
+                       .optArg("index", "code_name")
+                   .run<Foo>(conn);
+```
+The **C#** driver also supports anonymous typed optional arguments. ReQL expressions in other drivers usually specify optional arguments last. The following syntax follows this convention via indexers. The equivalent query above can also be written as:
+```csharp
+Cursor<Foo> foo = r.db(DbName).table("marvel")
+                   .getAll("man_of_steel")[new {index="code_name"}]
+                   .run<Foo>(conn);
+```
+
 ### Driver Development
 * [Getting Started](https://github.com/bchavez/RethinkDb.Driver/wiki/Getting-Started)
 * [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Unit-Tests)
 * [Protocol Debugging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
-
