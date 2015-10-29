@@ -40,6 +40,7 @@ Cursor<Foo> foo = r.db(DbName).table("marvel")
 
 ### Driver Development
 If you're interested in making a contribution or want to build the driver manually, these pages will be helpful.
+* [Contributing](https://github.com/bchavez/RethinkDb.Driver/blob/master/CONTRIBUTING.md)
 * [Getting Started](https://github.com/bchavez/RethinkDb.Driver/wiki/Getting-Started)
 * [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Unit-Tests)
 * [Protocol Debugging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
