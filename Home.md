@@ -2,6 +2,13 @@
 
 This C# driver strives for 100% API compatibility and ReQL completeness.
 
+### Getting Started
+**NuGet Package [RethinkDb.Driver](https://www.nuget.org/packages/RethinkDb.Driver/)**
+
+```
+Install-Package RethinkDb.Driver -Pre
+```
+
 ### Documentation
 
 ### Driver Development
