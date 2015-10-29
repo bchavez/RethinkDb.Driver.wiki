@@ -8,6 +8,10 @@ This C# driver strives for 100% API compatibility and ReQL completeness.
 ```
 Install-Package RethinkDb.Driver -Pre
 ```
+If you're using **CoreCLR**, you may need to manually restore  `Microsoft.Extensions.Logging` references from:
+```
+dnu restore --fallbacksource https://www.myget.org/F/aspnetvnext/api/v2/
+```
 
 ### Documentation
 
