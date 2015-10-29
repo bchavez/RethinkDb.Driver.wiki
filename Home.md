@@ -21,7 +21,8 @@ In the meantime, the ReQL **JavaScript** API documentation can suffice. However,
 
 ##### Example Query with Optional Arguments
 ```javascript
-r.table('marvel').getAll('man_of_steel', {index:'code_name'}).run(conn, callback)
+r.table('marvel').getAll('man_of_steel', {index:'code_name'})
+                 .run(conn, callback)
 ```
 The **Java** driver (and **C#** driver supports) the use of `.optArg()` method calls to specify optional arguments. The equivalent query in **Java** (and **C#**) is shown below:
 ```csharp
