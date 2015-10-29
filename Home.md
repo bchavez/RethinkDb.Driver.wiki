@@ -6,6 +6,6 @@ This C# strives for 100% API compatibility and ReQL completeness.
 
 ### Driver Development
 * [Building](https://github.com/bchavez/RethinkDb.Driver/wiki/Building)
-* [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Home)
-* Protocol Debugging
+* [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Unit-Tests)
+* [Protocol Debugging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
 
