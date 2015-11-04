@@ -8,12 +8,14 @@ The **C#** driver offers additional features language syntax that goes beyond th
 
 **Java** and **C#**
 ```
-r.table("marvel").getAll("man_of_steel").optArg("index", "code_name").run(conn);
+r.table("marvel").getAll("man_of_steel").optArg("index", "code_name")
+                 .run(conn);
 ```
 
 Additionally, **C#** supports indexer operator override allows passing in an anonymous type.
 ```
-r.table("marvel").getAll("man_of_steel")[new {index="code_name"}].run(conn);
+r.table("marvel").getAll("man_of_steel")[new {index="code_name"}]
+                 .run(conn);
 ```
 
 ----
