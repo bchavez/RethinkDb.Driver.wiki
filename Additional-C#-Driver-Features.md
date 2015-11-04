@@ -68,7 +68,10 @@ new Foobar {id = "a", Baz = 4, Qux = 4}
 var result = r.table("foobar").get("a")["Baz"].run(conn); //result is 4 of type dynamic
 
 // Give the compiler and runtime more type information by specific run<T>()
-long result = r.table("foobar").get("a")["Baz"].run(conn); //result is 4 of type long
-int  result = r.table("foobar").get("a")["Baz"].run<int>(conn); //result is 4 of type int
+/* result is 4 of type long */
+long result = r.table("foobar").get("a")["Baz"].run(conn);
+
+/* result is 4 of type int */
+int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 ```
 *Notice* the result declarations `long` and `int` and their respective `run` calls. 
