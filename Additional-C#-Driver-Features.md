@@ -50,8 +50,9 @@ new Foobar {id = "c", Baz = 3, Qux = 3}
 
 var exprA = r.table("foobar").get("a")["Baz"]; // 1
 var exprB = r.table("foobar").get("b")["Qux"]; // 2
-int add = (exprA + exprB + 1).run<int>(conn); // Executes everything between ()  on the server
-                                              // and returns result 4.
+int add = (exprA + exprB + 1).run<int>(conn);
+// Executes everything between ( )  on the server
+// and returns result 4.
 ```
 The last line, `(exprA + exprB + 1)`, is all converted into an AST and sent to the server for evaluation. The `+ 1)` is not evaluated on the client. Here's what happens:
 
