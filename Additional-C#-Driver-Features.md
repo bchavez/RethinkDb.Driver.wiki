@@ -51,10 +51,10 @@ new Foobar {id = "c", Baz = 3, Qux = 3}
 var exprA = r.table("foobar").get("a")["Baz"]; // 1
 var exprB = r.table("foobar").get("b")["Qux"]; // 2
 int add = (exprA + exprB + 1).run<int>(conn);
-// Executes everything between ( )  on the server
+// Executes everything between ( ) on the server
 // and returns result 4.
 ```
-The last line, `(exprA + exprB + 1)`, is all converted into an AST and sent to the server for evaluation. The `+ 1)` is not evaluated on the client. Here's what happens:
+The last line, `(exprA + exprB + 1)` converted into an AST and sent to the server for evaluation *including* the `+ 1)` part. The `+ 1)` is not evaluated on the client. Here's what happens:
 
 The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator override for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int to ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.add(exprB).add(1)`. Beautiful. :heart: 
 
