@@ -1,0 +1,70 @@
+In general, the **C#** driver and **Java** driver are both API compatible. You should be able to follow the **Java** documentation without much trouble.
+
+The **C#** driver offers additional features language syntax that goes beyond the original **Java** driver. The additional language features will be highlighted here.
+
+----
+
+### Optional Arguments
+
+**Java** and **C#**
+```
+r.table("marvel").getAll("man_of_steel").optArg("index", "code_name").run(conn);
+```
+
+Additionally, **C#** supports indexer operator override allows passing in an anonymous type.
+```
+r.table("marvel").getAll("man_of_steel")[new {index="code_name"}].run(conn);
+```
+
+----
+
+### GetField
+
+**Java**, **Python**, **JavaScript** and **C#**
+```
+r.table("marvel").get("12345")["field"]["subfield"] // Python
+r.table("marvel").get("12345")("field")("subfield") // JavaScript
+r.table("marvel").get("12345").getField("field").getField("subfield") //Java
+r.table("marvel").get("12345").getField("field").getField("subfield") // C#
+```
+
+Additionally, **C#** supports indexer overrides:
+```
+r.table("marvel").get("12345")["field"]["subfield"] // C# similar to Python syntax
+```
+
+----
+
+### Implicit Conversion Overrides
+
+The following is only possible with **C#**
+
+```
+//Objects inside Foobar table:
+new Foobar {id = "a", Baz = 1, Qux = 1}
+new Foobar {id = "b", Baz = 2, Qux = 2}
+new Foobar {id = "c", Baz = 3, Qux = 3}
+
+var exprA = r.table("foobar").get("a")["Baz"]; // 1
+var exprB = r.table("foobar").get("b")["Qux"]; // 2
+int add = (exprA + exprB + 1).run<int>(conn); // Executes everything between ()  on the server
+                                              // and returns result 4.
+```
+The last line, `(exprA + exprB + 1)`, is all converted into an AST and sent to the server for evaluation. The `+ 1)` is not evaluated on the client. Here's what happens:
+
+The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator override for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int to ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.add(exprB).add(1)`. Beautiful. :heart: 
+
+### Dynamic Language Runtime (DLR) Integration
+The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of the results. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into the specified requested type.
+
+```
+new Foobar {id = "a", Baz = 4, Qux = 4}
+
+// DLR dynamic
+var result = r.table("foobar").get("a")["Baz"].run(conn); //result is 4 of type dynamic
+
+// Give the compiler and runtime more type information by specific run<T>()
+long result = r.table("foobar").get("a")["Baz"].run(conn); //result is 4 of type long
+int  result = r.table("foobar").get("a")["Baz"].run<int>(conn); //result is 4 of type int
+```
+*Notice* the result declarations `long` and `int` and their respective `run` calls. 
