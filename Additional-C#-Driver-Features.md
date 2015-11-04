@@ -90,7 +90,7 @@ Cursor<int> result = r.range(1,4).run<int>();
 ```
 *Notice* the DLR magic here, `run<int>` returns `Cursor<int>` not `int`, because the RethinkDB server query response is a `SEQUENCE`.
 
-There is a slight performance cost to `run<T>` since it invokes the DLR. So, as a best practice, if you know your query returns a cursor, you can run `.runCursor<T>()` which bypasses the DLR executing only within the CLR type system to return a `Cursor<T>`.
+There is a slight performance cost to `run<T>` since it invokes the DLR. As a best practice, if you know your query returns a cursor sequence, you can run `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` as any normal CLR method call.
 
 ```
 Cursor<int> result = r.range(1,4).runCursor<int>(conn);
