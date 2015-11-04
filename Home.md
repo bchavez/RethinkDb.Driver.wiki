@@ -17,7 +17,7 @@ dnu restore --fallbacksource https://www.myget.org/F/aspnetvnext/api/v2/
 
 You should be able to follow any examples found in the official [ReQL documentation](http://www.rethinkdb.com/api/javascript/) for the ***Java*** driver. However, the official **Java** driver documentation is *unavailable* at the time of this writing. In the meantime, the ReQL **JavaScript** API documentation can suffice.
 
-The **C#** driver supports additional integrated language features that are [documented here](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features).
+The **C#** driver supports additional integrated language features such as anonymous type arguments. The full documentation can be found [here](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features).
 
 #### Poco Support
 This C# driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. If you have very unique POCO serialization requirements, you can override the default `PocoConverter` method.
