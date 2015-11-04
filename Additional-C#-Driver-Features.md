@@ -53,7 +53,7 @@ var exprB = r.table("foobar").get("b")["Qux"]; // 2
 
 int add = (exprA + exprB + 1).run<int>(conn);
 
-// Executes everything between ( ) on the server
+// Everything between (...) executes on the server
 // and returns result 4.
 ```
 The last line, `(exprA + exprB + 1)` is converted into an AST and sent to the server for evaluation *including* the `+ 1)` part. The `+ 1)` is not evaluated on the client. Here's what happens:
