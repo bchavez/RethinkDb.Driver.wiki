@@ -75,7 +75,7 @@ var result = r.table("foobar").get("a")["Baz"].run(conn);
 /* long result is 4 of type long */
 long result = r.table("foobar").get("a")["Baz"].run(conn);
 
-// Give the compiler and runtime more type information by specific run<T>()
+// Give the compiler and run-time more type information with run<T>()
 /* int result is 4 of type int */
 int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 ```
