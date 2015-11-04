@@ -38,7 +38,7 @@ r.table("marvel").get("12345")["field"]["subfield"]
 
 ----
 
-### Implicit Conversion Overrides
+### Implicit Conversion Operator Overrides
 
 The following is only possible with **C#**
 
