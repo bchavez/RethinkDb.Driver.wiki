@@ -32,7 +32,8 @@ r.table("marvel").get("12345").getField("field").getField("subfield") // C#
 
 Additionally, **C#** supports indexer overrides:
 ```
-r.table("marvel").get("12345")["field"]["subfield"] // C# similar to Python syntax
+// C# similar to Python syntax
+r.table("marvel").get("12345")["field"]["subfield"]
 ```
 
 ----
