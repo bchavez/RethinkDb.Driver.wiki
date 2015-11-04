@@ -101,4 +101,4 @@ foreach(var i in result){
 */
 ```
 
-Happy ReQL-ing! :mag:
+Happy ReQL-ing! :rocket:
