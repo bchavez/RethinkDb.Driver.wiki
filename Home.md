@@ -17,18 +17,7 @@ dnu restore --fallbacksource https://www.myget.org/F/aspnetvnext/api/v2/
 
 You should be able to follow any examples found in the official [ReQL documentation](http://www.rethinkdb.com/api/javascript/) for the ***Java*** driver. However, the official **Java** driver documentation is *unavailable* at the time of this writing. In the meantime, the ReQL **JavaScript** API documentation can suffice.
 
-The **C#** driver supports additional integrated language features such as anonymous type arguments. The full documentation can be found [here](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features).
-
-#### Poco Support
-This C# driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. If you have very unique POCO serialization requirements, you can override the default `PocoConverter` method.
-
-```
-Converter.PocoConverter = (poco) =>
-      {
-         return JObject.FromObject(poco, /*with custom serialization*/);
-      }
-```
-Keep in mind, there are some native types that RethinkDB expects in a specific JSON format. Native ReQL types **time and dates** (`DateTime` and `DateTimeOffset`) need to be in a specific format in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `PocoConverter` is used; however, if you ***override*** the default `PocoConverter` you will need to ensure `DateTime` and `DateTimeOffset` and other ReQL native types get converted correctly.
+The **C#** driver supports additional integrated language features such as anonymous type arguments. The extended feature documentation can be found here [Extended Feature here](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features).
 
 ### Driver Development
 If you're interested in making a contribution or want to build the driver manually, these pages will be helpful.
