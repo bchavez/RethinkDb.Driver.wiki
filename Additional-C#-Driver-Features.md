@@ -50,7 +50,9 @@ new Foobar {id = "c", Baz = 3, Qux = 3}
 
 var exprA = r.table("foobar").get("a")["Baz"]; // 1
 var exprB = r.table("foobar").get("b")["Qux"]; // 2
+
 int add = (exprA + exprB + 1).run<int>(conn);
+
 // Executes everything between ( ) on the server
 // and returns result 4.
 ```
