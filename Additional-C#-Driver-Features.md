@@ -12,7 +12,7 @@ r.table("marvel").getAll("man_of_steel").optArg("index", "code_name")
                  .run(conn);
 ```
 
-Additionally, **C#** supports indexer operator override allows passing in an anonymous type.
+Additionally, **C#** supports indexer operator overloads that allows passing in an anonymous type for optional arguments.
 ```
 r.table("marvel").getAll("man_of_steel")[new {index="code_name"}]
                  .run(conn);
@@ -30,7 +30,7 @@ r.table("marvel").get("12345").getField("field").getField("subfield") //Java
 r.table("marvel").get("12345").getField("field").getField("subfield") // C#
 ```
 
-Additionally, **C#** supports `.getField()/.g()` indexer overrides:
+Additionally, **C#** supports `.getField()/.g()` via indexer overload:
 ```
 // C# similar to Python syntax
 r.table("marvel").get("12345")["field"]["subfield"]
@@ -38,7 +38,7 @@ r.table("marvel").get("12345")["field"]["subfield"]
 
 ----
 
-### Implicit Conversion Operator Overrides
+### Implicit Conversion Operator Overload
 
 The following is only possible with **C#**
 
@@ -54,14 +54,14 @@ int add = (exprA + exprB + 1).run<int>(conn);
 // Executes everything between ( ) on the server
 // and returns result 4.
 ```
-The last line, `(exprA + exprB + 1)` converted into an AST and sent to the server for evaluation *including* the `+ 1)` part. The `+ 1)` is not evaluated on the client. Here's what happens:
+The last line, `(exprA + exprB + 1)` is converted into an AST and sent to the server for evaluation *including* the `+ 1)` part. The `+ 1)` is not evaluated on the client. Here's what happens:
 
-The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator override for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int to ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.add(exprB).add(1)`. Beautiful. :heart: 
+The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator overload for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int to ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.add(exprB).add(1)`. Beautiful. :heart: 
 
 ----
 
 ### Dynamic Language Runtime (DLR) Integration
-The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of the returned results. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into the specified requested type.
+The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of the returned results. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into a specific requested type.
 
 ```
 new Foobar {id = "a", Baz = 4, Qux = 4}
@@ -70,27 +70,26 @@ new Foobar {id = "a", Baz = 4, Qux = 4}
 /* var result is 4 of type dynamic */
 var result = r.table("foobar").get("a")["Baz"].run(conn);
 
-// Give the compiler and runtime more type information by specific run<T>()
 /* long result is 4 of type long */
 long result = r.table("foobar").get("a")["Baz"].run(conn);
 
+// Give the compiler and runtime more type information by specific run<T>()
 /* int result is 4 of type int */
 int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 ```
-*Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls.
+*Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls. The underlying deserializer, `Newtonsoft.Json` determined the underlying type (without `T`) is a `long`. Given `T as int`, the deserializer can make a more specific deserialization of the result.
 
 ----
 
 ### `Cursor<T>` support
 
-If you're query returns a sequence, be sure to declare that you expect a cursor as a result of your query.
-
+If your query returns a sequence, be sure to declare that you expect a cursor as a result of your query. The following example shows how to expect a cursor:
 ```
 Cursor<int> result = r.range(1,4).run<int>();
 ```
-*Notice* the DLR magic here, `run<int>` returns `Cursor<int>` not `int`, because the RethinkDB server query response is a `SEQUENCE`.
+*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`, because the RethinkDB server query response is a `SEQUENCE`. It is the responsibility of the driver to return a cursor when the query result is a `SEQUENCE`. In the example above, `run<T>` specifies the cursor item type.
 
-There is a slight performance cost to `run<T>` since it invokes the DLR. As a best practice, if you know your query returns a cursor sequence, you can run `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` as any normal CLR method call.
+There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, if you expect your query to return a cursor sequence you should run `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
 
 ```
 Cursor<int> result = r.range(1,4).runCursor<int>(conn);
@@ -108,7 +107,7 @@ foreach(var i in result){
 ----
 
 ### Poco Support
-This C# driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. If you have very unique POCO serialization requirements, you can override the default `PocoConverter` method.
+This **C#** driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. If you have very unique POCO serialization requirements, you can override the default `PocoConverter` method.
 
 ```
 Converter.PocoConverter = (poco) =>
@@ -116,6 +115,6 @@ Converter.PocoConverter = (poco) =>
          return JObject.FromObject(poco, /*with custom serialization*/);
       }
 ```
-Keep in mind, there are some native types that RethinkDB expects in a specific JSON format. Native ReQL types like **time and dates** (`DateTime` and `DateTimeOffset`) need to be in a specific format in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `PocoConverter` is used; however, if you ***override*** the default `PocoConverter` you will need to ensure `DateTime` and `DateTimeOffset` and other ReQL native types get converted correctly.
+Keep in mind, there are some native types that RethinkDB expects in a specific JSON format. Native ReQL types like **time and dates** (`DateTime` and `DateTimeOffset`) need to be in a specific format in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `PocoConverter` is used; however, if you ***override*** the default `PocoConverter` you will need to ensure `DateTime` and `DateTimeOffset` and other ReQL native types are converted correctly.
 
 Happy ReQL-ing! :rocket:
