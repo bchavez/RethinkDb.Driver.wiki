@@ -89,7 +89,7 @@ Cursor<int> result = r.range(1,4).run<int>();
 There is a slight performance cost to `run<T>` since it invokes the DLR. So, as a best practice, if you know your query returns a cursor, you can run `.runCursor<T>()` which bypasses the DLR executing only within the CLR type system to return a `Cursor<T>`.
 
 ```
-Cursor<int> result = r.range(1,4).run<int>();
+Cursor<int> result = r.range(1,4).runCursor<int>(conn);
 
 foreach(var i in result){
    Console.WriteLine(i);
