@@ -61,7 +61,7 @@ The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (
 ----
 
 ### Dynamic Language Runtime (DLR) Integration
-The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of the results. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into the specified requested type.
+The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of the returned results. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into the specified requested type.
 
 ```
 new Foobar {id = "a", Baz = 4, Qux = 4}
