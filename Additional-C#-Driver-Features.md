@@ -65,13 +65,14 @@ The **Python**, **JavaScript**, and **Java** drivers all expect the developer to
 new Foobar {id = "a", Baz = 4, Qux = 4}
 
 // DLR dynamic
-var result = r.table("foobar").get("a")["Baz"].run(conn); //result is 4 of type dynamic
+/* var result is 4 of type dynamic */
+var result = r.table("foobar").get("a")["Baz"].run(conn);
 
 // Give the compiler and runtime more type information by specific run<T>()
-/* result is 4 of type long */
+/* long result is 4 of type long */
 long result = r.table("foobar").get("a")["Baz"].run(conn);
 
-/* result is 4 of type int */
+/* int result is 4 of type int */
 int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 ```
-*Notice* the result declarations `long` and `int` and their respective `run` calls. 
+*Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls. 
