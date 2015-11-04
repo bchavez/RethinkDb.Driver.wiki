@@ -89,7 +89,7 @@ If your query returns a sequence, be sure to declare that you expect a cursor as
 ```
 Cursor<int> result = r.range(1,4).run<int>();
 ```
-*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`, because the RethinkDB server query response is a `SEQUENCE`. It is the responsibility of the driver to return a cursor when the query result is a `SEQUENCE`. In the example above, `run<T>` specifies the cursor item type.
+*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`, because the server's response is a `SEQUENCE`. It is the responsibility of the driver to return a cursor when the query result is a `SEQUENCE`. In the example above, `run<T>` specifies the cursor item type.
 
 There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, if you expect your query to return a cursor sequence you should run `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
 
