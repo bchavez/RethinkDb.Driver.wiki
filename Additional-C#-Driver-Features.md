@@ -75,4 +75,30 @@ long result = r.table("foobar").get("a")["Baz"].run(conn);
 /* int result is 4 of type int */
 int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 ```
-*Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls. 
+*Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls.
+
+### `Cursor<T>` support
+
+If you're query returns a sequence, be sure to declare that you expect a cursor as a result of your query.
+
+```
+Cursor<int> result = r.range(1,4).run<int>();
+```
+*Notice* the DLR magic here, `run<int>` returns `Cursor<int>` not `int`, because the RethinkDB server query response is a `SEQUENCE`.
+
+There is a slight performance cost to `run<T>` since it invokes the DLR. So, as a best practice, if you know your query returns a cursor, you can run `.runCursor<T>()` which bypasses the DLR executing only within the CLR type system to return a `Cursor<T>`.
+
+```
+Cursor<int> result = r.range(1,4).run<int>();
+
+foreach(var i in result){
+   Console.WriteLine(i);
+}
+/* Output:
+1
+2
+3
+*/
+```
+
+Happy ReQL-ing! :mag:
