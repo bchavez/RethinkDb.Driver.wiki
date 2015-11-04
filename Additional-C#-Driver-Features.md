@@ -58,6 +58,8 @@ The last line, `(exprA + exprB + 1)` converted into an AST and sent to the serve
 
 The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator override for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int to ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.add(exprB).add(1)`. Beautiful. :heart: 
 
+----
+
 ### Dynamic Language Runtime (DLR) Integration
 The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of the results. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into the specified requested type.
 
@@ -76,6 +78,8 @@ long result = r.table("foobar").get("a")["Baz"].run(conn);
 int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 ```
 *Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls.
+
+----
 
 ### `Cursor<T>` support
 
@@ -100,5 +104,18 @@ foreach(var i in result){
 3
 */
 ```
+
+----
+
+### Poco Support
+This C# driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. If you have very unique POCO serialization requirements, you can override the default `PocoConverter` method.
+
+```
+Converter.PocoConverter = (poco) =>
+      {
+         return JObject.FromObject(poco, /*with custom serialization*/);
+      }
+```
+Keep in mind, there are some native types that RethinkDB expects in a specific JSON format. Native ReQL types **time and dates** (`DateTime` and `DateTimeOffset`) need to be in a specific format in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `PocoConverter` is used; however, if you ***override*** the default `PocoConverter` you will need to ensure `DateTime` and `DateTimeOffset` and other ReQL native types get converted correctly.
 
 Happy ReQL-ing! :rocket:
