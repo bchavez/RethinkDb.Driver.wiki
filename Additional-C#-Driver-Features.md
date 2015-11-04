@@ -1,6 +1,6 @@
 In general, the **C#** driver and **Java** driver are both API compatible. You should be able to follow the **Java** documentation without much trouble.
 
-The **C#** driver, however, offers additional language syntax that goes beyond the original **Java** driver. The additional language features will be highlighted here.
+The **C#** driver, however, offers additional language syntax that goes beyond the original **Java** driver. The additional language features are highlighted here.
 
 ----
 
