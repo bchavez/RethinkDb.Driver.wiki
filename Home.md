@@ -21,6 +21,7 @@ The **C#** driver supports additional integrated language ReQL features such as 
 
 * [Additional C# Driver Features](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features)
 * [Setting up Logging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
+* [Examples](https://github.com/bchavez/RethinkDb.Driver/blob/master/Source/RethinkDb.Driver.Tests/Examples.cs#L25)
 
 ### Driver Development
 If you're interested in making a contribution or want to build the driver manually, these pages will be helpful.
