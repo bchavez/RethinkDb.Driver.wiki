@@ -117,6 +117,6 @@ Converter.PocoConverter = (poco) =>
          return JObject.FromObject(poco, /*with custom serialization*/);
       }
 ```
-Keep in mind, there are some native types that RethinkDB expects in a specific JSON format. Native ReQL types like **time and dates** (`DateTime` and `DateTimeOffset`) need to be in a specific format in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `PocoConverter` is used; however, if you ***override*** the default `PocoConverter` you will need to ensure `DateTime` and `DateTimeOffset` and other ReQL native types are converted correctly.
+Keep in mind, there are some native types that RethinkDB expects in a specific JSON format. Native ReQL types like **time, dates, and binary** (`DateTime`, `DateTimeOffset`, `byte[]`) need to be in a specific format in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `PocoConverter` is used; however, if you ***override*** the default `PocoConverter` you will need to ensure `DateTime`, `DateTimeOffset`, `byte[]`, and other ReQL native types are converted correctly. `JsonConverter`s for these types are ready for you to use in `PocoConverter.TimeConverter` and `PocoConverter.TimeConverter`.
 
 Happy ReQL-ing! :rocket:
