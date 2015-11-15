@@ -46,7 +46,9 @@ r.expr(
 2. Select the RethinkDB **Data Explorer**. 
 3. Open up the Chrome developer console.
 4. Select the *Sources* tab, and press F8 to pause script execution.
-5. After the script pauses, type the following in the JavaScript console: `n.timers`. You'll get output similar to:
+5. After the script pauses, check your breakpoint is inside `cluster-min.js`.
+  * If your breakpoint is in another file, press F10 and skip over function calls until you're inside `cluster-min.js`.
+6. Once inside `clsuter-min.js` type the following in the JavaScript console: `n.timers`. You'll get output similar to:
 	* `Object {1: Object, 2: Object}`
 6. Next, disable the timers by typing:
 	* `driver.stop_timer(1)`
