@@ -1,6 +1,9 @@
 There are very few differences between the official **Java** and **C#** driver. Those differences are outlined here:
 
 #### API Surface
+
+----------
+
 ##### Raw Format Options
 The **Java** driver can accept ***format*** options in `runOpts` when calling `.run(conn, runOpts)`. The **Java** driver supports the following ***format*** options:
 
