@@ -10,7 +10,7 @@ The **Java** driver can accept ***format*** options in `runOpts` when calling `.
 
 The ***format*** options bypass the **Java** `Converter`'s `$reql_type$` **pseudo type** to **native type** conversion. For example, specifying `time_format: 'raw'` leaves `$reql_type$:TIME` JSON objects as is.
 
-To bypass the **C#** JSON serialization for access to raw `$reql_type$` **pseudo type**s, simply declare your expected types as `JObject`. For example, 
+To bypass the **C#** JSON deserialization converters and leave `$reql_type$` **pseudo type**s as is, simply declare your expected types as `JObject`. For example, 
 
 ```
 JObject result = r.now().run<JObject>(conn);
