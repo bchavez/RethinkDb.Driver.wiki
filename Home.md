@@ -20,6 +20,7 @@ You should be able to follow all the examples found in the official [ReQL docume
 The **C#** driver supports additional integrated language ReQL features such as anonymous type arguments. The documentation for the extended **C#** driver features can be [found here](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features).
 
 * [Query Examples](https://github.com/bchavez/RethinkDb.Driver/blob/master/Source/RethinkDb.Driver.Tests/Examples.cs#L25)
+* [Differences Between the C# and Java driver](https://github.com/bchavez/RethinkDb.Driver/wiki/Differences-Between-C%23-and-Java-driver)
 * [Additional C# Driver Features](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features)
 * [Setting up Logging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
 
