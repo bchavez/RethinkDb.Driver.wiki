@@ -1,0 +1,19 @@
+There are very few differences between the official **Java** and **C#** driver. Those differences are outlined here:
+
+#### API Surface
+##### Raw Format Options
+The **Java** driver can accept ***format*** options in `runOpts` that is part of a `.run(conn, runOpts)` call. The **Java** driver supports the following ***format*** options:
+
+  * `time_format: 'raw'`
+  * `binary_format: 'raw'`
+  * `group_format: 'raw'`
+
+The ***format*** options bypass the **Java** `Converter`'s `$reql_type$` **pseudo type** to **native type** conversion. For example, specifying `time_format: 'raw'` leaves `$reql_type$:TIME` JSON objects as is.
+
+To bypass the **C#** JSON serialization for access to raw `$reql_type$` **pseudo type**s, simply declare your expected types as `JObject`. For example, 
+
+```
+JObject result = r.now().run<JObject>(conn);
+result["$reql_type$"].ToString().Should().Be("TIME");
+```
+
