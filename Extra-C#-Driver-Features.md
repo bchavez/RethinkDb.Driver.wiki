@@ -137,7 +137,8 @@ var games = new[]
 List<TopPlayer> result =
     r.expr(games)
         .filter(g => g["points"].gt(9))
-        .map(g => new { PlayerId = g["id"] }) // Anonymous Type Projection
+        // Anonymous Type Projection Below
+        .map(g => new { PlayerId = g["id"] })
         .run<List<TopPlayer>>(conn);
 
 result.Dump();
