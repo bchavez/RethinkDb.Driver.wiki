@@ -20,7 +20,7 @@ r.table("marvel").getAll("man_of_steel")[new {index="code_name"}]
 
 ----
 
-### GetField
+### Bracket
 
 **Java**, **Python**, **JavaScript** and **C#**
 ```
@@ -30,7 +30,7 @@ r.table("marvel").get("12345").getField("field").getField("subfield") //Java
 r.table("marvel").get("12345").getField("field").getField("subfield") // C#
 ```
 
-Additionally, **C#** also supports `.getField()/.g()` via indexer overload:
+Additionally, **C#** also supports `.bracket()` via indexer overload:
 ```
 // C# similar to Python syntax
 r.table("marvel").get("12345")["field"]["subfield"]
