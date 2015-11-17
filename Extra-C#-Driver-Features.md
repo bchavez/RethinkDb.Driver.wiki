@@ -126,6 +126,11 @@ Keep in mind, there are some native types that RethinkDB expects in a specific J
 The following is only possible with **C#**
 
 ```
+public class TopPlayer
+{
+     public int PlayerId { get; set; }
+}
+
 var games = new[]
     {
         new Game {id = 2, player = "Bob", points = 15, type = "ranked"},
