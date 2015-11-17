@@ -12,7 +12,7 @@ r.table("marvel").getAll("man_of_steel").optArg("index", "code_name")
                  .run(conn);
 ```
 
-Additionally, **C#** supports indexer operator overloads that allows passing in an anonymous type for optional arguments.
+Additionally, the **C#** driver supports indexer operators which allows the use of anonymous type for optional arguments.
 ```
 r.table("marvel").getAll("man_of_steel")[new {index="code_name"}]
                  .run(conn);
@@ -30,35 +30,10 @@ r.table("marvel").get("12345").getField("field").getField("subfield") //Java
 r.table("marvel").get("12345").getField("field").getField("subfield") // C#
 ```
 
-Additionally, **C#** also supports `.bracket()` via indexer overload:
+Additionally, the **C#** driver also supports `.bracket()` via indexer operator:
 ```
-// C# similar to Python syntax
-r.table("marvel").get("12345")["field"]["subfield"]
+r.table("marvel").get("12345")["field"]["subfield"] // C#
 ```
-
-----
-
-### Implicit Conversion Operator Overload
-
-The following is only possible with **C#**
-
-```
-//Objects inside Foobar table:
-new Foobar {id = "a", Baz = 1, Qux = 1}
-new Foobar {id = "b", Baz = 2, Qux = 2}
-new Foobar {id = "c", Baz = 3, Qux = 3}
-
-var exprA = r.table("foobar").get("a")["Baz"]; // 1
-var exprB = r.table("foobar").get("b")["Qux"]; // 2
-
-int result = (exprA + exprB + 1).run<int>(conn);
-
-// Everything between (...) executes on the server
-// and returns result 4.
-```
-The last line, `(exprA + exprB + 1)` is converted into an AST and sent to the server for evaluation *including* the `+ 1)` part. The `+ 1)` is not evaluated on the client. Here's what happens:
-
-The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator overload for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int -> ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.add(exprB).add(new Datum(1))`. Beautiful. :heart: 
 
 ----
 
@@ -151,5 +126,30 @@ result.ShouldBeEquivalentTo(new[]
         new TopPlayer {PlayerId = 11}
     });
 ```
+
+----
+
+### Implicit Conversion Operator Overload
+
+The following is only possible with **C#**
+
+```
+//Objects inside Foobar table:
+new Foobar {id = "a", Baz = 1, Qux = 1}
+new Foobar {id = "b", Baz = 2, Qux = 2}
+new Foobar {id = "c", Baz = 3, Qux = 3}
+
+var exprA = r.table("foobar").get("a")["Baz"]; // 1
+var exprB = r.table("foobar").get("b")["Qux"]; // 2
+
+int result = (exprA + exprB + 1).run<int>(conn);
+
+// Everything between (...) executes on the server
+// and returns result 4.
+```
+The last line, `(exprA + exprB + 1)` is converted into an AST and sent to the server for evaluation *including* the `+ 1)` part. The `+ 1)` is not evaluated on the client. Here's what happens:
+
+The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator overload for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int -> ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.add(exprB).add(new Datum(1))`. Beautiful. :heart: 
+
 
 Happy ReQL-ing! :rocket:
