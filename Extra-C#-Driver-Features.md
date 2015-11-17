@@ -64,9 +64,9 @@ If your query returns a sequence (`query → stream`), be sure to declare that y
 ```
 Cursor<int> result = r.range(1,4).run<int>();
 ```
-*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`, because the server's response for the query above is a `SEQUENCE`. It is the responsibility of the driver to return a cursor when the query result is a `SEQUENCE`. In the example above, `run<T>` specifies the cursor item type.
+*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`. Since the server's response for the query above is a `SEQUENCE` (ie: `stream`), it is the responsibility of the driver to return a cursor. Also note, in the example above, `run<T>`, `T` specifies the cursor item type.
 
-There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, if you expect your query to return a cursor sequence you should run `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
+There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor sequence should use `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
 
 ```
 Cursor<int> result = r.range(1,4).runCursor<int>(conn);
