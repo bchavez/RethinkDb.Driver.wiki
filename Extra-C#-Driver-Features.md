@@ -119,4 +119,34 @@ Converter.PocoConverter = (poco) =>
 ```
 Keep in mind, there are some native types that RethinkDB expects in a specific JSON format. Native ReQL types like **time, dates, and binary** (`DateTime`, `DateTimeOffset`, `byte[]`) need to be in a specific format in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `PocoConverter` is used; however, if you ***override*** the default `PocoConverter` you will need to ensure `DateTime`, `DateTimeOffset`, `byte[]`, and other ReQL native types are converted correctly. `JsonConverter`s for these types are ready for you to use in `PocoConverter.TimeConverter` and `PocoConverter.BinaryConverter`.
 
+----
+
+### Anonymous Type `.map()` projection
+
+The following is only possible with **C#**
+
+```
+var games = new[]
+    {
+        new Game {id = 2, player = "Bob", points = 15, type = "ranked"},
+        new Game {id = 5, player = "Alice", points = 7, type = "free"},
+        new Game {id = 11, player = "Bob", points = 10, type = "free"},
+        new Game {id = 12, player = "Alice", points = 2, type = "free"},
+    };
+
+List<TopPlayer> result =
+    r.expr(games)
+        .filter(g => g["points"].gt(9))
+        .map(g => new { PlayerId = g["id"] }) // Anonymous Type Projection
+        .run<List<TopPlayer>>(conn);
+
+result.Dump();
+
+result.ShouldBeEquivalentTo(new[]
+    {
+        new TopPlayer {PlayerId = 2},
+        new TopPlayer {PlayerId = 11}
+    });
+```
+
 Happy ReQL-ing! :rocket:
