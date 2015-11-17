@@ -1,4 +1,4 @@
-**RethinkDb.Driver** is a ReQL driver for [RethinkDB](http://rethinkdb.com/). This driver is closely ported from the official **Java** driver. Architecturally, both the **Java** driver and **C#** driver are very similar. This **C#** driver has some extra language features that add some expressiveness over the **Java** driver (such as anonymous type optional arguments). 
+**RethinkDb.Driver** is a ReQL driver for [RethinkDB](http://rethinkdb.com/). This driver is closely ported from the official **Java** driver. Architecturally, both the **Java** driver and **C#** driver are very similar. This **C#** driver has some extra language features that adds some expressiveness over the **Java** driver (such as anonymous type optional arguments). 
 
 This driver also aims for 100% API compatibility and ReQL completeness with the official drivers. This driver is generally considered a super-set of features of the official **Java** driver.
 
