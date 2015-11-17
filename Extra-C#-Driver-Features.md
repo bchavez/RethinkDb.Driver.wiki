@@ -38,7 +38,7 @@ r.table("marvel").get("12345")["field"]["subfield"] // C#
 ----
 
 ### Dynamic Language Runtime (DLR) Integration
-The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of the returned results. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into a specific requested type.
+The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of a query result. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into a specific type.
 
 ```
 new Foobar {id = "a", Baz = 4, Qux = 4}
@@ -54,8 +54,32 @@ long result = r.table("foobar").get("a")["Baz"].run(conn);
 /* int result is 4 of type int */
 int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 ```
-*Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls. The underlying deserializer, `Newtonsoft.Json` determined the underlying type (without `T`) is a `long`. Given `T as int`, the deserializer can make a more specific deserialization of the result.
+*Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls. The underlying deserializer, `Newtonsoft.Json` determined the underlying type (without `T`) is a `long`. Given `T` as `int`, the deserializer can make a more specific deserialization of the result.
 
+----
+
+### `Cursor<T>` support
+
+If your query returns a sequence (`query → stream`), be sure to declare that you expect a cursor as a result of your query. The following example shows how to expect a cursor:
+```
+Cursor<int> result = r.range(1,4).run<int>();
+```
+*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`, because the server's response for the query above is a `SEQUENCE`. It is the responsibility of the driver to return a cursor when the query result is a `SEQUENCE`. In the example above, `run<T>` specifies the cursor item type.
+
+There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, if you expect your query to return a cursor sequence you should run `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
+
+```
+Cursor<int> result = r.range(1,4).runCursor<int>(conn);
+
+foreach(var i in result){
+   Console.WriteLine(i);
+}
+/* Output:
+1
+2
+3
+*/
+```
 
 ----
 
@@ -101,31 +125,6 @@ result.ShouldBeEquivalentTo(new[]
         new TopPlayer {PlayerId = 2},
         new TopPlayer {PlayerId = 11}
     });
-```
-
-----
-
-### `Cursor<T>` support
-
-If your query returns a sequence, be sure to declare that you expect a cursor as a result of your query. The following example shows how to expect a cursor:
-```
-Cursor<int> result = r.range(1,4).run<int>();
-```
-*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`, because the server's response for the query above is a `SEQUENCE`. It is the responsibility of the driver to return a cursor when the query result is a `SEQUENCE`. In the example above, `run<T>` specifies the cursor item type.
-
-There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, if you expect your query to return a cursor sequence you should run `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
-
-```
-Cursor<int> result = r.range(1,4).runCursor<int>(conn);
-
-foreach(var i in result){
-   Console.WriteLine(i);
-}
-/* Output:
-1
-2
-3
-*/
 ```
 
 ----
