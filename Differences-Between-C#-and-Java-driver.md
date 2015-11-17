@@ -15,3 +15,11 @@ To bypass the **C#** JSON deserialization converters and leave `$reql_type$` **p
 JObject result = r.now().run<JObject>(conn);
 result["$reql_type$"].ToString().Should().Be("TIME");
 ```
+
+-------
+
+#### Internal Architecture Differences
+
+This section mostly only pertains to *contributors* and *driver developers*.
+##### Serialization
+The only major difference between the **C#** and **Java** driver is the **serialization** and **deserialization** process. The **C#** driver uses an industry standard [**Newtonsoft Json.NET**](http://json.net/) library. The **C#** `Converter` class is mostly used as a configuration hub for **Newtonsoft** serializer as opposed to the **Java** `Converter` class which is directly involved in converting ReQL **pesudo types**.
