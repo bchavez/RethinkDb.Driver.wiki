@@ -8,3 +8,5 @@
 ### Driver Development
 * [Contributing](https://github.com/bchavez/RethinkDb.Driver/blob/master/CONTRIBUTING.md)
 * [Getting Started](https://github.com/bchavez/RethinkDb.Driver/wiki/Getting-Started)
+* [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Unit-Tests)
+* [Protocol Debugging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
