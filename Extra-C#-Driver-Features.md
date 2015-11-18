@@ -60,7 +60,7 @@ int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 
 ### `Cursor<T>` support
 
-When the result of a query is a `stream` (ie: `query → stream`) or `sequence`, be sure to declare that the expected result as a `Cursor<T>`. The following example below shows how to expect a cursor:
+When the result of a query is a `stream` (ie: `query → stream`), be sure to declare that the expected result as a `Cursor<T>`. The following example below shows how to expect a cursor:
 ```
 Cursor<int> result = r.range(1,4).run<int>();
 ```
