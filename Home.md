@@ -15,7 +15,7 @@ dnu restore --fallbacksource https://www.myget.org/F/aspnetvnext/api/v2/
 
 ### Documentation
 
-You should be able to follow all the examples found in the official [ReQL documentation](http://www.rethinkdb.com/api/javascript/) for the ***Java*** driver. However, the official **Java** driver documentation is *unavailable* at the time of this writing. In the meantime, the ReQL **JavaScript** API documentation can suffice.
+Developers can follow all the examples found in the official [ReQL documentation](http://www.rethinkdb.com/api/javascript/) for the ***Java*** driver. However, the official **Java** driver documentation is *unavailable* at the time of this writing. In the meantime, the ReQL **JavaScript** API documentation can suffice.
 
 The **C#** driver supports additional integrated language ReQL features such as anonymous type arguments. The documentation for the extended **C#** driver features can be [found here](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features).
 
