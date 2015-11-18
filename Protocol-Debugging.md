@@ -1,3 +1,4 @@
+### .NET Framework / Mono Logging
 Debugging the JSON protocol can be useful when debugging driver issues. This driver uses `Common.Logging` for the logging infrastructure. To enable driver protocol logging add the following to your **App.config** (or **Web.config**):
 
 ```
@@ -20,12 +21,25 @@ Debugging the JSON protocol can be useful when debugging driver issues. This dri
 
 Since we're using `Common.Logging` you can customize the log level and use log adapters for popular logging libraries like **NLog** or **log4net**.
 
-#### Log Levels
+##### Log Levels
  * `TRACE` - Logs the AST JSON sent to the server and the JSON response.
 
-If you're using **CoreCLR**, logging is handled by **[`Microsoft.Extensions.Logging`](https://github.com/aspnet/Logging)**.
+### CoreCLR Logging
 
-#### Query Debugging
+**CoreCLR** logging is handled by **[`Microsoft.Framework.Logging`](https://github.com/aspnet/Logging)**.
+
+Simply use the RethinkDB extension method to enable logging in your startup code:
+
+```
+loggerFactory.EnableRethinkDbLogging();
+```
+
+##### Log Levels
+ * `DEBUG` - Logs the AST JSON sent to the server and the JSON response.
+
+------
+
+### Query Debugging
 If you're concerned the a C# driver is sending an invalid AST query, you can compare C# AST query sent to the server with the official JavaScript driver in the RethinkDB web-admin console.
 
 There's two ways to find the JSON AST from the web-admin console:
