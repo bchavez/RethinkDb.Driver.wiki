@@ -84,8 +84,7 @@ foreach(var i in result){
 ----
 
 ### Poco Support
-This **C#** driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. If you have very unique POCO serialization requirements, you can override the default `Converter.Serializer` object used for serialization and deserialization.
-
+This **C#** driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. The default serializer can be overridden by replacing the `JsonSerializer` in the `Converter.Serializer` static property.
 ```
 RethinkDb.Driver.Net.Converter.Serializer = new JsonSerializer(/*custom*/);
 ```
