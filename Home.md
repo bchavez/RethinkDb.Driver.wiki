@@ -8,7 +8,7 @@ This driver also aims for 100% API compatibility and ReQL completeness with the 
 ```
 Install-Package RethinkDb.Driver -Pre
 ```
-While **CoreCLR** is still in beta, an additional restore fallback source is needed to restore `Microsoft.Extensions.Logging` reference:
+While **CoreCLR** is still in beta, an additional restore fallback source is needed to restore `Microsoft.Framework.Logging.Abstractions` reference:
 ```
 dnu restore --fallbacksource https://www.myget.org/F/aspnetvnext/api/v2/
 ```
