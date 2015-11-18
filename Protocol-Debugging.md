@@ -22,7 +22,6 @@ Since we're using `Common.Logging` you can customize the log level and use log a
 
 #### Log Levels
  * `TRACE` - Logs the AST JSON sent to the server and the JSON response.
- * `DEBUG` - Logs only JSON responses received from the server.
 
 If you're using **CoreCLR**, logging is handled by **[`Microsoft.Extensions.Logging`](https://github.com/aspnet/Logging)**.
 
