@@ -1,4 +1,4 @@
-In general, the **C#** driver and **Java** driver are both API compatible. You should be able to follow the **Java** documentation without much trouble.
+In general, the **C#** driver and **Java** driver are both API compatible. The **Java** documentation can be followed easily without much trouble.
 
 The **C#** driver, however, offers additional language syntax that goes beyond the original **Java** driver. The additional language features are highlighted here.
 
@@ -38,7 +38,7 @@ r.table("marvel").get("12345")["field"]["subfield"] // C#
 ----
 
 ### Dynamic Language Runtime (DLR) Integration
-The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of a query result. The **C#** driver follows a similar paradigm. However, if you supply additional generic type information, the DLR can use this information to perform a cast into a specific type.
+The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of a query result. The **C#** driver follows a similar paradigm. However, supplying additional generic type information can help the DLR to perform a cast into a specific type.
 
 ```
 new Foobar {id = "a", Baz = 4, Qux = 4}
@@ -60,13 +60,13 @@ int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 
 ### `Cursor<T>` support
 
-If your query returns a sequence (`query → stream`), be sure to declare that you expect a cursor as a result of your query. The following example shows how to expect a cursor:
+When the result of a query is a `stream` (ie: `query → stream`) or `sequence`, be sure to declare that the expected result as a `Cursor<T>`. The following example below shows how to expect a cursor:
 ```
 Cursor<int> result = r.range(1,4).run<int>();
 ```
-*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`. Since the server's response for the query above is a `SEQUENCE` (ie: `stream`), it is the responsibility of the driver to return a cursor. Also note, in the example above, `run<T>`, `T` specifies the cursor item type.
+*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`. Since the server's response for the query above is a `stream` it is the responsibility of the driver to return a cursor. Also note, in the example above, `run<T>` `T` specifies the cursor item type.
 
-There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor sequence should use `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
+There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor should use `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
 
 ```
 Cursor<int> result = r.range(1,4).runCursor<int>(conn);
