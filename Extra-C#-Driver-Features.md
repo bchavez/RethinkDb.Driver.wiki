@@ -12,7 +12,7 @@ r.table("marvel").getAll("man_of_steel").optArg("index", "code_name")
                  .run(conn);
 ```
 
-Additionally, the **C#** driver supports indexer operators which allows the use of anonymous type for optional arguments.
+Additionally, the **C#** driver supports indexer operators allowing the use of anonymous types as optional arguments.
 ```
 r.table("marvel").getAll("man_of_steel")[new {index="code_name"}]
                  .run(conn);
