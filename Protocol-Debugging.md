@@ -19,7 +19,7 @@ Debugging the JSON protocol can be useful when debugging driver issues. This dri
   </common>
 ```
 
-Since we're using `Common.Logging` you can customize the log level and use log adapters for popular logging libraries like **NLog** or **log4net**.
+`Common.Logging` allows customization of the log level and allows use of different log adapters for popular logging libraries like **NLog** or **log4net**.
 
 ##### Log Levels
  * `TRACE` - Logs the AST JSON sent to the server and the JSON response.
@@ -28,9 +28,12 @@ Since we're using `Common.Logging` you can customize the log level and use log a
 
 **CoreCLR** logging is handled by **[`Microsoft.Framework.Logging`](https://github.com/aspnet/Logging)**.
 
-Simply use the RethinkDB extension method to enable logging in your startup code:
+Use the RethinkDB `EnableRethinkDbLogging()` extension method on an instance of `ILoggerFactory` to enable logging in startup code as shown in the example below:
 
 ```
+loggerFactory.MinimumLevel = LogLevel.Debug;
+loggerFactory.AddConsole(LogLevel.Debug);
+loggerFactory.AddDebug(LogLevel.Debug);
 loggerFactory.EnableRethinkDbLogging();
 ```
 
