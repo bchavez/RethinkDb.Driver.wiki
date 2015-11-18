@@ -88,9 +88,9 @@ This **C#** driver supports POCO serialization to RethinkDB via `Newtonsoft.Json
 ```
 RethinkDb.Driver.Net.Converter.Serializer = new JsonSerializer(/*custom*/);
 ```
-Keep in mind, however, there are native types that RethinkDB expects in a specific JSON format. Native ReQL types like **time**, **dates**, **binary data**, and **arrays** (`DateTime`, `DateTimeOffset`, `byte[]`, `IEnumerable`) need to be in a specific JSON format over-the-wire in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `Converter.Serializer` is used. 
+Keep in mind, however, there are native types that RethinkDB expects in a specific JSON format. Native ReQL types like **time**, **dates**, **binary data**, and **arrays** (`DateTime`, `DateTimeOffset`, `byte[]`, `IEnumerable`) need to be in a specific JSON format over-the-wire in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `Converter.Serializer` is used. More information about ReQL pseudo types can be [found here](https://rethinkdb.com/docs/data-types/).
 
-Overriding the default `Converter.Serializer` requires including the native ReQL **pesudo type** `JsonConverter`s when replacing the default serializer in order to maintain correct type conversions between **native types** and ReQL **pesudo types**. Instances of the default converters can be found on static properties in the `Converter` class:
+Overriding the default `Converter.Serializer` requires including the native ReQL **pseudo type** `JsonConverter`s when replacing the default serializer in order to maintain correct type conversions between **native types** and ReQL **pseudo types**. Instances of the default converters can be found on static properties in the `Converter` class:
 
 * `Converter.DateTimeConverter`
 * `Converter.BinaryConverter`
