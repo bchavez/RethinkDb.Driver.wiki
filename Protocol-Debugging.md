@@ -26,7 +26,7 @@ Debugging the JSON protocol can be useful when debugging driver issues. This dri
 
 ### CoreCLR Logging
 
-**CoreCLR** logging is handled by **[`Microsoft.Framework.Logging`](https://github.com/aspnet/Logging)**.
+**CoreCLR** logging is handled by **[`Microsoft.Extensions.Logging`](https://github.com/aspnet/Logging)**.
 
 Use the RethinkDB `EnableRethinkDbLogging()` extension method on an instance of `ILoggerFactory` to enable logging in startup code as shown in the example below:
 
