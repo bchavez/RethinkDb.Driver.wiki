@@ -117,6 +117,8 @@ var changeFeed = r.db("marvel").table("heros")
                   .changes().runChanges<Hero>();
 ```
 
+`Change<T>` is a type of object that contains two properties, `NewValue` and `OldValue` of type `T`. When subscribing to `.changes()` the cursor will fill with `Change<T>` items as changes happen when the cursor is enumerated.
+
 ----
 
 ### Poco Support
