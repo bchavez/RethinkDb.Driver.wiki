@@ -150,7 +150,7 @@ observable.Subscribe(OnNext, OnError, OnCompleted);
 ```
 Projects using **Rx** need to reference [**Rx-Main**](https://www.nuget.org/packages/Rx-Main) using **NuGet**. 
 
-***Note***: **Reactive Extensions** is only currently supported in **.NET 4.5 Framework**. **Reactive Extensions** for **CoreCLR** isn't supported yet. 
+***Note***: **Rx** is currently supported in **.NET 4.5 Framework**. **Rx** for **CoreCLR** isn't supported by **Rx** yet. 
 
 ----
 
