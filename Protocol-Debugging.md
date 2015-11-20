@@ -43,7 +43,7 @@ loggerFactory.EnableRethinkDbLogging();
 ------
 
 ### Query Debugging
-If you're concerned the a C# driver is sending an invalid AST query, you can compare C# AST query sent to the server with the official JavaScript driver in the RethinkDB web-admin console.
+If you're concerned the C# driver is sending an invalid AST query, you can compare C# AST query sent to the server with the official JavaScript driver in the RethinkDB web-admin console.
 
 There's two ways to find the JSON AST from the web-admin console:
 
