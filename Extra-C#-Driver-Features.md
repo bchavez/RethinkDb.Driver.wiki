@@ -86,7 +86,7 @@ foreach(var i in result){
 ### Run Helpers
 
 #### `.runResult()`
-`.runResult()` and `EnsureSuccess()` to help with DML type of result queries:
+`.runResult()` and `EnsureSuccess()` help with DML type of result queries:
 ```
 var result = r.db("marvel").table("heros")
               .insert({"name":"Iron Man"})
