@@ -103,7 +103,7 @@ var result = r.db("marvel").table("heros")
 }
 */
 ```
-Ensures that there are 0 errors, otherwise an exception is thrown. Additionally, `result` is a strongly typed `Result`.
+The example above ensures that there are 0 errors, otherwise an exception is thrown. Additionally, `result` is a strongly typed `Result`.
 
 #### `.runChanges<T>()`
 A single dynamic `.run` method can make expected type declarations look verbose. For example, `changeFeed` in the example below:
@@ -111,7 +111,7 @@ A single dynamic `.run` method can make expected type declarations look verbose.
 Cursor<Change<Hero>> changeFeed = r.db("marvel").table("heros")
                                    .changes().run<Cursor<Change<Foo>>();
 ```
-Using the `runChanges<T>` helper, verbosity is reduced while type safety for `changeFeed` is preserved as `Cursor<Change<Hero>>`:
+Using the `runChanges<T>` helper reduces verbosity while type safety for `changeFeed` is preserved as `Cursor<Change<Hero>>`:
 ```
 var changeFeed = r.db("marvel").table("heros")
                   .changes().runChanges<Hero>();
