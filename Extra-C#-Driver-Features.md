@@ -148,7 +148,9 @@ var changes = r.db("marvel").table("heros")
 var observable = changes.ToObservable();
 observable.Subscribe(OnNext, OnError, OnCompleted);
 ```
-Projects using **Rx** need to reference [**Rx-Main**](https://www.nuget.org/packages/Rx-Main) using **NuGet**.
+Projects using **Rx** need to reference [**Rx-Main**](https://www.nuget.org/packages/Rx-Main) using **NuGet**. 
+
+***Note***: **Reactive Extensions** is only currently supported in **.NET 4.5 Framework**. **Reactive Extensions** for **CoreCLR** isn't supported yet. 
 
 ----
 
