@@ -81,6 +81,42 @@ foreach(var i in result){
 */
 ```
 
+---
+
+### Run Helpers
+
+#### `.runResult()`
+`.runResult()` and `EnsureSuccess()` to help with DML type of result queries:
+```
+var result = r.db("marvel").table("heros")
+              .insert({"name":"Iron Man"})
+              .runResult()
+              .EnsureSuccess();
+/*
+{
+    "deleted": 0,
+    "errors": 0,
+    "inserted": 1,
+    "replaced": 0,
+    "skipped": 0,
+    "unchanged": 0
+}
+*/
+```
+Ensures that there are 0 errors, otherwise an exception is thrown. Additionally, `result` is a strongly typed `Result`.
+
+#### `.runChanges<T>()`
+A single dynamic `.run` method can make expected type declarations look verbose. For example, `changeFeed` in the example below:
+```
+Cursor<Change<Hero>> changeFeed = r.db("marvel").table("heros")
+                                   .changes().run<Cursor<Change<Foo>>();
+```
+Using the `runChanges<T>` helper, verbosity is reduced while type safety for `changeFeed` is preserved as `Cursor<Change<Hero>>`:
+```
+var changeFeed = r.db("marvel").table("heros")
+                  .changes().runChanges<Hero>();
+```
+
 ----
 
 ### Poco Support
@@ -97,6 +133,22 @@ Overriding the default `Converter.Serializer` requires including the **pseudo ty
 * `Converter.GroupingConverter`
 * `Converter.PocoArrayConverter`
 * `Converter.PocoExprConverter`
+
+----
+
+### Reactive Extensions (Rx) Support
+
+[**Reactive Extensions (Rx)**](https://www.nuget.org/packages/Rx-Main) work well with this driver. Below is an example of how to subscribe to a change feed using **Rx**:
+
+```
+var changes = r.db("marvel").table("heros")
+               .changes()
+               .runChanges<Hero>(conn);
+
+var observable = changes.ToObservable();
+observable.Subscribe(OnNext, OnError, OnCompleted);
+```
+Projects using **Rx** need to reference [**Rx-Main**](https://www.nuget.org/packages/Rx-Main) using **NuGet**.
 
 ----
 
