@@ -94,6 +94,29 @@ The **C#** driver offers additional run helpers that bypass the **DLR** and offe
 
 ----
 
+### `async`/`await` support
+
+Every `.run()` method and associated [`.run*()` helper](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers) method supports `async` and `await` calling conventions. For example:
+
+```
+var games = new[]
+    {
+        new Game {id = 2, player = "Bob", points = 15, type = "ranked"},
+        new Game {id = 5, player = "Alice", points = 7, type = "free"},
+        new Game {id = 11, player = "Bob", points = 10, type = "free"},
+        new Game {id = 12, player = "Alice", points = 2, type = "free"},
+    };
+
+var result = await r.db(DbName).table(TableName)
+                    .insert(games)
+                    .runResultAsync(conn);
+
+result.AssertInserted(4);
+```
+In the above, `var result = await` is used in conjunction with the `.runResultAsync` helper. The **Task Parallel Library** in **.NET** is used to await the query's response. This is the recommended approach for highly concurrent scenarios.
+
+----
+
 ### Poco Support
 This **C#** driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. The default serializer can be overridden by replacing the `JsonSerializer` in the `Converter.Serializer` static property.
 ```
