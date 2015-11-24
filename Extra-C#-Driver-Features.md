@@ -85,67 +85,10 @@ foreach(var i in result){
 
 ### Run Helpers
 
-#### `.runResult()`
-`.runResult()` and `EnsureSuccess()` help with DML type of result queries:
-```
-var result = r.db("marvel").table("heros")
-              .insert({"name":"Iron Man"})
-              .runResult()
-              .EnsureSuccess();
-/*
-{
-    "deleted": 0,
-    "errors": 0,
-    "inserted": 1,
-    "replaced": 0,
-    "skipped": 0,
-    "unchanged": 0
-}
-*/
-```
-The example above ensures that there are 0 errors, otherwise an exception is thrown. Additionally, `result` is a strongly typed `Result`.
-
-#### `.runChanges<T>()`
-A single dynamic `.run` method can make expected type declarations look verbose. For example, `changeFeed` in the example below:
-```
-Cursor<Change<Hero>> changeFeed = r.db("marvel").table("heros")
-                                   .changes().run<Cursor<Change<Foo>>();
-```
-Using the `runChanges<T>` helper reduces verbosity while type safety for `changeFeed` is preserved as `Cursor<Change<Hero>>`:
-```
-var changeFeed = r.db("marvel").table("heros")
-                  .changes().runChanges<Hero>();
-```
-
-`Change<T>` is a helper type that contains two properties, `NewValue` and `OldValue` of type `T`. When subscribing to `.changes()` the `changeFeed` cursor will fill with `Change<T>` items when the `changeFeed` cursor is enumerated over and as changes happen.
-
-#### `.runGrouping<TKey,TItem>()`
-
-Consider the following query:
-```
-IEnumerable<GroupedResult<string,Game>> result = 
-    r.expr(games).group("player")
-    .run<GroupedResult<string, Game>>(conn);
-
-foreach( var group in result )
-{
-    Console.WriteLine($">>>> KEY:{group.Key}");
-    group.Dump();
-}
-```
-The same query can be simplified with the `runGrouping` helper:
-```
-var result = 
-    r.expr(games).group("player")
-    .runGrouping<string, Game>(conn);
-
-foreach( var group in result )
-{
-    Console.WriteLine($">>>> KEY:{group.Key}");
-    group.Dump();
-}
-```
-`result` is still typed as `IEnumerable<GroupedResult<string,Game>>`.
+#### [`.runAtom`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runatom)
+#### [`.runCursor`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runcursor)
+#### [`.runResult`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runresult)
+#### [`.runChanges`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runchangest)
 
 ----
 
