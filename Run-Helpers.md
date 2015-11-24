@@ -1,6 +1,6 @@
 The official **RethinkDB** drivers expect developers to know the type of response returned from a given query. The **C#** and **Java** follow the same paradigm.
 
-In order for the **C#** driver to maintain API compatibility with the official drivers, the `.run()` method return a `dynamic` type. The `dynamic` is determined by `Newtonsoft` best effort guess as to what the underlying type is. The [Dynamic Language Runtime (DLR) Integration](https://github.com/bchavez/RethinkDb.Driver/wiki/Extra-C%23-Driver-Features#dynamic-language-runtime-dlr-integration) goes into further detail.
+In order for the **C#** driver to maintain API compatibility with the official drivers, the `.run()` method return a `dynamic` type. The underlying `dynamic` type is determined by `Newtonsoft` and represents a best effort guess as to what the underlying type is. The [Dynamic Language Runtime (DLR) Integration](https://github.com/bchavez/RethinkDb.Driver/wiki/Extra-C%23-Driver-Features#dynamic-language-runtime-dlr-integration) goes into further detail.
 
 There are two consequences to using the `.run()` method:
 
