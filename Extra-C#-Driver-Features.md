@@ -96,7 +96,7 @@ The **C#** driver offers additional run helpers that bypass the **DLR** and offe
 
 ### `async`/`await` support
 
-Every `.run()` method and associated [`.run*()` helper](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers) method supports `async` and `await` calling conventions. For example:
+Every `.run()` method and associated [`.run*()` helper](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers) supports `async` and `await` calling conventions. For example:
 
 ```
 var games = new[]
@@ -113,7 +113,7 @@ var result = await r.db(DbName).table(TableName)
 
 result.AssertInserted(4);
 ```
-In the above, `var result = await` is used in conjunction with the `.runResultAsync` helper. The **Task Parallel Library** in **.NET** is used to await the query's response. This is the recommended approach for highly concurrent scenarios.
+In the above, `var result = await` is used in conjunction with the `.runResultAsync` helper. The **Task Parallel Library** in **.NET** is used to await the query's response from the **RethinkDB** server. This is the recommended approach for highly concurrent scenarios.
 
 ----
 
