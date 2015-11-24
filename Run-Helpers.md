@@ -42,7 +42,7 @@ var result = r.db("marvel").table("heros")
 
 #### `.runCursor`
 
-When the response type from a query is a `SUCCESS_SEQUENCE` or `SUCCESS_PARTIAL` the driver is expected to return a cursor.
+When the response type for a query is a `SUCCESS_SEQUENCE` or `SUCCESS_PARTIAL` the driver is expected to return a cursor.
 
 ```
 Cursor<Hero> all = r.db("marvel")
