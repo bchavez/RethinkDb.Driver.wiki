@@ -119,6 +119,34 @@ var changeFeed = r.db("marvel").table("heros")
 
 `Change<T>` is a helper type that contains two properties, `NewValue` and `OldValue` of type `T`. When subscribing to `.changes()` the `changeFeed` cursor will fill with `Change<T>` items when the `changeFeed` cursor is enumerated over and as changes happen.
 
+#### `.runGrouping<TKey,TItem>()`
+
+Consider the following query:
+```
+IEnumerable<GroupedResult<string,Game>> result = 
+    r.expr(games).group("player")
+    .run<GroupedResult<string, Game>>(conn);
+
+foreach( var group in result )
+{
+    Console.WriteLine($">>>> KEY:{group.Key}");
+    group.Dump();
+}
+```
+The same query can be simplified with the `runGrouping` helper:
+```
+var result = 
+    r.expr(games).group("player")
+    .runGrouping<string, Game>(conn);
+
+foreach( var group in result )
+{
+    Console.WriteLine($">>>> KEY:{group.Key}");
+    group.Dump();
+}
+```
+`result` is still typed as `IEnumerable<GroupedResult<string,Game>>`.
+
 ----
 
 ### Poco Support
