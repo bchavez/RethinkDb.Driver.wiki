@@ -85,6 +85,8 @@ foreach(var i in result){
 
 ### Run Helpers
 
+The **C#** driver offers additional run helpers that bypass the **DLR** and offer better query syntax. See the [Run Helpers](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers) page for more information.
+
 #### [`.runAtom`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runatom)
 #### [`.runCursor`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runcursor)
 #### [`.runResult`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runresult)
