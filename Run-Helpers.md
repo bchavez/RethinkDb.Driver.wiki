@@ -26,7 +26,7 @@ The full list of **Run Helpers** are outlined here:
 ----
 
 #### `.runAtom`
-When the response type from a query is a `SUCCESS_ATOM` the driver is expected to return an object of `T`. Typically, queries that return `singleRowSelection` are **atom** responses.
+When the response type for a query is a `SUCCESS_ATOM` the driver is expected to return an object of `T`. Typically, queries that return `singleRowSelection` are **atom** responses.
 
 ```
 Hero result = r.db("marvel").table("heros")
