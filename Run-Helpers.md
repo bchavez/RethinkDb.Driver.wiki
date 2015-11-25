@@ -14,7 +14,7 @@ Cursor<Change<Hero>> changeFeed = r.db("marvel").table("heros")
                                    .changes().run<Cursor<Change<Foo>>();
 ```
 
-The syntax is a bit verbose and it is using the **DLR** via `.run<T>()`. The above query can be written more simply (and gain a slight edge in performance) by using the `.runChanges` helper as shown below:
+The syntax is a bit verbose and it invokes the **DLR** via `.run<T>()`. The above query can be written more simply (and gain a slight edge in performance) by using the `.runChanges` helper as shown below:
 
 ```
 var changeFeed = r.db("marvel").table("heros")
