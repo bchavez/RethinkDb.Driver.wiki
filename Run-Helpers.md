@@ -63,7 +63,7 @@ var all = r.db("marvel")
 ```
 var result = r.db("marvel").table("heros")
               .insert({"name":"Iron Man"})
-              .runResult();
+              .runResult(conn);
 /*
 {
     "deleted": 0,
@@ -83,7 +83,7 @@ With `Result` types, assertions can be made about the result. For example:
 ```
 var result = r.db("marvel").table("heros")
               .insert({"name":"Iron Man"})
-              .runResult()
+              .runResult(conn)
               .AssertNoErrors()
               .AssertInserted(1);
 ```
