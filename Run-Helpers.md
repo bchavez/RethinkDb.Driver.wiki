@@ -93,7 +93,7 @@ The example above ensures that there are 0 errors and 1 document inserted. Other
 
 #### `.runChanges<T>()`
 
-Change feed declaraitons can be combersome a `dynamic` `.run()`. For exmaple,
+Change feed declaraitons can be combersome with a `dynamic` `.run()`. For exmaple,
 
 ```
 Cursor<Change<Hero>> changeFeed = r.db("marvel").table("heros")
