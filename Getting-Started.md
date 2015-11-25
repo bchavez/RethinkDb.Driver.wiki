@@ -41,19 +41,29 @@ requires **JSON** metadata files derived the Java driver's
 python scripts (namely, `metajava.py`). The **JSON** metadata files required to rebuild the AST (and other objects) are:
 
 * `proto_basic.json`
-* `global_info.json`
 * `java_term_info.json`
-
+* `global_info.json`
 
 These files reside inside [`Source/Templates/Metadata`](https://github.com/bchavez/RethinkDb.Driver/tree/master/Source/Templates/Metadata).
 
 `java_term_info.json` is a special file (not to be confused with `term_info.json`).
-`java_term_info.json` is a more refined output of `term_info.json` that includes extra metadata to support OOP language semantics when generating RethinkDB's AST. `java_term_info.json` generated 
-by running the following command in the Java driver's folder:
+`java_term_info.json` is a more refined output of `term_info.json` that includes extra metadata to support OOP language semantics when generating RethinkDB's AST.
 
-`python3 metajava.py --term-info term_info.json --output-file java_term_info.json generate-java-terminfo`
+To generate the intermediate JSON files required by this **C#** driver:
 
-The result of the command above will produce `java_term_info.json`. The **JSON** files inside the Java driver's folder can be copied to & overwritten inside the C# driver's folder `Source/Templates/Metadata`. The `build astgen` task will use the `*.json` files mentioned above to regenerate all AST C# classes, protocol enums, and various models.
+1. Clone the [rethinkdb](https://github.com/rethinkdb/rethinkdb) repository (preferably on a Linux computer with build/make tools).
+2. Inside the cloned repo, run:
+   `./configure --allow-fetch`
+3. Next,
+   `make build/drivers/java/proto_basic.json`
+   `make build/drivers/java/java_term_info.json`
+
+The required JSON files will be in the following locations:
+* `rethinkdb/build/drivers/java/proto_basic.json`
+* `rethinkdb/build/drivers/java/java_term_info.json`
+* `rethinkdb/drivers/java/global_info.json`
+
+The **JSON** files above can be copied to & overwritten inside the C# driver's folder `Source/Templates/Metadata`. The `build astgen` task will use the `*.json` files mentioned above to regenerate all AST C# classes, protocol enums, and various models.
 
 `build astgen` build task essentially runs `Templates\GeneratorForAst.cs:Generate_All()`.
 
