@@ -27,6 +27,9 @@ The **C#** driver supports additional integrated language ReQL features such as 
 #### Blog Posts
 * [Getting Started with RethinkDB and ASP.NET 5](http://www.khalidabuhakmeh.com/getting-started-with-rethinkdb-and-asp-net-5)
 
+#### Talks
+* [The RethinkDB Java Driver](https://www.youtube.com/watch?v=emjzNpKoNkM)
+
 ### Driver Development
 If you're interested in making a contribution or want to build the driver manually, these pages might be helpful.
 * [Contributing](https://github.com/bchavez/RethinkDb.Driver/blob/master/CONTRIBUTING.md)
