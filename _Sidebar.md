@@ -22,6 +22,7 @@
 
 ### Tutorials
 * [RethinkDB + ASP.NET 5](http://www.khalidabuhakmeh.com/getting-started-with-rethinkdb-and-asp-net-5)
+* [The RethinkDB Java Driver](https://www.youtube.com/watch?v=emjzNpKoNkM)
 
 ### Driver Development
 * [Contributing](https://github.com/bchavez/RethinkDb.Driver/blob/master/CONTRIBUTING.md)
