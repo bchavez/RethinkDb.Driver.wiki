@@ -38,7 +38,7 @@ There are two main components of this C# driver. The **ReQL Abstract Syntax Tree
 
 The ReQL AST is located in [`Source\RethinkDb.Driver\Generated\Ast`](https://github.com/bchavez/RethinkDb.Driver/tree/master/Source/RethinkDb.Driver/Generated). The AST C# classes are generated using code generation templates in `Source\Templates`. The code generation process is similar to the Java driver, except this C# driver
 requires **JSON** metadata files derived the Java driver's
-python scripts (namely, `metajava.py`). The **JSON** metadata files are required to rebuild the AST (and other objects) are:
+python scripts (namely, `metajava.py`). The **JSON** metadata files required to rebuild the AST (and other objects) are:
 
 * `proto_basic.json`
 * `java_term_info.json`
