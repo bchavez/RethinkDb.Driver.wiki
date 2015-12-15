@@ -37,7 +37,7 @@ int result = r.now().run<DateTimeOffset>(conn);
 ```
 The connection can be used by multiple threads. The `.connect()` method returns when at least one connection to a cluster node has been successfully established.
 
-The `.seed()` method seeds the driver with a set of well-known cluster nodes. If `.discover(true)`, the driver attempts to discover new hosts when they are added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes.
+The `.seed()` method seeds the driver with a set of well-known cluster nodes. If `.discover(true)`, the driver attempts to discover new hosts when they are added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), will be discovered.
 
 The `.poolingStrategy(new RoundRobinHostPool())` establishes a round-robin node selection strategy when sending queries.
 
