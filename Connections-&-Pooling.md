@@ -1,12 +1,27 @@
-The **C#** driver supports two types of connections. A **single** connection and a **pool** of connections.
+The **C#** driver supports two types of connections.
 
-A **single** connection is a basic TCP connection to a **RethinkDB** server. A **pool** of connections is a set of connections to a **RehtinkDB** cluster. The advantage of a pooled connection is redundancy and load balancing. When a connection to a node is interrupted, queries are routed to different nodes that are readily available. Additionally, pooled connections can be used to distribute query workloads in a cluster.
+* A **single** connection to a **RethinkDB** server.
+* A set of **pooled** connections to a **RethinkDB** cluster.
 
+The advantage of connection pooling is two fold: ***redundancy*** and ***load balancing***. When a connection to a node is interrupted, subsequent queries are routed to different nodes in the cluster. Additionally, different pooling strategies can be used to distribute workloads among nodes in a cluster.
+
+##### Failure Scenarios
+
+While connection pools offer ***redundancy*** and ***load balancing***, the driver will not *retry* a failed query. A **failed query** can occur ***when a node goes down***:
+
+* Incident threads waiting to write a query to the network stream of a down node will fail, an exception is thrown.
+* Threads awaiting responses from a down node will be notified via thrown exception (faulted task). This applies to cursors and change streams.
+
+In each failure case, *when a node goes down*, the (incident and awaiting) callers associated with the failed node are notified via exception, that a failure has occurred. It is the responsibility of the developer to retry a query if needed. The connection pool should detect these failures immediately. However, as a best practice, when a faulted query occurs, please wait at least least 1.5 seconds before retrying the query. This ensures a higher probability of success on the next retry and allows time for the **supervisor** to mark other dead nodes. **Tip:** [**Polly**](https://github.com/App-vNext/Polly) is a helpful .NET utility can help write **Circuit Breaker** and **Wait/Retry** code.
+
+##### Async Connect
 Each `.connect()` method has an associated `.connectAsync()` for asynchronous establishment of a connection.
+
+----
 
 ### Single Connection (No Pooling)
 
-To create a connection (without pooling):
+To create one connection to a **RethinkDB** server (without connection pooling):
 ```
 var conn = r.connection()
             .hostname(AppSettings.TestHost)
