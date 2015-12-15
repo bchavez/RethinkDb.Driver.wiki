@@ -12,7 +12,9 @@ While connection pools offer ***redundancy*** and ***load balancing***, the driv
 * Incident threads waiting to write a query to the network stream of a down node will fail, an exception is thrown.
 * Threads awaiting responses from a down node will be notified via thrown exception (faulted task). This applies to cursors and change streams.
 
-In each failure case, *when a node goes down*, the (incident and awaiting) callers associated with the failed node are notified via exception, that a failure has occurred. It is the responsibility of the developer to retry a query if needed. The connection pool should detect these failures immediately. However, as a best practice, when a faulted query occurs, please wait at least 1.5 seconds before retrying the query. This ensures a higher probability of success on the next retry and allows time for the **supervisor** to mark other dead nodes. **Tip:** [**Polly**](https://github.com/App-vNext/Polly) is a helpful .NET utility can help write **Circuit Breaker** and **Wait/Retry** code.
+In each failure case, *when a node goes down*, the (incident and awaiting) callers associated with the failed node are notified via exception, that a failure has occurred. It is the responsibility of the developer to retry a query if needed. The connection pool should detect these failures immediately. However, as a best practice, when a faulted query occurs, please wait at least 1.5 seconds before retrying the query. This ensures a higher probability of success on the next retry and allows time for the **supervisor** to mark other dead nodes. When a node is marked dead, the dead node will be skipped from selection until the connection can be re-established.
+
+*Tip:* [**Polly**](https://github.com/App-vNext/Polly) is a helpful .NET utility can help write **Circuit Breaker** and **Wait/Retry** code.
 
 ##### Async Connect
 Each `.connect()` method has an associated `.connectAsync()` for asynchronous establishment of a connection.
@@ -50,11 +52,11 @@ var conn = r.connectionPool()
 
 int result = r.now().run<DateTimeOffset>(conn);
 ```
-The connection can be used by multiple threads. The `.connect()` method returns when at least one connection to a cluster node has been successfully established.
+The connection can be used by multiple threads. The `.connect()` method returns when at least one connection to a node has been successfully established.
 
 The `.seed()` method seeds the driver with a set of well-known cluster nodes. If `.discover(true)`, the driver attempts to discover new hosts when they are added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), will be discovered.
 
-The `.poolingStrategy(new RoundRobinHostPool())` establishes a round-robin node selection strategy when sending queries.
+The `.poolingStrategy(new RoundRobinHostPool())` provides a round-robin node selection strategy.
 
 There are two construction arguments for `RoundRobinHostPool` that control reconnection intervals. Initially, when a host goes down the pool **supervisor** will wait `retryDelayInitial` time span before reconnecting to the node. If the reconnect fails, the retry delay is doubled. Doubling of the retry delay reaches a maximum when the retry delay is greater than `retryDelayMax`; thereafter, every subsequent retry is `retryDelayMax`.
 
