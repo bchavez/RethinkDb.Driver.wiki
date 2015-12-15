@@ -58,7 +58,9 @@ To setup an epsilon greedy host pool:
 ```
 var conn = r.connectionPool()
             .seed(new[] { "192.168.0.11:28015" })
-            .poolingStrategy(new EpsilonGreedyHostPool(decayDuration, EpsilonCalculator.Linear()))
+            .poolingStrategy(
+                new EpsilonGreedyHostPool(decayDuration, EpsilonCalculator.Linear())
+             )
             .discover(true)
             .connect();
 ```
