@@ -1,6 +1,6 @@
 The **C#** driver supports two types of connections. A **single** connection and a **pool** of connections.
 
-A **single** connection is a basic TCP connection to a **RethinkDB** server. A **pool** of connections is a set of connections to a **RehtinkDB** cluster. The advantage of a pooled connection is redundancy and load balancing. When a connection to a node is shutdown, queries are routed to a different nodes that are readily available. Additionally, pooled connections can be used to distribute query workloads in a cluster.
+A **single** connection is a basic TCP connection to a **RethinkDB** server. A **pool** of connections is a set of connections to a **RehtinkDB** cluster. The advantage of a pooled connection is redundancy and load balancing. When a connection to a node is interrupted, queries are routed to a different nodes that are readily available. Additionally, pooled connections can be used to distribute query workloads in a cluster.
 
 Each `.connect()` method has an associated `.connectAsync()` for asynchronous establishment of a connection.
 
