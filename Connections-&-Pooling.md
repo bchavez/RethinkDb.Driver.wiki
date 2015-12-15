@@ -58,7 +58,7 @@ The `.seed()` method seeds the driver with a set of well-known cluster nodes. If
 
 The `.poolingStrategy(new RoundRobinHostPool())` provides a round-robin node selection strategy.
 
-There are two construction arguments for `RoundRobinHostPool` that control reconnection intervals. Initially, when a host goes down the pool **supervisor** will wait `retryDelayInitial` time span before reconnecting to the node. If the reconnect fails, the retry delay is doubled. Doubling of the retry delay reaches a maximum when the retry delay is greater than `retryDelayMax`; thereafter, every subsequent retry is `retryDelayMax`.
+There are two construction arguments for `RoundRobinHostPool` that control reconnection intervals. Initially, when a host goes down the pool **supervisor** will wait a time span of `retryDelayInitial` before reconnecting to the node. If the reconnect fails, the retry delay is doubled. Doubling of the retry delay reaches a maximum when the retry delay is greater than `retryDelayMax`; thereafter, every subsequent retry is `retryDelayMax`.
 
 * `retryDelayInitial` - The initial retry delay when a host goes down. How long to wait before immediately retrying the connection. Default is 30 seconds.
 * `retryDelayMax` - The maximum retry delay. Default is 15 minutes.
