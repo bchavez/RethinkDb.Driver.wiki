@@ -4,7 +4,7 @@ A **single** connection is a basic TCP connection to a **RethinkDB** server. A *
 
 Each `.connect()` method has an associated `.connectAsync()` for asynchronous establishment of a connection.
 
-#### Single Connection (No Pooling)
+### Single Connection (No Pooling)
 
 To create a connection (without pooling):
 ```
