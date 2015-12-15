@@ -82,5 +82,5 @@ var conn = r.connectionPool()
        .connect();
 ```
 * `decayDuration` - The amount of time to cycle through all `EpsilonBuckets` (0...120). This decay duration is divided by `EpsilonBuckets` (default: 5 min / 120 buckets = 2.5 seconds per bucket). IE: The average will be taken every `decayDuration`/`EpsilonBuckets` seconds. To use the default `decayDuration` pass null for this argument.
-* `EpsilonCalculator` - Given the weighted average among `EpsilonBuckets` slot measurements, calculate the host's `EpsilonValue` using `EpsilonCalculators.Linear/Logarithmic/Polynomial(exponent)`.
+* `EpsilonCalculator` - Given the weighted average among `EpsilonBuckets` slot measurements, calculate the host's `EpsilonValue` using `EpsilonCalculator.Linear/Logarithmic/Polynomial(exponent)`.
 
