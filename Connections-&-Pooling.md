@@ -39,7 +39,12 @@ The connection can be used by multiple threads. The `.connect()` method returns 
 
 The `.seed()` method seeds the driver with a set of well-known cluster nodes. If `.discover(true)`, the driver attempts to discover new hosts when they are added to the **RethinkDB** cluster. It does this by setting up a change feed on a system table and listens for changes.
 
-The `.poolingStrategy(new RoundRobinHostPool())` establishes a round-robin node selection strategy when sending queries. When a needs to be sent to a **RethinkDB** cluster, nodes are selected in a round-robin fashion.
+The `.poolingStrategy(new RoundRobinHostPool())` establishes a round-robin node selection strategy when sending queries.
+
+There are two construction arguments for `RoundRobinHostPool` that be used to tweak connect retry intervals. Initially, when a host goes down the pool **supervisor** will wait `retryDelayInitial` time span before reconnecting to the node. If the reconnect fails, the retry delay is doubled. Doubling of the retry delay hits a maximum once the retry delay is greater than `retryDelayMax`; thereafter, every subsequent retry is `retryDelayMax`.
+
+* `retryDelayInitial` - The initial retry delay when a host goes down. How long to wait before immediately retrying the connection. Default is 30 seconds.
+* `retryDelayMax` - The maximum retry delay. Default is 15 minutes.
 
 -----
 
@@ -51,5 +56,12 @@ A good overview of Epsilon Greedy is here http://stevehanov.ca/blog/index.php?id
 To setup an epsilon greedy host pool:
 
 ```
-
+var conn = r.connectionPool()
+            .seed(new[] { "192.168.0.11:28015" })
+            .poolingStrategy(new EpsilonGreedyHostPool(null, EpsilonCalculator.Linear()))
+            .discover(true)
+            .connect();
 ```
+* `decayDuration` - The amount of time to cycle though all `EpsilonBuckets` (0...120). This decay duration is divided by `EpsilonBuckets` (default: 5 min / 120 buckets = 2.5 seconds per bucket). IE: The average will be taken every `decayDuration`/`EpsilonBuckets` seconds.
+* `calc` - Given the weighted average among `EpsilonBuckets` slot measurements, calculate the host's `EpsilonValue` using `EpsilonCalculators.Linear/Logarithmic/Polynomial(exponent)`.
+* `autoStartDecayTimer` - Automatically starts the decay timer. If false, you need to call `StartDecayTimer` manually for epsilon values to be calculated correctly.
