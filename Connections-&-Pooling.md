@@ -63,6 +63,9 @@ There are two construction arguments for `RoundRobinHostPool` that control recon
 * `retryDelayInitial` - The initial retry delay when a host goes down. How long to wait before immediately retrying the connection. Default is 30 seconds.
 * `retryDelayMax` - The maximum retry delay. Default is 15 minutes.
 
+##### Recommended Use
+Round Robin selection strategy works well as a general algorithm for applications. Round Robin selection offers very little overhead when selecting nodes to run queries.
+
 -----
 
 ### Connection Pool (Epsilon Greedy)
@@ -84,3 +87,5 @@ var conn = r.connectionPool()
 * `decayDuration` - The amount of time to cycle through all `EpsilonBuckets` (0...120). This decay duration is divided by `EpsilonBuckets` (default: 5 min / 120 buckets = 2.5 seconds per bucket). IE: The average will be taken every `decayDuration`/`EpsilonBuckets` seconds. To use the default `decayDuration` pass null for this argument.
 * `EpsilonCalculator` - Given the weighted average among `EpsilonBuckets` slot measurements, calculate the host's `EpsilonValue` using `EpsilonCalculator.Linear/Logarithmic/Polynomial(exponent)`.
 
+##### Recommended Use
+Careful consideration of the `decayDuration` must be considered before using the Epsilon Greedy selection strategy. For example, when the `decayDuration` is 5 minutes it is expected that the average ***sustained*** request rate to a **RethinkDB** cluster will be greater than, on average, 2 requests per second per node. The rational for this is simply the `decayDuration`; which decays averages over a period of time. If the average request rate per node is below two, the application will not benefit from using the Epsilon Greedy selection strategy. When the average request rate is below two the algorithm behaves similarly to a purely random selection with unnecessary computational overhead. The computational overhead is due to the calculation of the `EpsilonValue` for every host.
