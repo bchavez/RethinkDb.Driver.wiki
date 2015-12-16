@@ -71,7 +71,7 @@ Round Robin selection strategy works well as a general algorithm for application
 ### Connection Pool (Epsilon Greedy)
 Another connection pooling strategy is Epsilon Greedy. Epsilon Greedy is an algorithm that allows the connection pool to learn about "better" options based on speed and how well they perform. This algorithm gives a weighted request rate to better performing nodes in the cluster, while still distributing requests to all nodes (proportionate to their performance).
 
-A good overview of Epsilon Greedy is here http://stevehanov.ca/blog/index.php?id=132
+A good overview of Epsilon Greedy can be found [here](http://stevehanov.ca/blog/index.php?id=132).
 
 To setup an epsilon greedy host pool:
 
