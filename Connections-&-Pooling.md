@@ -69,7 +69,7 @@ Round Robin selection strategy works well as a general algorithm for application
 -----
 
 ### Connection Pool (Epsilon Greedy)
-Another connection pooling strategy is Epsilon Greedy. Epsilon Greedy is an algorithm that allows the pool to not only to track failure state, but also to learn about "better" options in terms of speed, and to pick from available hosts based on how well they perform. This gives a weighted request rate to better performing hosts, while still distributing requests to all hosts (proportionate to their performance).
+Another connection pooling strategy is Epsilon Greedy. Epsilon Greedy is an algorithm that allows the connection pool to learn about "better" options based on speed and how well they perform. This algorithm gives a weighted request rate to better performing nodes in the cluster, while still distributing requests to all nodes (proportionate to their performance).
 
 A good overview of Epsilon Greedy is here http://stevehanov.ca/blog/index.php?id=132
 
@@ -85,7 +85,7 @@ var conn = r.connectionPool()
        .connect();
 ```
 * `decayDuration` - The amount of time to cycle through all `EpsilonBuckets` (0...120). This decay duration is divided by `EpsilonBuckets` (default: 5 min / 120 buckets = 2.5 seconds per bucket). IE: The average will be taken every `decayDuration`/`EpsilonBuckets` seconds. To use the default `decayDuration` pass null for this argument.
-* `EpsilonCalculator` - Given the weighted average among `EpsilonBuckets` slot measurements, calculate the host's `EpsilonValue` using `EpsilonCalculator.Linear/Logarithmic/Polynomial(exponent)`.
+* `EpsilonCalculator` - Given the weighted average among `EpsilonBuckets` slot measurements, calculate the node's `EpsilonValue` using `EpsilonCalculator.Linear/Logarithmic/Polynomial(exponent)`.
 
 ##### Recommended Use
-Careful consideration of the `decayDuration` must be taken into account before using the Epsilon Greedy selection strategy. For example, when the `decayDuration` is 5 minutes it is expected that the average ***sustained*** request rate to a **RethinkDB** cluster will be greater than, on average, 2 requests per second per node. The rational for this is simply the `decayDuration`; which decays averages over a period of time. If the average request rate per node is below two, the application will not benefit from using the Epsilon Greedy selection strategy. When the average request rate is below two the algorithm behaves similarly to a purely random selection with unnecessary computational overhead. The computational overhead is due to the calculation of the `EpsilonValue` for every host.
+Careful consideration of the `decayDuration` must be taken into account before using the Epsilon Greedy selection strategy. For example, when the `decayDuration` is 5 minutes it is expected that the average ***sustained*** request rate to a **RethinkDB** cluster will be greater than, on average, 2 requests per second per node. The rational for this is simply the `decayDuration`; which decays averages over a period of time. If the average request rate per node is below two, the application will not benefit from using the Epsilon Greedy selection strategy. When the average request rate is below two the algorithm behaves similarly to a purely random selection with unnecessary computational overhead. The computational overhead is due to the calculation of the `EpsilonValue` for every node in the cluster.
