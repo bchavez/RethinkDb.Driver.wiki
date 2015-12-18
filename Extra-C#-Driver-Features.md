@@ -193,6 +193,7 @@ result.ShouldBeEquivalentTo(new[]
 **Tip**: Use `nameof` in C#6 to maintain refactorable queries:
 
 ```
+.filter(g => g["points"].gt(9))
 .filter(g => g[nameof(Game.points)].gt(9))
 ```
 
