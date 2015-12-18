@@ -1,6 +1,6 @@
 In general, the **C#** driver and **Java** driver are both API compatible. The [**Java** documentation](http://rethinkdb.com/api/java/) can be followed easily without much trouble.
 
-The **C#** driver, however, offers additional language syntax that goes beyond the original **Java** driver. The additional language features are highlighted here.
+The **C#** driver, however, offers additional language syntax that goes beyond the original **Java** driver. The additional language features are highlighted below.
 
 ----
 
