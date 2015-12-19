@@ -20,7 +20,7 @@ The **C#** driver supports additional integrated language ReQL features such as 
 * [Differences Between the C# and Java driver](https://github.com/bchavez/RethinkDb.Driver/wiki/Differences-Between-C%23-and-Java-driver)
 * [Setting up Logging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
 
-#### Blog Posts
+#### Tutorials and Blog Posts
 * [Getting Started with RethinkDB and ASP.NET 5](http://www.khalidabuhakmeh.com/getting-started-with-rethinkdb-and-asp-net-5)
 
 #### Talks
@@ -32,3 +32,7 @@ If you're interested in making a contribution or want to build the driver manual
 * [Getting Started](https://github.com/bchavez/RethinkDb.Driver/wiki/Getting-Started)
 * [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Unit-Tests)
 * [Protocol Debugging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
+
+#### Internal Design Notes
+* [Threading Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/15)
+* [Connection Pooling Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/17)
