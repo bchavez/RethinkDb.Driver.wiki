@@ -56,10 +56,10 @@ To generate the intermediate JSON files required by this **C#** driver:
    `./configure --allow-fetch`
 3. Next,
 
-   ```
-    make build/drivers/java/proto_basic.json`
-    make build/drivers/java/java_term_info.json`
-   ```
+```
+make build/drivers/java/proto_basic.json
+make build/drivers/java/java_term_info.json
+```
 
 The required JSON files will be in the following locations:
 * `rethinkdb/build/drivers/java/proto_basic.json`
