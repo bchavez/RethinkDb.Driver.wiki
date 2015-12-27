@@ -66,7 +66,7 @@ Cursor<int> result = r.range(1,4).run<int>();
 ```
 *Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`. Since the server's response for the query above is a `stream` it is the responsibility of the driver to return a cursor. Also note, in the example above, `run<T>` `T` specifies the cursor item type.
 
-There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor should use `.runCursor<T>()`. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
+There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor should use the `.runCursor<T>()` **run helper**. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
 
 ```
 Cursor<int> result = r.range(1,4).runCursor<int>(conn);
