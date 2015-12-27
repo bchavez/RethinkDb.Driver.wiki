@@ -4,7 +4,7 @@ In order for the **C#** driver to maintain API compatibility with the official d
 
 There are two consequences to using the `.run()` method:
 
-1. The execution context of `.run()` goes through the **DLR**. The **DLR** does incur a slight performance tax.
+1. The execution context of `.run()` goes through the **DLR**. The **DLR** incurs a slight performance tax.
 2. An extra syntax burden is placed on the developer to get a strongly-typed result from `.run()`.
 
 The use of run helpers solve both issues above. To illustrate, consider the following example:
