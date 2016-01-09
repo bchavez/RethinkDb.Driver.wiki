@@ -31,7 +31,7 @@ var conn = r.connection()
             .timeout(60)
             .connect();
             
-int result = r.now().run<DateTimeOffset>(conn);
+var result = r.now().run<DateTimeOffset>(conn);
 ```
 
 The connection can be shared by multiple threads. The returned connection is ready to be used.
@@ -50,7 +50,7 @@ var conn = r.connectionPool()
             .discover(true)
             .connect();
 
-int result = r.now().run<DateTimeOffset>(conn);
+var result = r.now().run<DateTimeOffset>(conn);
 ```
 The connection can be used by multiple threads. The `.connect()` method returns when at least one connection to a node has been successfully established.
 
