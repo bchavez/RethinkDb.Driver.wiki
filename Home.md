@@ -15,7 +15,7 @@ Install-Package RethinkDb.Driver -Pre
 
 Developers can follow the examples found in the official [ReQL documentation](http://rethinkdb.com/api/java/) for the ***Java*** driver.
 
-The **C#** driver supports additional integrated language ReQL features such as anonymous type arguments. The documentation for the extended **C#** driver features can be [found here](https://github.com/bchavez/RethinkDb.Driver/wiki/Additional-C%23-Driver-Features).
+The **C#** driver supports additional integrated language ReQL features such as anonymous type arguments. The documentation for the extended **C#** driver features can be [found here](https://github.com/bchavez/RethinkDb.Driver/wiki/Extra-C%23-Driver-Features).
 
 * [Query Examples](https://github.com/bchavez/RethinkDb.Driver/tree/master/Source/RethinkDb.Driver.Tests/ReQL)
 * [Extra C# Driver Features](https://github.com/bchavez/RethinkDb.Driver/wiki/Extra-C%23-Driver-Features)
