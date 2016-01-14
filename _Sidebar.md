@@ -34,5 +34,5 @@
 * [Getting Started](https://github.com/bchavez/RethinkDb.Driver/wiki/Getting-Started)
 * [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Unit-Tests)
 * [Protocol Debugging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
-  * [Threading Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/15)
-  * [Connection Pooling Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/17)
+* [Threading Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/15)
+* [Connection Pooling Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/17)
