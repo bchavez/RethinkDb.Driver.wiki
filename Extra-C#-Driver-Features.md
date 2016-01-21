@@ -133,7 +133,7 @@ Overriding the default `Converter.Serializer` requires including the **pseudo ty
 * `Converter.PocoArrayConverter`
 * `Converter.PocoExprConverter`
 
-The example below shows how to insert a `User` POCO object into a table:
+The example below shows how to insert and retrieve a `User` POCO object into a table:
 
 ```
 var user = new User
@@ -145,31 +145,15 @@ var user = new User
 
 var result = r.db(DbName).table(TableName)
               .insert(user).run(conn);
+
+var poco = r.db(DbName).table(TableName)
+            .get("pocoId").runAtom<User>(conn);
 ```
-
-
-----
-
-### Anonymous Type Support
-The **C#** driver supports the use of anonymous types in place of POCOs. For example, inserting an anonymous type into a table:
-
-```
-var user = new {
-             Name = "Brian",
-             Phone = "555.555.5555",
-             Birthday = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
-           };
-
-var result = r.db(DbName).table(TableName)
-              .insert(user).run(conn);
-
-```
-Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when serializing anonymous types.
 
 ----
 
 ### JObject Support
-Additionally, **JObject** support is first class. Inserting a **JObject** into a table is shown below:
+Additionally, **JObject** support is first class. Insert and retrieval of a **JObject** is shown below:
 
 ```
 var user = new JObject
@@ -181,29 +165,29 @@ var user = new JObject
 
 var result = r.db(DbName).table(TableName)
               .insert(user).run(conn);
+
+var jobj = r.db(DbName).table(TableName)
+            .get("myId").runAtom<JObject>(conn)
 ```
-  
 Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when serializing **JObject** types.
 
 ----
 
-### Reactive Extensions (Rx) Support
-
-[**Reactive Extensions (Rx)**](https://www.nuget.org/packages/Rx-Main) work well with this driver. Below is an example of how to subscribe to a change feed using **Rx**:
+### Anonymous Type Insert Support
+The **C#** driver supports the use of anonymous types in place of POCOs. For example, inserting an anonymous type into a table:
 
 ```
-var changes = r.db("marvel").table("heros")
-               .changes()
-               .runChanges<Hero>(conn);
+var user = new {
+             Name = "Brian",
+             Phone = "555.555.5555",
+             Birthday = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
+           };
 
-var observable = changes.ToObservable();
-observable.Subscribe(OnNext, OnError, OnCompleted);
+var result = r.db(DbName).table(TableName)
+              .insert(user).runResult(conn);
+
 ```
-Projects using **Rx** need to reference [**Rx-Main**](https://www.nuget.org/packages/Rx-Main) using **NuGet**. 
-
-***Note***: **Rx** is currently supported in **.NET 4.5 Framework**. **Rx** for **CoreCLR** isn't supported by **Rx** yet.
-
-More detailed examples can be [found here](https://github.com/bchavez/RethinkDb.Driver/tree/master/Source/RethinkDb.Driver.Tests/ReQL).
+Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when serializing anonymous types.
 
 ----
 
@@ -248,6 +232,26 @@ result.ShouldBeEquivalentTo(new[]
 .filter(g => g["points"].gt(9))
 .filter(g => g[nameof(Game.points)].gt(9))
 ```
+
+----
+
+### Reactive Extensions (Rx) Support
+
+[**Reactive Extensions (Rx)**](https://www.nuget.org/packages/Rx-Main) work well with this driver. Below is an example of how to subscribe to a change feed using **Rx**:
+
+```
+var changes = r.db("marvel").table("heros")
+               .changes()
+               .runChanges<Hero>(conn);
+
+var observable = changes.ToObservable();
+observable.Subscribe(OnNext, OnError, OnCompleted);
+```
+Projects using **Rx** need to reference [**Rx-Main**](https://www.nuget.org/packages/Rx-Main) using **NuGet**. 
+
+***Note***: **Rx** is currently supported in **.NET 4.5 Framework**. **Rx** for **CoreCLR** isn't supported by **Rx** yet.
+
+More detailed examples can be [found here](https://github.com/bchavez/RethinkDb.Driver/tree/master/Source/RethinkDb.Driver.Tests/ReQL).
 
 ----
 
