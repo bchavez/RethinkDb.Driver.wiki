@@ -38,3 +38,4 @@
 * [Protocol Debugging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
 * [Threading Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/15)
 * [Connection Pooling Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/17)
+* [Java/.NET Naming Convention](https://github.com/bchavez/RethinkDb.Driver/issues/18#issuecomment-171535799)
