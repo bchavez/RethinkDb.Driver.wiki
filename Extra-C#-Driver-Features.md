@@ -133,6 +133,58 @@ Overriding the default `Converter.Serializer` requires including the **pseudo ty
 * `Converter.PocoArrayConverter`
 * `Converter.PocoExprConverter`
 
+The example below shows how to insert a `User` POCO object into a table:
+
+```
+var user = new User
+           {
+               Name = "Brian",
+               Phone = "555.555.5555",
+               Birthday = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
+           };
+
+var result = r.db(DbName).table(TableName)
+              .insert(user).run(conn);
+```
+
+
+----
+
+### Anonymous Type Support
+The **C#** driver supports the use of anonymous types in place of POCOs. For example, inserting an anonymous type into a table:
+
+```
+var user = new {
+             Name = "Brian",
+             Phone = "555.555.5555",
+             Birthday = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
+           };
+
+var result = r.db(DbName).table(TableName)
+              .insert(user).run(conn);
+
+```
+Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when serializing anonymous types.
+
+----
+
+### JObject Support
+Additionally, **JObject** support is first class. Inserting a **JObject** into a table is shown below:
+
+```
+var user = new JObject
+    {
+        ["Name"] = "Brian",
+        ["Phone"] = "555.555.5555",
+        ["Birthday"] = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
+    };
+
+var result = r.db(DbName).table(TableName)
+              .insert(user).run(conn);
+```
+  
+Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when serializing **JObject** types.
+
 ----
 
 ### Reactive Extensions (Rx) Support
