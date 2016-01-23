@@ -67,7 +67,7 @@ There are two construction arguments for `RoundRobinHostPool` that control recon
 * `retryDelayMax` - The maximum retry delay. Default is 15 minutes.
 
 ##### Recommended Use
-Round Robin selection strategy works well as a general algorithm for applications. Round Robin selection offers very little overhead when selecting nodes to run queries. Developers should start with the Round Robin selection strategy until an alternative is needed.
+Round Robin selection strategy works well as a general algorithm for applications. Round Robin selection offers very little overhead when selecting nodes to run queries. Developers should start with the Round Robin selection strategy until an alternative node selection strategy is needed.
 
 -----
 
