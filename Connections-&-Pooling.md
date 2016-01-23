@@ -37,7 +37,7 @@ var conn = r.connection()
 var result = r.now().run<DateTimeOffset>(conn);
 ```
 
-The connection can be shared by multiple threads. The returned connection is ready to be used.
+The connection can be shared by multiple threads. The returned connection is ready to be used. Connection management is explicit. A failed connection must be manually `.reconnect()`ed in the event of a failed node.
 
 -----
 
