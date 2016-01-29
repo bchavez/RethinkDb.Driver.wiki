@@ -1,3 +1,10 @@
+```
+RethinkDb.Driver.ReGrid
+RethinkDb.Driver.Lobster
+RethinkDb.Driver.Fuse
+RethinkDb.Driver.FileStorage
+```
+
 Commands:
 ```
 rfs ls /foo
