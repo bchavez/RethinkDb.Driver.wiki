@@ -58,7 +58,13 @@ var all = r.db("marvel")
 
 ----
 
-#### `.runResult`
+#### `.runResult<T>`
+`.runResult<T>()` helps deserialize `T` object atom (`SUCCESS_ATOM`) or finished sequences `List<T>` (`SUCCESS_SEQUENCE`) `List<T>` server responses. 
+
+
+----
+
+#### `.runResult` DML
 `.runResult()` helps with DML type of result queries:
 ```
 var result = r.db("marvel").table("heros")
