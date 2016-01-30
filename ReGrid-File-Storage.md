@@ -3,7 +3,7 @@
 **ReGrid** is a file system on top of **RethinkDB**. **ReGrid** is similarly inspired by **GridFS** from **MongoDB**. With **ReGrid**, a large 4GB file can be broken up into chunks and stored on **RethinkDB** servers. The figure below shows how **ReGrid** distributes a large video file in chunks across a three node cluster.
 
 <img src="ReGridFig1.png" style="max-width: 100%" />
-(*Note:* Please ask permission before using figures in presentations, videos, or other works)
+(*Note:* Please [ask permission](https://twitter.com/bchavez) before using figures in presentations, videos, or other works)
 
 
 ### Getting Started
