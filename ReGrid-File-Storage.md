@@ -52,16 +52,16 @@ When a **File** is *uploaded* to a **Bucket** a path is specified in the destina
   <tr><th>Positive</th><th>Negative</th></tr>
   <tr>
      <td>
-      <strong>- 1</strong>: The most recent revision. <br />
-      <strong>- 2</strong>: The second most recent revision. <br />
-      <strong>- 3</strong>: The third most recent revision. <br />
-      etc...
-     </td>
-     <td>
       <strong>0</strong>: The original stored file.<br />
       <strong>1</strong>: The first revision.<br />
       <strong>2</strong>: The second revision.<br />
        etc...
+     </td>
+     <td>
+      <strong>- 1</strong>: The most recent revision. <br />
+      <strong>- 2</strong>: The second most recent revision. <br />
+      <strong>- 3</strong>: The third most recent revision. <br />
+      etc...
      </td>
   </tr>
 </table>
