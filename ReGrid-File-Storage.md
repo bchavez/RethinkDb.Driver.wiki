@@ -20,20 +20,23 @@ A **Bucket** is a logical set of files organized together. **File** *read/downlo
 
 * A **Bucket** requires a **RethinkDB** *database*.
 * A **RethinkDB** *database* can be partitioned into several **Buckets**.
-* Multiple **Buckets** in the same **RethinkDB** *database* are differentiated by **Bucket**'s namespace.
-* The default namespace for a **Bucket** is `fs`. 
+* Multiple **Buckets** in the same **RethinkDB** *database* are differentiated by a **Bucket**'s name.
+* The default name for a **Bucket** is `fs`. 
 
-The figure below illustrates the logical seperation of buckets within a single `MyFiles` database:
+The figure below illustrates the logical separation of buckets within a single `MyFiles` database:
 
 ###### Figure 2: Logical Buckets in `MyFiles` DB
 ![Figure 2: Physical Layout](BucketFig.png)
 
 In **Figure 2** above, there are three logical file **Bucket** stores in the `MyFiles` **RethinkDB** *database*. It is important to note `video.mp4` from the `fs` bucket is ***not the same file*** as `video.mp4` from the `dev` bucket. **Buckets** can be used to organize files in anyway developers see fit.
 
+To create a **Bucket** named `dev` in `MyFiles` simply:
+```
+var bucket = new Bucket(conn, "MyFiles", bucketName: "dev" );
+bucket.Mount(); // required before use...
+```
+Mounting the `dev` **Bucket** before use is required. `Mount` is necessary to ensure the existence of tables and indexes.
 
-```
-CODE EXAMPLE
-```
 
 
 ### Files
@@ -43,23 +46,47 @@ When a **File** is *uploaded* to a **Bucket** a path is specified in the destina
 ![Figure 1: Physical Layout](FileRevisionFig.png)
 
 #### Revision Numbers
-**Negative Revision Numbers**
+Negative Revision Numbers
 * `-1`: The most recent revision.
 * `-2`: The second most recent revision.
 * `-3`: The third most recent revision.
 * etc...
 
-**Positive Revision Numbers**
+Positive Revision Numbers
 * `0`: The original stored file.
 * `1`: The first revision.
 * `2`: The second revision.
 * etc...
 
+#### Upload
+The following code uploads a file to a **Bucket**:
+```
+var fileId = bucket.Upload("/video.mp4", videoBytes);
+```
+`fileId` will be the file reference for that specific *revision*. There are many methods on `bucket` that allow the use of IO streams and async methods.
 
+#### Download
+```
+//Downloads to a byte[]
+var bytes = bucket.DownloadAsBytesByName("/video.mp4");
+
+//Download revision:0 to a file stream on the client
+var fs = File.Open("/video_original.mp4", FileMode.Create);
+bucket.DownloadToStreamByName("/video.mp4", fs, revision: 0);
+fs.Close();
+```
+Caution using `DownloadAsBytes` as it returns a `byte[]` with `int.MaxValue` as a maximum size. For relatively large files use `DownloadToStream`. `DownloadToStream` does not have any maximum size limit beyond the host's OS file limitations on the client side.
+
+#### Seekable Downloads
+**ReGrid** supports starting downloads by seeking into part of a large file.
 
 ```
-CODE EXAMPLE
+CODE
 ```
+
+
+-----
+
 
 ### `rg`  Command Line Utility
 
