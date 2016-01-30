@@ -10,7 +10,7 @@
 A **Bucket** is a logical file system for a set of files. All file mutations are performed using a **Bucket**.
 
 
-#### Admin Command Line Tool
+#### `rg`  Command Line Utility
 
 
 ```

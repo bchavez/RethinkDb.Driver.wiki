@@ -31,7 +31,7 @@
 ### ReGrid File Storage
 * [What is ReGrid?](https://github.com/bchavez/RethinkDb.Driver/wiki/ReGrid-File-Storage)
 * [Buckets](https://github.com/bchavez/RethinkDb.Driver/wiki/ReGrid-File-Storage#buckets)
-* [Admin Command Line Tool]()
+* [`rg` Command Line Utility](https://github.com/bchavez/RethinkDb.Driver/wiki/ReGrid-File-Storage#admin-command-line-tool)
 
 ### Tutorials
 * [RethinkDB + ASP.NET 5](http://www.khalidabuhakmeh.com/getting-started-with-rethinkdb-and-asp-net-5)
