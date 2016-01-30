@@ -71,14 +71,14 @@ var fileId = bucket.Upload("/video.mp4", videoBytes);
 var bytes = bucket.DownloadAsBytesByName("/video.mp4");
 
 //Download revision:0 to a file stream on the client
-var fs = File.Open("/video_original.mp4", FileMode.Create);
-bucket.DownloadToStreamByName("/video.mp4", fs, revision: 0);
-fs.Close();
+var localFileStream = File.Open("C:\\video_original.mp4", FileMode.Create);
+bucket.DownloadToStreamByName("/video.mp4", localFileStream, revision: 0);
+localFileStream.Close();
 ```
 Caution using `DownloadAsBytes` as it returns a `byte[]` with `int.MaxValue` as a maximum size. For relatively large files use `DownloadToStream`. `DownloadToStream` does not have any maximum size limit beyond the host's OS file limitations on the client side.
 
-#### Seekable Downloads
-**ReGrid** supports starting downloads by seeking into part of a large file.
+#### Seekable Download
+**ReGrid** supports starting downloads at an offset by seeking into part of a large file.
 
 ```
 CODE
