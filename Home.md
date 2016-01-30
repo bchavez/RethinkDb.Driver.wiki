@@ -1,4 +1,4 @@
-<img src="images/GitHubBanner.png" style="max-width: 100%" />
+<img src="./images/GitHubBanner.png" style="max-width: 100%" />
 
 **RethinkDb.Driver** is a ReQL driver for [RethinkDB](http://rethinkdb.com/). This driver is closely ported from the official **Java** driver. Architecturally, both the **Java** driver and **C#** driver are very similar. This **C#** driver has some extra language features that adds some expressiveness over the **Java** driver (such as anonymous type optional arguments). 
 
