@@ -1,4 +1,4 @@
-### What is ReGrid?
+## What is ReGrid?
 
 **ReGrid** is a distributed file storage on top of **RethinkDB**. **ReGrid** is similarly inspired by **GridFS** from **MongoDB**. With **ReGrid**, a large 4GB file can be broken up into chunks and stored on **RethinkDB** servers. Later, the file can be retrieved by streaming the file's chunks back to the client. The figure below shows **ReGrid** storing a large video file in chunks across a three node cluster.
 
@@ -11,10 +11,10 @@
 * **Logical** refers to a logical location of data. A high-level user's view of the organization of files regardless of the *physical* layout of data.
 
 
-### Getting Started
+## Getting Started
 
 
-### Buckets
+## Buckets
 
 A **Bucket** is a logical set of files organized together. **File** *read/download* and *write/upload* operations are performed using a **Bucket**.
 
@@ -39,7 +39,7 @@ Mounting the `dev` **Bucket** before use is required. `Mount` is necessary to en
 
 
 
-### Files
+## Files
 
 When a **File** is *uploaded* to a **Bucket** a path is specified in the destination **Bucket**. Multiple *uploads* to the *same* path cause the file to be *revisioned*. **Figure 3** below shows the   
 
@@ -67,19 +67,52 @@ When a **File** is *uploaded* to a **Bucket** a path is specified in the destina
 </table>
 
 
-#### Upload
+## Upload
 The following code uploads a file to a **Bucket**:
 ```
+// Upload a file using byte[]
 var fileId = bucket.Upload("/video.mp4", videoBytes);
+
+// Upload a file using an IO stream
+Guid uploadId;
+using( var fileStream = File.Open("C:\\video.mp4", FileMode.Open) )
+using( var uploadStream = bucket.OpenUploadStream("/video.mp4") )
+{
+    uploadId = uploadStream.FileInfo.Id;
+    fileStream.CopyTo(uploadStream);
+}
 ```
 `fileId` will be the file reference for that specific *revision*. There are many methods on `bucket` that allow the use of IO streams and async methods.
 
-#### Download
+##### `UploadOptions`
+`UploadOptions` can be specified to control the `ChunkSizeBytes`. This value controls the size of the document chunks stored in the **RethinkDB**. Optionally, additional variable `Metadata` can be stored along with the uploaded file.
+
 ```
-//Downloads to a byte[]
+var opts = new UploadOptions();
+
+opts.SetMetadata(new
+    {
+        UserId = "123",
+        LastAccess = r.now(),
+        Roles = r.array("admin", "office"),
+        ContentType = "application/pdf"
+    });
+
+var id = bucket.Upload(testFile, TestBytes.HalfChunk, opts);
+
+var fileInfo = bucket.GetFileInfo(id);
+
+fileInfo.Metadata["UserId"].Value<string>().Should().Be("123");
+fileInfo.Dump();
+```
+
+
+## Download
+```
+// Downloads to a byte[]
 var bytes = bucket.DownloadAsBytesByName("/video.mp4");
 
-//Download revision:0 to a file stream on the client
+// Download revision:0 to a file stream on the client
 var localFileStream = File.Open("C:\\video_original.mp4", FileMode.Create);
 bucket.DownloadToStreamByName("/video.mp4", localFileStream, revision: 0);
 localFileStream.Close();
@@ -92,6 +125,7 @@ Caution using `DownloadAsBytes` as it returns a `byte[]` with `int.MaxValue` as 
 ```
 CODE
 ```
+
 
 
 -----
