@@ -1,11 +1,14 @@
 ### What is ReGrid?
 
-**ReGrid** is a file system on top of **RethinkDB**. **ReGrid** is similarly inspired by **GridFS** from **MongoDB**. With **ReGrid**, a large 4GB file can be broken up into chunks and stored on **RethinkDB** servers. The figure below shows how **ReGrid** distributes a large video file in chunks across a three node cluster.
+**ReGrid** is a distributed file storage on top of **RethinkDB**. **ReGrid** is similarly inspired by **GridFS** from **MongoDB**. With **ReGrid**, a large 4GB file can be broken up into chunks and stored on **RethinkDB** servers. Later, the file can be retrieved by streaming the file's chunks back to the client. The figure below shows **ReGrid** storing a large video file in chunks across a three node cluster.
 
-###### Figure 1: ReGrid Storage
-<img src="ReGridFig.png" style="max-width: 100%" />
+###### Figure 1: Physical Layout
+![Figure 1: Physical Layout](ReGridFig.png)
 (*Note:* Please [ask permission](https://twitter.com/bchavez) before using figures in presentations, videos, or other works. Thanks.)
 
+#### Important Terms
+* **Physical** refers to the physical topology, location, and layout of data.
+* **Logical** refers to a logical location of data. A high-level user's view of the organization of files regardless of the *physical* layout of data.
 
 
 ### Getting Started
@@ -20,8 +23,43 @@ A **Bucket** is a logical set of files organized together. **File** *read/downlo
 * Multiple **Buckets** in the same **RethinkDB** *database* are differentiated by **Bucket**'s namespace.
 * The default namespace for a **Bucket** is `fs`. 
 
-The figure below illustrates the logical seperation of buckets within a single "MyFiles" database:
-<img src="BucketFig.png" style="max-width: 70%; text-align: center;" />
+The figure below illustrates the logical seperation of buckets within a single `MyFiles` database:
+
+###### Figure 2: Logical Buckets in `MyFiles` DB
+![Figure 2: Physical Layout](BucketFig.png)
+
+In **Figure 2** above, there are three logical file **Bucket** stores in the `MyFiles` **RethinkDB** *database*. It is important to note `video.mp4` from the `fs` bucket is ***not the same file*** as `video.mp4` from the `dev` bucket. **Buckets** can be used to organize files in anyway developers see fit.
+
+
+```
+CODE EXAMPLE
+```
+
+
+### Files
+
+When a **File** is *uploaded* to a **Bucket** a path is specified in the destination **Bucket**. Multiple *uploads* to the *same* path cause the file to be *revisioned*. **Figure 3** below shows the   
+
+![Figure 1: Physical Layout](FileRevisionFig.png)
+
+#### Revision Numbers
+**Negative Revision Numbers**
+* `-1`: The most recent revision.
+* `-2`: The second most recent revision.
+* `-3`: The third most recent revision.
+* etc...
+
+**Positive Revision Numbers**
+* `0`: The original stored file.
+* `1`: The first revision.
+* `2`: The second revision.
+* etc...
+
+
+
+```
+CODE EXAMPLE
+```
 
 ### `rg`  Command Line Utility
 
