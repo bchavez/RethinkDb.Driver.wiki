@@ -45,12 +45,29 @@ When a **File** is *uploaded* to a **Bucket** a path is specified in the destina
 
 ![Figure 1: Physical Layout](FileRevisionFig.png)
 
+
 #### Revision Numbers
+
+<table>
+  <tr><th>Positive</th><th>Negative</th></tr>
+  <tr>
+     <td>
+      `-1`: The most recent revision. <br />
+      `-2`: The second most recent revision. <br />
+      `-3`: The third most recent revision. <br />
+      etc...
+     </td>
+     <td>
+      `0`: The original stored file.<br />
+      `1`: The first revision.<br />
+      `2`: The second revision.<br />
+       etc...
+     </td>
+  </tr>
+</table>
+
 Negative Revision Numbers
-* `-1`: The most recent revision.
-* `-2`: The second most recent revision.
-* `-3`: The third most recent revision.
-* etc...
+
 
 Positive Revision Numbers
 * `0`: The original stored file.
