@@ -28,6 +28,9 @@
 * [Differences](https://github.com/bchavez/RethinkDb.Driver/wiki/Differences-Between-C%23-and-Java-driver)
 * [Java ReQL API Documentation](http://rethinkdb.com/api/java/)
 
+### ReGrid File Storage
+* [What is ReGrid?](https://github.com/bchavez/RethinkDb.Driver/wiki/ReGrid-File-Storage)
+
 ### Tutorials
 * [RethinkDB + ASP.NET 5](http://www.khalidabuhakmeh.com/getting-started-with-rethinkdb-and-asp-net-5)
 * [The RethinkDB Java Driver](https://www.youtube.com/watch?v=emjzNpKoNkM)
