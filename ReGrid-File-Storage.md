@@ -3,7 +3,7 @@
 **ReGrid** is a file system on top of **RethinkDB**. **ReGrid** is similarly inspired by **GridFS** from **MongoDB**. With **ReGrid**, a large 4GB file can be broken up into chunks and stored on **RethinkDB** servers. The figure below shows how **ReGrid** distributes a large video file in chunks across a three node cluster.
 
 ###### Figure 1: ReGrid Storage
-<img src="ReGridFig1.png" style="max-width: 100%" />
+<img src="ReGridFig.png" style="max-width: 100%" />
 (*Note:* Please [ask permission](https://twitter.com/bchavez) before using figures in presentations, videos, or other works. Thanks.)
 
 
@@ -20,6 +20,8 @@ A **Bucket** is a logical set of files organized together. **File** *read/downlo
 * Multiple **Buckets** in the same **RethinkDB** *database* are differentiated by **Bucket**'s namespace.
 * The default namespace for a **Bucket** is `fs`. 
 
+The figure below illustrates the logical seperation of buckets within a single "MyFiles" database:
+<img src="BucketFig.png" style="max-width: 70%; text-align: center;" />
 
 ### `rg`  Command Line Utility
 
