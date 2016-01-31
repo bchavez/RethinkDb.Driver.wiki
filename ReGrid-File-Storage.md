@@ -119,7 +119,7 @@ localFileStream.Close();
 ```
 Caution using `DownloadAsBytes` as it returns a `byte[]` with `int.MaxValue` as a maximum size. For relatively large files use `DownloadToStream`. `DownloadToStream` does not have any maximum size limit beyond the host's OS file limitations on the client side.
 
-### Seekable Download Stream
+### Seekable Download Streams
 **ReGrid** supports starting downloads at an offset by seeking into part of a large file.
 
 ```
