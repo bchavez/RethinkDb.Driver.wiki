@@ -142,7 +142,7 @@ var file = bucket.GetFileInfoByName(testfile);
 bucket.DeleteFileRevision(file.Id, softDelete: true);
 ```
 
-Remember, multiple uploads to the same file path will not over-write a file, but cause the file to be *revisioned*. Deleting a file is deleting a *revision* of that file. A convenience method `DeleteAllRevisions` exists that deletes file *revisions* one-by-one, iteratively. If there is a failure during the iteratively deletion some *revisions* of the deleted files might still exist and may not appear fully deleted.
+Remember, multiple uploads to the same file path will not overwrite a file. Uploading files to the same path cause the file to be *revisioned*. Deleting a file is deleting a *revision* of that file. A convenience method `DeleteAllRevisions` exists that deletes file *revisions* one-by-one, iteratively. If there is a failure during the iterative deletion some *revisions* of the deleted files might still exist and may not appear fully removed from the file system.
 
 Recommended Usage: Always delete files softly. Space can be reclaimed later by using the `GridUtility` class to reclaim space occupied by softly-deleted files and associated chunks. If "overwrite" semantics is desired delete the original file upload before uploading a new one to the same path. 
 
