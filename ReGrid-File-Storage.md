@@ -84,7 +84,7 @@ using( var uploadStream = bucket.OpenUploadStream("/video.mp4") )
 ```
 `fileId` will be the file reference for that specific *revision*. There are many methods on `bucket` that allow the use of IO streams and async methods.
 
-##### `UploadOptions`
+### `UploadOptions`
 `UploadOptions` can be specified to control the `ChunkSizeBytes`. This value controls the size of the document chunks stored in the **RethinkDB**. Optionally, additional variable `Metadata` can be stored along with the uploaded file.
 
 ```
