@@ -133,7 +133,11 @@ using( var stream = bucket.OpenDownloadStream("/video.mp4", options: opts) )
 }
 ```
 
+## Delete
+By default, **ReGrid** will 
+```
 
+```
 
 -----
 
