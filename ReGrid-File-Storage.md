@@ -1,6 +1,6 @@
 ## What is ReGrid?
 
-**ReGrid** is a distributed file storage on top of **RethinkDB**. **ReGrid** is similarly inspired by **GridFS** from **MongoDB**. With **ReGrid**, a large 4GB file can be broken up into chunks and stored on a **RethinkDB** cluster. Later, the file can be retrieved by streaming the file back to the client. The figure below shows **ReGrid** storing a large video file in chunks across a three node cluster.
+**ReGrid** is a distributed large file store on top of **RethinkDB**. **ReGrid** is similarly inspired by **GridFS** from **MongoDB**. With **ReGrid**, a large 4GB file can be broken up into chunks and stored on a **RethinkDB** cluster. Later, the file can be retrieved by streaming the file back to the client. The figure below shows **ReGrid** storing a large video file in chunks across a three node cluster.
 
 ###### Figure 1: Physical Layout
 ![Figure 1: Physical Layout](ReGridFig.png)
