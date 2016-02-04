@@ -13,6 +13,12 @@
 
 ## Getting Started
 
+### Download & Install
+**NuGet Package [RethinkDb.Driver.ReGrid](https://www.nuget.org/packages/RethinkDb.Driver.ReGrid/)**
+
+```
+Install-Package RethinkDb.Driver.ReGrid -Pre
+```
 
 ## Buckets
 
