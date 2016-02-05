@@ -4,7 +4,7 @@
 
 ###### Figure 1: Physical Layout
 ![Figure 1: Physical Layout](ReGridFig.png)
-(*Note:* Please [ask permission](https://twitter.com/bchavez) before using figures in presentations, videos, or other works. Thanks.)
+(*Note:* Please [ask before using](https://twitter.com/bchavez) figures in presentations, videos, or other works. Thanks.)
 
 #### Important Terms
 * **Physical view** refers to the low-level view of the physical topology, location, and layout of raw file data.
