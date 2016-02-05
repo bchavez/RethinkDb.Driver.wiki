@@ -109,7 +109,6 @@ var id = bucket.Upload(testFile, TestBytes.HalfChunk, opts);
 var fileInfo = bucket.GetFileInfo(id);
 
 fileInfo.Metadata["UserId"].Value<string>().Should().Be("123");
-fileInfo.Dump();
 ```
 
 
