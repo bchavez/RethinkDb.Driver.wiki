@@ -261,7 +261,7 @@ Suppose we have the following `async` method that consumes a change feed on a `c
 
 
 ##### Asynchronous Consumption
-If *asynchronous* consumption of change feed items is desired, the iteration must be manually driven as there is no `IEumerableAsync` pattern in **C#**/.NET. *Asynchronous* consumption of change feed items is achieved by using a `while` loop and `await MoveNextAsync()` as shown below:
+If *asynchronous* consumption of change feed items is desired, the iteration must be driven manually as there is no `IEumerableAsync` pattern in **C#**/.NET. *Asynchronous* consumption of change feed items is achieved by using a `while` loop and `await MoveNextAsync()` as shown below:
 
 ```
 1  public static async Task HandleUpdates()
