@@ -120,48 +120,6 @@ In the example above, `var result = await` is used in conjunction with the `.run
 
 ----
 
-### Consuming Changefeeds
-
-##### Synchronous Consumption
-Suppose we have the following `async` method that consumes a change feed on a `chat` table. Assume a single thread named **Thread A** enters `HandleUpdates()`:
-
-```
-1  public static async Task HandleUpdates()
-2  {
-3     var conn = r.connection().connect();
-4     var feed = await r.db("test").table("chat")
-5                       .changes().runChangesAsync<ChatMessage>(conn);
-6
-7     foreach (var message in feed){
-8       Console.WriteLine($"{message.User}: {message.Text}");
-9     }
-10 }
-```
-
-**Thread A** on **Line 4** *asynchronously* awaits on the establishment of a `Cursor` object that can be readily consumed by the `foreach` loop *synchronously*. **Line 4** and **Line 7-9** do not *asynchronously* consume changes on a *per item* basis.
-
-**Thread A** begins iteration over the `feed` in the `foreach` loop as shown in **Line 7-9** above. Each change iteration over `feed` is a *synchronous* operation for **Thread A**.  If there are no changes yet to be consumed the iteration is **blocking** on **Line 7** in the example above.
-
-
-##### Asynchronous Consumption
-If *asynchronous* consumption of change feed items is desired, the iteration must be manually driven as there is no `IEumerableAsync` pattern in **C#**/.NET. *Asynchronous* consumption of change feed items is achieved by using a `while` loop and `await MoveNextAsync()` as shown below:
-
-```
-1  public static async Task HandleUpdates()
-2  {
-3     var conn = r.connection().connect();
-4     var feed = await r.db("test").table("chat")
-5                       .changes().runChangesAsync<ChatMessage>(conn);
-6
-7     while (await feed.MoveNextAsync()){
-8       var message = feed.Current;
-9       Console.WriteLine($"{message.User}: {message.Text}");
-10    }
-11 }
-```
-
-----
-
 ### Poco Support
 This **C#** driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. The default serializer can be overridden by replacing the `JsonSerializer` in the `Converter.Serializer` static property.
 ```
@@ -276,6 +234,50 @@ result.ShouldBeEquivalentTo(new[]
 .filter(g => g["points"].gt(9))
 .filter(g => g[nameof(Game.points)].gt(9))
 ```
+
+----
+
+### Consuming Changefeeds
+
+##### Synchronous Consumption
+Suppose we have the following `async` method that consumes a change feed on a `chat` table. Assume a single thread named **Thread A** enters `HandleUpdates()`:
+
+```
+1  public static async Task HandleUpdates()
+2  {
+3     var conn = r.connection().connect();
+4     var feed = await r.db("test").table("chat")
+5                       .changes().runChangesAsync<ChatMessage>(conn);
+6
+7     foreach (var message in feed){
+8       Console.WriteLine($"{message.User}: {message.Text}");
+9     }
+10 }
+```
+
+**Thread A** on **Line 4** *asynchronously* awaits on the establishment of a `Cursor` object that can be readily consumed by the `foreach` loop *synchronously*. **Line 4** and **Line 7-9** do not *asynchronously* consume changes on a *per item* basis.
+
+**Thread A** begins iteration over the `feed` in the `foreach` loop as shown in **Line 7-9** above. Each change iteration over `feed` is a *synchronous* operation for **Thread A**.  If there are no changes yet to be consumed the iteration is **blocking** on **Line 7** in the example above.
+
+
+##### Asynchronous Consumption
+If *asynchronous* consumption of change feed items is desired, the iteration must be manually driven as there is no `IEumerableAsync` pattern in **C#**/.NET. *Asynchronous* consumption of change feed items is achieved by using a `while` loop and `await MoveNextAsync()` as shown below:
+
+```
+1  public static async Task HandleUpdates()
+2  {
+3     var conn = r.connection().connect();
+4     var feed = await r.db("test").table("chat")
+5                       .changes().runChangesAsync<ChatMessage>(conn);
+6
+7     while (await feed.MoveNextAsync()){
+8       var message = feed.Current;
+9       Console.WriteLine($"{message.User}: {message.Text}");
+10    }
+11 }
+```
+
+See the [Reactive Extensions](#reactive-extensions-rx-support) integration for a more elegant solution for consuming change feeds.
 
 ----
 
