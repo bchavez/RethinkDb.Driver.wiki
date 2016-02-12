@@ -41,6 +41,7 @@
   * [Delete](https://github.com/bchavez/RethinkDb.Driver/wiki/ReGrid-File-Storage#delete)
 
 ### Tutorials
+* [Developer Preview: RethinkDB now available for Windows](http://rethinkdb.com/blog/rethinkdb-windows-preview/)
 * [RethinkDB + ASP.NET 5](http://www.khalidabuhakmeh.com/getting-started-with-rethinkdb-and-asp-net-5)
 * [The RethinkDB Java Driver](https://www.youtube.com/watch?v=emjzNpKoNkM)
 
