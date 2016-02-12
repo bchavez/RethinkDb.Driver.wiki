@@ -135,7 +135,7 @@ Overriding the default `Converter.Serializer` requires including the **pseudo ty
 * `Converter.PocoArrayConverter`
 * `Converter.PocoExprConverter`
 
-The example below shows how to insert and retrieve a `User` POCO object into a table:
+The example below shows how to insert and retrieve a `User` POCO object into and from a table:
 
 ```
 var user = new User
@@ -146,10 +146,12 @@ var user = new User
            };
 
 var result = r.db(DbName).table(TableName)
-              .insert(user).run(conn);
+              .insert(user).runResult(conn);
+
+var pocoId = result.GeneratedKeys[0];
 
 var poco = r.db(DbName).table(TableName)
-            .get("pocoId").runAtom<User>(conn);
+            .get(pocoId).runAtom<User>(conn);
 ```
 
 ----
@@ -166,12 +168,20 @@ var user = new JObject
     };
 
 var result = r.db(DbName).table(TableName)
-              .insert(user).run(conn);
+              .insert(user).runResult(conn);
+
+var objId = result.GeneratedKeys[0];
 
 var jobj = r.db(DbName).table(TableName)
             .get("myId").runAtom<JObject>(conn)
 ```
-Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when serializing **JObject** types.
+Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when ***serializing*** **JObject** types. 
+
+However, RethinkDB pseudo types are ***not*** converted during ***deserialization*** when the return result is a `JToken` derivative (in this case `JObject` in the example above). Newtonsoft will simply ***deserialize*** the JSON from RethinkDB as-is. Use the following to ***deserialize*** the **JObject** though the pseudo type converters.
+
+```
+var objWithTypes = jobj.ToObject<JObject>(RethinkDb.Driver.Net.Converter.Serializer);
+```  
 
 ----
 
