@@ -277,7 +277,7 @@ If *asynchronous* consumption of change feed items is desired, the iteration mus
 11 }
 ```
 
-See the [Reactive Extensions](#reactive-extensions-rx-support) integration for a more elegant solution for consuming change feeds.
+See the [Reactive Extensions](#reactive-extensions-rx-support) integration for a more elegant solution to consuming change feeds.
 
 ----
 
