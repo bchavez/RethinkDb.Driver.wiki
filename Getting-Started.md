@@ -16,8 +16,6 @@ The following build tasks are defined in [`BauBuild.cs`](https://github.com/bcha
 * `build clean` - Cleans up build.
 * `build astgen` - Regenerates C# AST classes from `*.json` files.
 * `build pack` - Builds local NuGet packages.
-* `build yamlimport` - Imports and cleans up freshly copied YAML tests from the Java driver. See [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Unit-Tests) page for more info.
-* `build testgen` - Generates C# unit tests from refined YAML tests.
 
 The following folders at the root checkout level be generated:
 * `__compile` - Contains the result of the build process.

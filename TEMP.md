@@ -43,3 +43,8 @@ rg 192.168.0.4 fsck /path/video.mp4
 
 rg 192.168.0.4 cleanup
 ```
+
+
+* `build yamlimport` - Imports and cleans up freshly copied YAML tests from the Java driver. See [Unit Tests](https://github.com/bchavez/RethinkDb.Driver/wiki/Unit-Tests) page for more info.
+* `build testgen` - Generates C# unit tests from refined YAML tests.
+
