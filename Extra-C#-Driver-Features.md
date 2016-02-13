@@ -8,14 +8,18 @@ The **C#** driver, however, offers additional language syntax that goes beyond t
 
 **Java** and **C#**
 ```
+//Java
 r.table("marvel").getAll("man_of_steel").optArg("index", "code_name")
                  .run(conn);
+//C#
+R.Table("marvel").GetAll("man_of_steel").OptArg("index", "code_name")
+                 .Run(conn);
 ```
 
 Additionally, the **C#** driver supports indexer operators allowing the use of anonymous types as optional arguments.
 ```
-r.table("marvel").getAll("man_of_steel")[new {index="code_name"}]
-                 .run(conn);
+R.Table("marvel").GetAll("man_of_steel")[new {index="code_name"}]
+                 .Run(conn);
 ```
 
 ----
@@ -27,12 +31,12 @@ r.table("marvel").getAll("man_of_steel")[new {index="code_name"}]
 r.table("marvel").get("12345")["field"]["subfield"] // Python
 r.table("marvel").get("12345")("field")("subfield") // JavaScript
 r.table("marvel").get("12345").getField("field").getField("subfield") //Java
-r.table("marvel").get("12345").getField("field").getField("subfield") // C#
+R.Table("marvel").Get("12345").GetField("field").GetField("subfield") // C#
 ```
 
 Additionally, the **C#** driver also supports `.bracket()` via indexer operator:
 ```
-r.table("marvel").get("12345")["field"]["subfield"] // C#
+R.Table("marvel").Get("12345")["field"]["subfield"] // C#
 ```
 
 ----
@@ -45,16 +49,16 @@ new Foobar {id = "a", Baz = 4, Qux = 4}
 
 // DLR dynamic
 /* var result is 4 of type dynamic */
-var result = r.table("foobar").get("a")["Baz"].run(conn);
+var result = R.Table("foobar").Get("a")["Baz"].Run(conn);
 
 /* long result is 4 of type long */
-long result = r.table("foobar").get("a")["Baz"].run(conn);
+long result = R.Table("foobar").Get("a")["Baz"].Run(conn);
 
 // Give the compiler and run-time more type information with run<T>()
 /* int result is 4 of type int */
-int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
+int  result = R.Table("foobar").Get("a")["Baz"].Run<int>(conn);
 ```
-*Notice* the result declarations `long` and `int` and their respective `run` and `run<T>` calls. The underlying deserializer, `Newtonsoft.Json` determined the underlying type (without `T`) is a `long`. Given `T` as `int`, the deserializer can make a more specific deserialization of the result.
+*Notice* the result declarations `long` and `int` and their respective `Run` and `Run<T>` calls. The underlying deserializer, `Newtonsoft.Json` determined the underlying type (without `T`) is a `long`. Given `T` as `int`, the deserializer can make a more specific deserialization of the result.
 
 ----
 
@@ -62,14 +66,14 @@ int  result = r.table("foobar").get("a")["Baz"].run<int>(conn);
 
 When the result of a query is a `stream` (ie: `query → stream`), be sure to declare that the expected result as a `Cursor<T>`. The following example below shows how to expect a cursor:
 ```
-Cursor<int> result = r.range(1,4).run<int>();
+Cursor<int> result = R.Range(1,4).run<int>();
 ```
-*Notice* the DLR magic above, `run<int>` returns `Cursor<int>` not `int`. Since the server's response for the query above is a `stream` it is the responsibility of the driver to return a cursor. Also note, in the example above, `run<T>` `T` specifies the cursor item type.
+*Notice* the DLR magic above, `Run<int>` returns `Cursor<int>` not `int`. Since the server's response for the query above is a `stream` it is the responsibility of the driver to return a cursor. Also note, in the example above, `Run<T>` `T` specifies the cursor item type.
 
-There is a slight performance cost to `run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor should use the `.runCursor<T>()` **run helper**. `.runCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
+There is a slight performance cost to `Run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor should use the `.RunCursor<T>()` **run helper**. `.RunCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
 
 ```
-Cursor<int> result = r.range(1,4).runCursor<int>(conn);
+Cursor<int> result = R.Range(1,4).RunCursor<int>(conn);
 
 foreach(var i in result){
    Console.WriteLine(i);
@@ -89,17 +93,17 @@ foreach(var i in result){
 
 The **C#** driver offers additional run helpers that bypass the **DLR** and offer better query syntax and performance. See the [**Run Helpers**](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers) page for more information.
 
-#### [`.runAtom`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runatom)
-#### [`.runCursor`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runcursor)
-#### [`.runResult`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runresult)
-#### [`.runChanges`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runchangest)
-#### [`.runGrouping`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#rungroupingtkeytitem)
+#### [`.RunAtom`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runatom)
+#### [`.RunCursor`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runcursor)
+#### [`.RunResult`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runresult)
+#### [`.RunChanges`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#runchangest)
+#### [`.RunGrouping`](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers#rungroupingtkeytitem)
 
 ----
 
 ### `async`/`await` support
 
-Every `.run()` method and associated [`.run*()` helper](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers) supports `async` and `await` calling conventions. For example:
+Every `.Run()` method and associated [`.Run*()` helper](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers) supports `async` and `await` calling conventions. For example:
 
 ```
 var games = new[]
@@ -110,13 +114,13 @@ var games = new[]
         new Game {id = 12, player = "Alice", points = 2, type = "free"},
     };
 
-var result = await r.db(DbName).table(TableName)
-                    .insert(games)
-                    .runResultAsync(conn);
+var result = await R.Db("mydb").Table("mytable")
+                    .Insert(games)
+                    .RunResultAsync(conn);
 
 result.AssertInserted(4);
 ```
-In the example above, `var result = await` is used in conjunction with the `.runResultAsync` helper. The **Task Parallel Library** in **.NET** is used to await the query's response from the **RethinkDB** server. This is the recommended approach for highly concurrent scenarios.
+In the example above, `var result = await` is used in conjunction with the `.RunResultAsync` helper. The **Task Parallel Library** in **.NET** is used to await the query's response from the **RethinkDB** server. This is the recommended approach for highly concurrent scenarios.
 
 ----
 
@@ -145,13 +149,13 @@ var user = new User
                Birthday = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
            };
 
-var result = r.db(DbName).table(TableName)
-              .insert(user).runResult(conn);
+var result = R.Db("mydb").Table("mytable")
+              .Insert(user).RunResult(conn);
 
 var pocoId = result.GeneratedKeys[0];
 
-var poco = r.db(DbName).table(TableName)
-            .get(pocoId).runAtom<User>(conn);
+var poco = R.Db("mydb").Table("mytable")
+            .Get(pocoId).RunAtom<User>(conn);
 ```
 
 ----
@@ -167,13 +171,13 @@ var user = new JObject
         ["Birthday"] = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
     };
 
-var result = r.db(DbName).table(TableName)
-              .insert(user).runResult(conn);
+var result = R.Db(DbName).Table(TableName)
+              .Insert(user).RunResult(conn);
 
 var objId = result.GeneratedKeys[0];
 
-var jobj = r.db(DbName).table(TableName)
-            .get("myId").runAtom<JObject>(conn)
+var jobj = R.Db(DbName).Table(TableName)
+            .Get("myId").RunAtom<JObject>(conn)
 ```
 Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when ***serializing*** **JObject** types. 
 
@@ -195,7 +199,7 @@ var user = new {
              Birthday = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
            };
 
-var result = r.db(DbName).table(TableName)
+var result = r.Db(DbName).Table(TableName)
               .insert(user).runResult(conn);
 
 ```
@@ -222,12 +226,12 @@ var games = new[]
     };
 
 List<TopPlayer> result =
-       r.expr(games)
-        .filter(g => g["points"].gt(9))
+       R.Expr(games)
+        .Filter(g => g["points"].Gt(9))
          // Anonymous type projection to shape the result
          // to fit into TopPlayer
-        .map(g => new { PlayerId = g["id"] })
-        .run<List<TopPlayer>>(conn);
+        .Map(g => new { PlayerId = g["id"] })
+        .Run<List<TopPlayer>>(conn);
 
 result.Dump();
 
@@ -241,8 +245,8 @@ result.ShouldBeEquivalentTo(new[]
 **Tip**: Use `nameof` in C#6 to maintain refactorable queries:
 
 ```
-.filter(g => g["points"].gt(9))
-.filter(g => g[nameof(Game.points)].gt(9))
+.Filter(g => g["points"].gt(9))
+.Filter(g => g[nameof(Game.points)].gt(9))
 ```
 
 ----
@@ -255,9 +259,9 @@ Suppose we have the following `async` method that consumes a change feed on a `c
 ```
 1  public static async Task HandleUpdates()
 2  {
-3     var conn = r.connection().connect();
-4     var feed = await r.db("test").table("chat")
-5                       .changes().runChangesAsync<ChatMessage>(conn);
+3     var conn = R.connection().connect();
+4     var feed = await R.Db("test").Table("chat")
+5                       .Changes().RunChangesAsync<ChatMessage>(conn);
 6
 7     foreach (var message in feed){
 8       Console.WriteLine($"{message.User}: {message.Text}");
@@ -276,9 +280,9 @@ If *asynchronous* consumption of change feed items is desired, the iteration mus
 ```
 1  public static async Task HandleUpdates()
 2  {
-3     var conn = r.connection().connect();
-4     var feed = await r.db("test").table("chat")
-5                       .changes().runChangesAsync<ChatMessage>(conn);
+3     var conn = R.Connection().Connect();
+4     var feed = await R.Db("test").Table("chat")
+5                       .Changes().RunChangesAsync<ChatMessage>(conn);
 6
 7     while (await feed.MoveNextAsync()){
 8       var message = feed.Current;
@@ -296,9 +300,9 @@ See the [Reactive Extensions](#reactive-extensions-rx-support) integration for a
 [**Reactive Extensions (Rx)**](https://www.nuget.org/packages/Rx-Main) work well with this driver. Below is an example of how to subscribe to a change feed using **Rx**:
 
 ```
-var changes = r.db("marvel").table("heros")
-               .changes()
-               .runChanges<Hero>(conn);
+var changes = R.Db("marvel").Table("heros")
+               .Changes()
+               .RunChanges<Hero>(conn);
 
 var observable = changes.ToObservable();
 observable.Subscribe(OnNext, OnError, OnCompleted);
@@ -321,8 +325,8 @@ new Foobar {id = "a", Baz = 1, Qux = 1}
 new Foobar {id = "b", Baz = 2, Qux = 2}
 new Foobar {id = "c", Baz = 3, Qux = 3}
 
-var exprA = r.table("foobar").get("a")["Baz"]; // 1
-var exprB = r.table("foobar").get("b")["Qux"]; // 2
+var exprA = R.Table("foobar").Get("a")["Baz"]; // 1
+var exprB = R.Table("foobar").Get("b")["Qux"]; // 2
 
 int result = (exprA + exprB + 1).run<int>(conn);
 
@@ -331,13 +335,13 @@ int result = (exprA + exprB + 1).run<int>(conn);
 ```
 The last line, `(exprA + exprB + 1)` is converted into an AST and sent to the server for evaluation *including* the `+ 1)` part. The `+ 1)` is not evaluated on the client. Here's what happens:
 
-The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator overload for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int -> ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.add(exprB).add(new Datum(1))`. Beautiful. :heart: 
+The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (also of type `ReqlExpr`), applies the `+` operator overload for adding two `ReqlExpr`s who's sum is also `ReqlExpr` (under the hood, all we're doing is `exprA.Add(exprB)`). Lastly, the evaluation moves right again to the last `+ 1)` but encounters an `int` type. The implicit conversion operator kicks in `(int -> ReqlExpr)` and converts `int` into a `Datum(1)` (which inherits from `ReqlExpr`). Finally, the last `+ Datum(1)` can be evaluated. The final equivalent ReQL sequence is: `exprA.Add(exprB).Add(new Datum(1))`. Beautiful. :heart: 
 
-The benefit of implicit conversion and operator overloads is better language integeration. For example, both `filter`s are equivalent:
+The benefit of implicit conversion and operator overloads is better language integration. For example, both `Filter`s are equivalent:
 
 ```
-.filter(g => g[nameof(Game.points)].gt(9))
-.filter(g => g[nameof(Game.points)] > 9)
+.Filter(g => g[nameof(Game.points)].gt(9))
+.Filter(g => g[nameof(Game.points)] > 9)
 ```
 
 Happy ReQL-ing! :rocket:

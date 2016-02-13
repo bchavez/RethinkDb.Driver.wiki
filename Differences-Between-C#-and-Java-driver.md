@@ -1,5 +1,17 @@
 There are very few differences between the official **Java** and **C#** driver. The minor differences are outlined here:
 
+#### Naming Conventions
+The **C#** driver follows .NET naming conventions when composing and running ReQL queries. The following example shows some casing differences:
+
+```
+//Java
+r.table("marvel").getAll("man_of_steel").optArg("index", "code_name")
+                 .run(conn);
+//C#
+R.Table("marvel").GetAll("man_of_steel").OptArg("index", "code_name")
+                 .Run(conn);
+```
+
 #### Raw Format Options
 The **Java** driver can accept ***format*** options in `runOpts` when calling `.run(conn, runOpts)`. The **Java** driver supports the following ***format*** options:
 
@@ -12,7 +24,7 @@ The ***format*** options bypass the **Java** `Converter`'s `$reql_type$` **pseud
 ##### Using `raw` types in C# driver
 To bypass the **C#** JSON deserialization converters and leave `$reql_type$` **pseudo types** as is, simply declare your expected types as `JObject`s. For example, 
 ```
-JObject result = r.now().run<JObject>(conn);
+JObject result = R.Now().Run<JObject>(conn);
 result["$reql_type$"].ToString().Should().Be("TIME");
 ```
 

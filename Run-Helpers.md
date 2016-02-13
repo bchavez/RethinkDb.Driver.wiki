@@ -1,24 +1,24 @@
 The official **RethinkDB** drivers expect developers to know the type of response returned from a given query. The **C#** driver and official **Java** driver follow the same paradigm.
 
-In order for the **C#** driver to maintain API compatibility with the official drivers, the `.run()` method return a `dynamic` type. The underlying `dynamic` type is determined by `Newtonsoft` and represents a best effort guess as to what the underlying type is. The [Dynamic Language Runtime (DLR) Integration](https://github.com/bchavez/RethinkDb.Driver/wiki/Extra-C%23-Driver-Features#dynamic-language-runtime-dlr-integration) goes into further detail.
+In order for the **C#** driver to maintain API compatibility with the official drivers, the `.Run()` method return a `dynamic` type. The underlying `dynamic` type is determined by `Newtonsoft` and represents a best effort guess as to what the underlying type is. The [Dynamic Language Runtime (DLR) Integration](https://github.com/bchavez/RethinkDb.Driver/wiki/Extra-C%23-Driver-Features#dynamic-language-runtime-dlr-integration) goes into further detail.
 
-There are two consequences to using the `.run()` method:
+There are two consequences to using the `.Run()` method:
 
-1. The execution context of `.run()` goes through the **DLR**. The **DLR** incurs a slight performance tax.
-2. An extra syntax burden is placed on the developer to get a strongly-typed result from `.run()`.
+1. The execution context of `.Run()` goes through the **DLR**. The **DLR** incurs a slight performance tax.
+2. An extra syntax burden is placed on the developer to get a strongly-typed result from `.Run()`.
 
 The use of run helpers solve both issues above. To illustrate, consider the following example:
 
 ```
-Cursor<Change<Hero>> changeFeed = r.db("marvel").table("heros")
-                                   .changes().run<Cursor<Change<Foo>>();
+Cursor<Change<Hero>> changeFeed = R.Db("marvel").Table("heros")
+                                   .Changes().Run<Cursor<Change<Foo>>();
 ```
 
-The syntax is a bit verbose and it invokes the **DLR** via `.run<T>()`. The above query can be written more simply (and gain a slight edge in performance) by using the `.runChanges` helper as shown below:
+The syntax is a bit verbose and it invokes the **DLR** via `.Run<T>()`. The above query can be written more simply (and gain a slight edge in performance) by using the `.RunChanges` helper as shown below:
 
 ```
-var changeFeed = r.db("marvel").table("heros")
-                  .changes().runChanges<Hero>();
+var changeFeed = R.Db("marvel").Table("heros")
+                  .Changes().RunChanges<Hero>();
 ```
 
 The full list of **Run Helpers** are outlined here:
@@ -29,13 +29,13 @@ The full list of **Run Helpers** are outlined here:
 When the response type for a query is a `SUCCESS_ATOM` the driver is expected to return an object of `T`. Typically, queries that return `singleRowSelection` are **atom** responses.
 
 ```
-Hero result = r.db("marvel").table("heros")
-              .get("iron_man")
-              .run<Hero>(conn);
+Hero result = R.Db("marvel").Table("heros")
+              .Get("iron_man")
+              .Run<Hero>(conn);
 
-var result = r.db("marvel").table("heros")
-              .get("iron_man")
-              .runAtom<Hero>(conn);
+var result = R.Db("marvel").Table("heros")
+              .Get("iron_man")
+              .RunAtom<Hero>(conn);
 ```
 
 ----
@@ -45,31 +45,31 @@ var result = r.db("marvel").table("heros")
 When the response type for a query is a `SUCCESS_SEQUENCE` or `SUCCESS_PARTIAL` the driver is expected to return a cursor.
 
 ```
-Cursor<Hero> all = r.db("marvel")
-                   .table("heros")
-                   .getAll("iron_man", "hulk", "thor")
-                   .run<Hero>(conn);
+Cursor<Hero> all = R.Db("marvel")
+                    .Table("heros")
+                    .GetAll("iron_man", "hulk", "thor")
+                    .Run<Hero>(conn);
 
-var all = r.db("marvel")
-           .table("heros")
-           .getAll("iron_man", "hulk", "thor")
-           .runCursor<Hero>(conn);
+var all = R.Db("marvel")
+           .Table("heros")
+           .GetAll("iron_man", "hulk", "thor")
+           .RunCursor<Hero>(conn);
 ```
 
 ----
 
 #### `.runResult<T>`
-`.runResult<T>()` helps deserialize `T` object atom (`SUCCESS_ATOM`) or finished sequences `List<T>` (`SUCCESS_SEQUENCE`) `List<T>` server responses. 
+`.RunResult<T>()` helps deserialize `T` object atom (`SUCCESS_ATOM`) or finished sequences `List<T>` (`SUCCESS_SEQUENCE`) `List<T>` server responses. 
 
 
 ----
 
 #### `.runResult` DML
-`.runResult()` helps with DML type of result queries:
+`.RunResult()` helps with DML type of result queries:
 ```
-var result = r.db("marvel").table("heros")
-              .insert({"name":"Iron Man"})
-              .runResult(conn);
+var result = R.Db("marvel").Table("heros")
+              .Insert({"name":"Iron Man"})
+              .RunResult(conn);
 /*
 {
     "deleted": 0,
@@ -87,9 +87,9 @@ In the example above, `result` is a strongly typed `Result` helper type with str
 With `Result` types, assertions can be made about the result. For example:
 
 ```
-var result = r.db("marvel").table("heros")
-              .insert({"name":"Iron Man"})
-              .runResult(conn)
+var result = R.Db("marvel").Table("heros")
+              .Insert({"name":"Iron Man"})
+              .RunResult(conn)
               .AssertNoErrors()
               .AssertInserted(1);
 ```
@@ -97,23 +97,23 @@ The example above ensures that there are 0 errors and 1 document inserted. Other
 
 ----
 
-#### `.runChanges<T>()`
+#### `.RunChanges<T>()`
 
-Change feed declaraitons can be combersome with a `dynamic` `.run()`. For exmaple,
-
-```
-Cursor<Change<Hero>> changeFeed = r.db("marvel").table("heros")
-                                   .changes().run<Cursor<Change<Foo>>();
-```
-
-Using the `runChanges<T>` helper reduces verbosity while type safety for `changeFeed` is preserved as `Cursor<Change<Hero>>`:
+Change feed declaraitons can be combersome with a `dynamic` `.Run()`. For exmaple,
 
 ```
-var changeFeed = r.db("marvel").table("heros")
-                  .changes().runChanges<Hero>();
+Cursor<Change<Hero>> changeFeed = R.Db("marvel").Table("heros")
+                                   .Changes().Run<Cursor<Change<Foo>>();
 ```
 
-`Change<T>` is a helper type that contains two properties, `NewValue` and `OldValue` of type `T`. When subscribing to `.changes()` the `changeFeed` cursor will fill with `Change<T>` items when the `changeFeed` cursor is enumerated over and as changes happen.
+Using the `RunChanges<T>` helper reduces verbosity while type safety for `changeFeed` is preserved as `Cursor<Change<Hero>>`:
+
+```
+var changeFeed = R.Db("marvel").Table("heros")
+                  .Changes().RunChanges<Hero>();
+```
+
+`Change<T>` is a helper type that contains two properties, `NewValue` and `OldValue` of type `T`. When subscribing to `.Changes()` the `changeFeed` cursor will fill with `Change<T>` items when the `changeFeed` cursor is enumerated over and as changes happen.
 
 ----
 
@@ -122,8 +122,8 @@ var changeFeed = r.db("marvel").table("heros")
 Consider the following query:
 ```
 IEnumerable<GroupedResult<string,Game>> result = 
-    r.expr(games).group("player")
-    .run<GroupedResult<string, Game>>(conn);
+    R.Expr(games).Group("player")
+     .Run<GroupedResult<string, Game>>(conn);
 
 foreach( var group in result )
 {
@@ -131,11 +131,11 @@ foreach( var group in result )
     group.Dump();
 }
 ```
-The same query can be simplified with the `runGrouping` helper:
+The same query can be simplified with the `RunGrouping` helper:
 ```
 var result = 
-    r.expr(games).group("player")
-    .runGrouping<string, Game>(conn);
+    R.Expr(games).Group("player")
+     .RunGrouping<string, Game>(conn);
 
 foreach( var group in result )
 {

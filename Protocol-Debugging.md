@@ -52,7 +52,7 @@ Thanks to [@neumino](https://github.com/rethinkdb/rethinkdb/issues/4812#issuecom
 
 ```
 r.expr(
-  r.table("foo").map(function(x) { return x.merge({foo: "bar"})}).build()
+  r.Table("foo").map(function(x) { return x.merge({foo: "bar"})}).build()
   // Or <your_query>.build()
 )
 ```

@@ -17,7 +17,7 @@ In each failure case, *when a node goes down*, it is the responsibility of the d
 *Tip:* [**Polly**](https://github.com/App-vNext/Polly) is a helpful .NET utility can help write **Circuit Breaker** and **Wait/Retry** code.
 
 ##### Async Connect
-Each `.connect()` method has an associated `.connectAsync()` for asynchronous establishment of a connection.
+Each `.Connect()` method has an associated `.ConnectAsync()` for asynchronous establishment of a connection.
 
 ##### Connection Lifetime
 Initializing a **RethinkDB** connection is expensive. A single `Connection` to a **RethinkDB** server or a `ConnectionPool` to a **RethinkDB** cluster should be created and connected at application start-up, one-time, for the duration of an application's lifetime. A single `Connection` or a `ConnectionPool` are both designed to be used by multiple concurrent threads. Additionally, reusing a single `Connection` or `ConnectionPool` after a failed query is safe as long as the network connection is still functional. Applications using **Inversion of Control** (IoC) containers should configure a single `Connection` or `ConnectionPool` as ***singleton*** lifetimes.
@@ -28,13 +28,13 @@ Initializing a **RethinkDB** connection is expensive. A single `Connection` to a
 
 To create one connection to a **RethinkDB** server (without connection pooling):
 ```
-var conn = r.connection()
-            .hostname(AppSettings.TestHost)
-            .port(AppSettings.TestPort)
-            .timeout(60)
-            .connect();
+var conn = R.Connection()
+            .Hostname(AppSettings.TestHost)
+            .Port(AppSettings.TestPort)
+            .Timeout(60)
+            .Connect();
             
-var result = r.now().run<DateTimeOffset>(conn);
+var result = R.Now().Run<DateTimeOffset>(conn);
 ```
 
 The connection can be shared by multiple threads. The returned connection is ready to be used. Connection management is explicit. A failed connection must be manually `.reconnect()`ed in the event of a failed node.
@@ -47,19 +47,19 @@ The connection can be shared by multiple threads. The returned connection is rea
 
 To create a connection pool using a round-robin node selection strategy:
 ```
-var conn = r.connectionPool()
-            .seed(new[] {"192.168.0.11:28015", "192.168.0.12:28015"})
-            .poolingStrategy(new RoundRobinHostPool())
-            .discover(true)
-            .connect();
+var conn = R.ConnectionPool()
+            .Seed(new[] {"192.168.0.11:28015", "192.168.0.12:28015"})
+            .PoolingStrategy(new RoundRobinHostPool())
+            .Discover(true)
+            .Connect();
 
-var result = r.now().run<DateTimeOffset>(conn);
+var result = R.Now().Run<DateTimeOffset>(conn);
 ```
-The connection can be used by multiple threads. The `.connect()` method returns when at least one connection to a node has been successfully established.
+The connection can be used by multiple threads. The `.Connect()` method returns when at least one connection to a node has been successfully established.
 
-The `.seed()` method seeds the driver with IP addresses of well-known cluster nodes. If `.discover(true)`, the driver attempts to discover new hosts when they are added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), will be discovered.
+The `.Seed()` method seeds the driver with IP addresses of well-known cluster nodes. If `.Discover(true)`, the driver attempts to discover new hosts when they are added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), will be discovered.
 
-The `.poolingStrategy(new RoundRobinHostPool())` provides a round-robin node selection strategy.
+The `.PoolingStrategy(new RoundRobinHostPool())` provides a round-robin node selection strategy.
 
 There are two construction arguments for `RoundRobinHostPool` that control reconnection intervals. Initially, when a host goes down the pool **supervisor** will wait a time span of `retryDelayInitial` before reconnecting to the node. If the reconnect fails, the retry delay is doubled. Doubling of the retry delay reaches a maximum when the retry delay is greater than `retryDelayMax`; thereafter, every subsequent retry is `retryDelayMax`.
 
@@ -79,13 +79,13 @@ A good overview of Epsilon Greedy can be found [here](http://stevehanov.ca/blog/
 To setup an epsilon greedy host pool:
 
 ```
-var conn = r.connectionPool()
-       .seed(new[] { "192.168.0.11:28015" })
-       .poolingStrategy(
+var conn = R.ConnectionPool()
+       .Seed(new[] { "192.168.0.11:28015" })
+       .PoolingStrategy(
            new EpsilonGreedyHostPool(decayDuration, EpsilonCalculator.Linear())
         )
-       .discover(true)
-       .connect();
+       .Discover(true)
+       .Connect();
 ```
 * `decayDuration` - The amount of time to cycle through all `EpsilonBuckets` (0...120). This decay duration is divided by `EpsilonBuckets` (default: 5 min / 120 buckets = 2.5 seconds per bucket). IE: The average will be taken every `decayDuration`/`EpsilonBuckets` seconds. To use the default `decayDuration` pass null for this argument.
 * `EpsilonCalculator` - Given the weighted average among `EpsilonBuckets` slot measurements, calculate the node's `EpsilonValue` using `EpsilonCalculator.Linear/Logarithmic/Polynomial(exponent)`.
