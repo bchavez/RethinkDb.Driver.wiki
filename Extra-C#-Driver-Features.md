@@ -199,7 +199,7 @@ var user = new {
              Birthday = new DateTime(1990, 8, 18, 0, 0, 0, DateTimeKind.Utc),
            };
 
-var result = r.Db(DbName).Table(TableName)
+var result = R.Db(DbName).Table(TableName)
               .insert(user).runResult(conn);
 
 ```
