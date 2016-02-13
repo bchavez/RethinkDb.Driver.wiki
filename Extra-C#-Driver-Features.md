@@ -200,7 +200,7 @@ var user = new {
            };
 
 var result = R.Db(DbName).Table(TableName)
-              .insert(user).runResult(conn);
+              .insert(user).RunResult(conn);
 
 ```
 Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when serializing anonymous types.
@@ -245,8 +245,8 @@ result.ShouldBeEquivalentTo(new[]
 **Tip**: Use `nameof` in C#6 to maintain refactorable queries:
 
 ```
-.Filter(g => g["points"].gt(9))
-.Filter(g => g[nameof(Game.points)].gt(9))
+.Filter(g => g["points"].Gt(9))
+.Filter(g => g[nameof(Game.points)].Gt(9))
 ```
 
 ----
@@ -340,7 +340,7 @@ The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (
 The benefit of implicit conversion and operator overloads is better language integration. For example, both `Filter`s are equivalent:
 
 ```
-.Filter(g => g[nameof(Game.points)].gt(9))
+.Filter(g => g[nameof(Game.points)].Gt(9))
 .Filter(g => g[nameof(Game.points)] > 9)
 ```
 
