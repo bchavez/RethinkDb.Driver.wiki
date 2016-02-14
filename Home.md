@@ -32,11 +32,11 @@ The **C#** driver supports additional integrated language ReQL features such as 
 <table>
         <tr>
             <td>
-				<h4><a href="http://www.youtube.com/watch?feature=player_embedded&v=1lyu1KKwC74">The RethinkDB Java Driver</a><h4>
+				<h4><a href="http://www.youtube.com/watch?feature=player_embedded&v=emjzNpKoNkM">The RethinkDB Java Driver</a><h4>
                 <a href=
-                "http://www.youtube.com/watch?feature=player_embedded&v=1lyu1KKwC74"
+                "http://www.youtube.com/watch?feature=player_embedded&v=emjzNpKoNkM"
                 target="_blank"><img alt="Java Driver" border="10" height="180"
-                src="http://img.youtube.com/vi/1lyu1KKwC74/0.jpg" width=
+                src="http://img.youtube.com/vi/emjzNpKoNkM/0.jpg" width=
                 "240"></a>
             </td>
         </tr>
