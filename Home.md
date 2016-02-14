@@ -28,11 +28,21 @@ The **C#** driver supports additional integrated language ReQL features such as 
 
 #### Talks
 * [The RethinkDB Java Driver](https://www.youtube.com/watch?v=emjzNpKoNkM)
-<a href=
-"http://www.youtube.com/watch?feature=player_embedded&v=emjzNpKoNkM"
-target="_blank"><img alt="Summer Time" border="10" height="180"
-src="http://img.youtube.com/vi/emjzNpKoNkM/0.jpg" width=
-"240"></a>
+
+<table>
+        <tr>
+            <td>
+				<h4><a href="http://www.youtube.com/watch?feature=player_embedded&v=1lyu1KKwC74">The RethinkDB Java Driver</a><h4>
+                <a href=
+                "http://www.youtube.com/watch?feature=player_embedded&v=1lyu1KKwC74"
+                target="_blank"><img alt="Java Driver" border="10" height="180"
+                src="http://img.youtube.com/vi/1lyu1KKwC74/0.jpg" width=
+                "240"></a>
+            </td>
+        </tr>
+
+</table>
+
 
 ### Driver Development
 If you're interested in making a contribution or want to build the driver manually, these pages might be helpful.
