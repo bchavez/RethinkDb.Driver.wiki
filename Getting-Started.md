@@ -16,6 +16,7 @@ The following build tasks are defined in [`BauBuild.cs`](https://github.com/bcha
 * `build clean` - Cleans up build.
 * `build astgen` - Regenerates C# AST classes from `*.json` files.
 * `build pack` - Builds local NuGet packages.
+* `build restore` - Restores NuGet (runtime and devtime) packages. You must run this first before opening *.sln files in Visual Studio.
 
 The following folders at the root checkout level be generated:
 * `__compile` - Contains the result of the build process.
