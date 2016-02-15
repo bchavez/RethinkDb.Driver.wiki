@@ -47,4 +47,3 @@ If you're interested in making a contribution or want to build the driver manual
 * [Protocol Debugging](https://github.com/bchavez/RethinkDb.Driver/wiki/Protocol-Debugging)
 * [Threading Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/15)
 * [Connection Pooling Architecture](https://github.com/bchavez/RethinkDb.Driver/issues/17)
-* [Java/.NET Naming Conventions](https://github.com/bchavez/RethinkDb.Driver/issues/18#issuecomment-171535799)
