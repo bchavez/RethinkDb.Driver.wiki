@@ -127,7 +127,7 @@ All `async` methods support `CancellationToken`. **Cancellation** pertains to th
 
 Additionally, in regards to `Cursor<T>.MoveNextAsync()`, the `CancellationToken` has no effect if the cursor still has buffered items to draw from. **Cancellation** in this regard pertains to the *wait* operation of an outstanding network request for more `Cursor` items.
 
-**Cancellation** on a `Cursor`'s `MoveNextAsync()` method is an ***enumerable safe*** operation. When a `TaskCanceledException` is thrown by a `CancellationToken`, the exception will not disrupt the ordering of cursor items. Since **Cancellation** will not cancel an already in-progress network request for more `Cursor` items, future calls to `MoveNextAsync` that are more patient will succeed at processing the network response, in order and in due time.
+**Cancellation** on a `Cursor`'s `MoveNextAsync()` method is an ***enumerable safe*** operation. When a `TaskCanceledException` is thrown by a `CancellationToken`, the exception will not disrupt the ordering of cursor items. Since **Cancellation** will not cancel an already in-progress network request for more `Cursor` items, future calls to `MoveNextAsync` that are more patient will succeed at processing the network response, in due time and in order.
 
 ----
 
