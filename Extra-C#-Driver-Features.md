@@ -122,6 +122,13 @@ result.AssertInserted(4);
 ```
 In the example above, `var result = await` is used in conjunction with the `.RunResultAsync` helper. The **Task Parallel Library** in **.NET** is used to await the query's response from the **RethinkDB** server. This is the recommended approach for highly concurrent scenarios.
 
+###### Cancellation Tokens
+All `async` methods support `CancellationToken`. **Cancellation** pertains to the semantic *wait* operation of a pending network request. **Cancellation** does not mean the cancellation or reversal of an execution of a query on the **RethinkDB** server. 
+
+Additionally, in regards to `Cursor<T>.MoveNextAsync()`, the `CancellationToken` has no effect if the cursor still has buffered items to draw from. **Cancellation** in this regard pertains to the *wait* operation of an outstanding network request for more `Cursor` items.
+
+**Cancellation** on a `Cursor`'s `MoveNextAsync()` method is an ***enumerable safe*** operation. When a `TaskCanceledException` is thrown, the exception will not disrupt the order of cursor items.  The initial **Cancellation** will not cancel an already in-progress network request for more `Cursor` items. Therefore, a `TaskCanceledException` will not disrupt the success of future precedent calls to `MoveNextAsync`. Network requests will still arrive in order and processed  at some later time.
+
 ----
 
 ### Poco Support
