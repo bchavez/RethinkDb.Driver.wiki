@@ -207,7 +207,7 @@ var user = new {
            };
 
 var result = R.Db(DbName).Table(TableName)
-              .insert(user).RunResult(conn);
+              .Insert(user).RunResult(conn);
 
 ```
 Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when serializing anonymous types.
