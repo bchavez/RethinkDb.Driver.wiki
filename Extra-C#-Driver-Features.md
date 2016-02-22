@@ -103,7 +103,7 @@ The **C#** driver offers additional run helpers that bypass the **DLR** and offe
 
 ### `async`/`await` support
 
-Every `.Run()` method and associated [`.Run*()` helper](https://github.com/bchavez/RethinkDb.Driver/wiki/Run-Helpers) supports `async` and `await` calling conventions. For example:
+Every `.Run()` method has a `.RunAsync*()` counterpart. For example:
 
 ```
 var games = new[]
