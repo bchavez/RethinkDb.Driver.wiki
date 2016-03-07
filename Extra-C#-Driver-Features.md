@@ -66,7 +66,7 @@ int  result = R.Table("foobar").Get("a")["Baz"].Run<int>(conn);
 
 When the result of a query is a `stream` (ie: `query → stream`), be sure to declare that the expected result as a `Cursor<T>`. The following example below shows how to expect a cursor:
 ```
-Cursor<int> result = R.Range(1,4).run<int>();
+Cursor<int> result = R.Range(1,4).Run<int>();
 ```
 *Notice* the DLR magic above, `Run<int>` returns `Cursor<int>` not `int`. Since the server's response for the query above is a `stream` it is the responsibility of the driver to return a cursor. Also note, in the example above, `Run<T>` `T` specifies the cursor item type.
 
