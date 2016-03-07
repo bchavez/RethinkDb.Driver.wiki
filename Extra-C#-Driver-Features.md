@@ -243,7 +243,7 @@ var result = R.Db(DbName).Table(TableName)
 
 var objId = result.GeneratedKeys[0];
 
-var jobj = R.Db(DbName).Table(TableName)
+var jObjRaw = R.Db(DbName).Table(TableName)
             .Get("myId").RunAtom<JObject>(conn)
 ```
 Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when ***serializing*** **JObject** types. 
@@ -251,7 +251,8 @@ Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used 
 However, RethinkDB pseudo types are ***not*** converted during ***deserialization*** when the return result is a `JToken` derivative (in this case `JObject` in the example above). Newtonsoft will simply ***deserialize*** the JSON from RethinkDB as-is. Use the following to ***deserialize*** the **JObject** though the pseudo type converters.
 
 ```
-var objWithTypes = jobj.ToObject<JObject>(RethinkDb.Driver.Net.Converter.Serializer);
+var jObjectWithoutPesudoTypes = 
+       jObjRaw.ToObject<JObject>(RethinkDb.Driver.Net.Converter.Serializer);
 ```  
 
 ----
