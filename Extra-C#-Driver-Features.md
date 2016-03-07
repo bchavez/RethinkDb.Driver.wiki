@@ -244,7 +244,7 @@ var result = R.Db(DbName).Table(TableName)
 var objId = result.GeneratedKeys[0];
 
 var jObjRaw = R.Db(DbName).Table(TableName)
-            .Get("myId").RunAtom<JObject>(conn)
+               .Get("myId").RunAtom<JObject>(conn)
 ```
 Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when ***serializing*** **JObject** types. 
 
