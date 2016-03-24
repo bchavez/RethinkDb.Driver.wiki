@@ -20,7 +20,7 @@ In each failure case, *when a node goes down*, it is the responsibility of the d
 Each `.Connect()` method has an associated `.ConnectAsync()` for asynchronous establishment of a connection.
 
 ##### Connection Lifetime
-Initializing a **RethinkDB** connection is expensive. A single `Connection` to a **RethinkDB** server or a `ConnectionPool` to a **RethinkDB** cluster should be created and connected at application start-up, one-time, for the duration of an application's lifetime. A single `Connection` or a `ConnectionPool` are both designed to be used by multiple concurrent threads. Additionally, reusing a single `Connection` or `ConnectionPool` after a failed query is safe as long as the network connection is still functional. Applications using **Inversion of Control** (IoC) containers should configure a single `Connection` or `ConnectionPool` as ***singleton*** lifetimes.
+Initializing a **RethinkDB** connection is expensive. A single `Connection` to a **RethinkDB** server or a `ConnectionPool` to a **RethinkDB** cluster should be created and connected at application start-up, one-time, for the duration of an application's lifetime. A single `Connection` and a `ConnectionPool` are both designed to be used by multiple concurrent threads. Additionally, reusing a single `Connection` and `ConnectionPool` after a failed query is safe as long as the network connection is still functional. Applications using **Inversion of Control** (IoC) containers should configure a single `Connection` or a `ConnectionPool` as ***singleton*** lifetimes.
 
 ----
 
