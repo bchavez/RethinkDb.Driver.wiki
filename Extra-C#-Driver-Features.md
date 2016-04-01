@@ -251,7 +251,8 @@ Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used 
 However, RethinkDB pseudo types are ***not*** converted during ***deserialization*** when the return result is a `JToken` derivative (in this case `JObject` in the example above). Newtonsoft will simply ***deserialize*** the JSON from RethinkDB as-is. Use the following to ***deserialize*** the **JObject** though the pseudo type converters.
 
 ```
-var birthdayAsDateTime = jObjRaw["Birthday"].ToObject<DateTime>(RethinkDb.Driver.Net.Converter.Serializer);
+var birthdayAsDateTime = 
+       jObjRaw["Birthday"].ToObject<DateTime>(RethinkDb.Driver.Net.Converter.Serializer);
 ```  
 
 ----
