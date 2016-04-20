@@ -65,7 +65,7 @@ var all = R.Db("marvel")
 ----
 
 #### `.RunResult` DML
-`.RunResult()` helps with DML type of result queries:
+`.RunResult()` helps with DML (data manipulation language) type of result queries:
 ```
 var result = R.Db("marvel").Table("heros")
               .Insert({"name":"Iron Man"})
