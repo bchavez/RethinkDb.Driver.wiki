@@ -25,7 +25,7 @@ The full list of **Run Helpers** are outlined here:
 
 ----
 
-#### `.runAtom`
+#### `.RunAtom`
 When the response type for a query is a `SUCCESS_ATOM` the driver is expected to return an object of `T`. Typically, queries that return `singleRowSelection` are **atom** responses.
 
 ```
@@ -40,7 +40,7 @@ var result = R.Db("marvel").Table("heros")
 
 ----
 
-#### `.runCursor`
+#### `.RunCursor`
 
 When the response type for a query is a `SUCCESS_SEQUENCE` or `SUCCESS_PARTIAL` the driver is expected to return a cursor.
 
@@ -58,13 +58,13 @@ var all = R.Db("marvel")
 
 ----
 
-#### `.runResult<T>`
+#### `.RunResult<T>`
 `.RunResult<T>()` helps deserialize `T` object atom (`SUCCESS_ATOM`) or finished sequences `List<T>` (`SUCCESS_SEQUENCE`) `List<T>` server responses. 
 
 
 ----
 
-#### `.runResult` DML
+#### `.RunResult` DML
 `.RunResult()` helps with DML type of result queries:
 ```
 var result = R.Db("marvel").Table("heros")
