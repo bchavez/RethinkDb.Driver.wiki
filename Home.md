@@ -11,6 +11,9 @@ This driver also aims for 100% API compatibility and ReQL completeness with the 
 Install-Package RethinkDb.Driver -Pre
 ```
 
+### Getting Help
+[**Slack**](http://slack.rethinkdb.com) <a href="http://slack.rethinkdb.com/"><img valign="middle"  src="http://slack.rethinkdb.com/badge.svg"></a> [(http://slack.rethinkdb.com)](http://slack.rethinkdb.com) is the primary means of getting help. If you don't receive the invite, check your spam folder. The `#general` channel has many users willing to help. If your **C#** related question can't be answered by anyone tag **@bchavez** in your question.
+
 ### Documentation
 
 Developers can follow the examples found in the official [ReQL documentation](http://rethinkdb.com/api/java/) for the ***Java*** driver. In general, the **C#** driver and **Java** driver are both API compatible.
