@@ -12,22 +12,6 @@ R.Table("marvel").GetAll("man_of_steel").OptArg("index", "code_name")
                  .Run(conn);
 ```
 
-#### Raw Format Options
-The **Java** driver can accept ***format*** options in `runOpts` when calling `.run(conn, runOpts)`. The **Java** driver supports the following ***format*** options:
-
-  * `time_format: 'raw'`
-  * `binary_format: 'raw'`
-  * `group_format: 'raw'`
-
-The ***format*** options bypass the **Java** `Converter`'s `$reql_type$` **pseudo type** to **native type** conversion. For example, specifying `time_format: 'raw'` leaves `$reql_type$:TIME` JSON objects as is.
-
-##### Using `raw` types in C# driver
-To bypass the **C#** JSON deserialization converters and leave `$reql_type$` **pseudo types** as is, simply declare your expected types as `JObject`s. For example, 
-```
-JObject result = R.Now().Run<JObject>(conn);
-result["$reql_type$"].ToString().Should().Be("TIME");
-```
-
 -------
 
 #### Internal Architecture Differences
