@@ -256,7 +256,7 @@ The **Java** and **C#** driver allow ***format*** options when calling `.Run(con
   * `group_format: 'raw'` - Leaves RethinkDB grouped data as `$reql_type$:GROUPED_DATA`.
 
 ##### Using `raw` types in C# driver
-To bypass the **C#** pseudo type conversion and leave `$reql_type$` **pseudo types** as is, simply declare your expected types as `JObject` and specify a format option. For example, 
+To bypass the **C#** pseudo type conversion and leave `$reql_type$` **pseudo types** as is, simply declare your expected types as `JObject` (or `JArray` depending on your result) and specify a format option. For example, 
 ```
 JObject result = R.Now().Run<JObject>(conn, new {time_format = "raw"});
 
