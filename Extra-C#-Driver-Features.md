@@ -248,11 +248,25 @@ var jObjRaw = R.Db(DbName).Table(TableName)
 ```
 Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used when ***serializing*** **JObject** types. 
 
-However, RethinkDB pseudo types are ***not*** converted during ***deserialization*** when the return result is a `JToken` derivative (in this case `JObject` in the example above). Newtonsoft will simply ***deserialize*** the JSON from RethinkDB as-is. Use the following to ***deserialize*** the **JObject** though the pseudo type converters.
+#### Raw Format Options
+The **Java** and **C#** driver allow ***format*** options when calling `.Run(conn, runOpts)`. When the underlying raw `$reql_type$` is desired the following format options will explicitly instruct the driver to leave `$reql_type$`s as-is in `JToken` derivative types (`JObject` or `JArray`):
 
+  * `time_format: 'raw'` - Leaves RethinkDB dates and times as `$reql_type$:TIME`.
+  * `binary_format: 'raw'` - Leaves RethinkDB binary as `$reql_type$:BINARY`.
+  * `group_format: 'raw'` - Leaves RethinkDB grouped data as `$reql_type$:GROUPED_DATA`.
+
+##### Using `raw` types in C# driver
+To bypass the **C#** pseudo type conversion and leave `$reql_type$` **pseudo types** as is, simply declare your expected types as `JObject` and specify a format option. For example, 
 ```
-var birthdayAsDateTime = 
-       jObjRaw["Birthday"].ToObject<DateTime>(RethinkDb.Driver.Net.Converter.Serializer);
+JObject result = R.Now().Run<JObject>(conn, new {time_format = "raw"});
+
+{
+   "$reql_type$":"TIME",
+   "epoch_time":1462248375.766,
+   "timezone":"+00:00"
+}
+
+result["$reql_type$"].ToString().Should().Be("TIME");
 ```  
 
 ----
