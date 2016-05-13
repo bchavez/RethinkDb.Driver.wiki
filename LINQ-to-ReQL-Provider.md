@@ -95,4 +95,4 @@ var results = R.Db(DbName).Table<Game>(TableName, conn)
     .ToList();
 ```
 
-The **LINQ** provider will use the `Points` index when **equality** operators are used in the `Where` clause. **greater than** and **less than** won't work ... yet. :wink:
+The **LINQ** provider will use the `Points` index when **equality** operators are used in the `Where` clause. **greater than** and **less than** don't work ... yet. :wink:
