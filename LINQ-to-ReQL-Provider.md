@@ -9,7 +9,7 @@ var games = new[]
        new Game {id = 12, Player = "Alice", Points = 2, Type = "free"},
    };
 
-// LINQ TO ReQL
+// LINQ to ReQL
 var results = R.Db("lobby").Table<Game>("games", conn)
     .Where(g => g.Player == "Alice" && g.Points > 5)
     .ToList();
