@@ -1,4 +1,4 @@
-The **C#** driver offers an experimental LINQ to ReQL driver for those who are looking for a more idiomatic **C#/.NET** experience when working with **RethinkDB**. Here's a quick example:
+The **C#** driver offers an experimental LINQ to ReQL driver for those who are looking for a more idiomatic **.NET** experience when working with **RethinkDB**. Here's a quick example:
 
 ```
 var games = new[]
