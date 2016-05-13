@@ -1,4 +1,4 @@
-The **C#** driver offers an experimental LINQ to ReQL driver for those who are looking for a more idiomatic .NET experience when working with **RethinkDB**.
+The **C#** driver offers an experimental LINQ to ReQL driver for those who are looking for a more idiomatic **C#/.NET** experience when working with **RethinkDB**. Here's a quick example:
 
 ```
 var games = new[]
@@ -16,12 +16,24 @@ var results = R.Db("lobby").Table<Game>("games", conn)
 
 results.Dump();
 
-     /*
+/* OUTPUT:
   {
     "id": 5,
     "Player": "Alice",
     "Points": 7,
     "Type": "free"
   }
-     */
+*/
 ```
+## Getting Started
+
+### Download & Install
+**NuGet Package [RethinkDb.Driver.Linq](https://www.nuget.org/packages/RethinkDb.Driver.Linq/)**
+
+```
+Install-Package RethinkDb.Driver.Linq -Pre
+```
+
+
+### Indexes
+### 
