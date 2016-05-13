@@ -70,7 +70,7 @@ Supported **LINQ** methods:
 * `OrderBy`
 * `Where`
 
-We will gladly accept PRs for any missing **LINQ** methods but tread carefully. :sunglasses:. **LINQ** providers have godlike complexity :angel: so any PR in this area will be held to the highest scrutiny. Please make an issue and let everyone know if you plan on doing any work on any parts of the **LINQ** provider.
+We will gladly accept PRs for any missing **LINQ** methods but tread carefully. :sunglasses:. **LINQ** providers have godlike complexity :angel: so any PR in this area will be held to the highest scrutiny. We please ask developers to make an issue and let everyone know before anyone attempts to work on any parts of the **LINQ** provider.
 
 ### Secondary Indexes
 There is ***very*** limited support for indexes. For example, given the following POCO decorated `Game` class:
