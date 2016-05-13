@@ -85,7 +85,7 @@ public class Game
 and the following query:
 ```
 // Query games table via LINQ to ReQL
-var results = R.Db(DbName).Table<Game>(TableName, conn)
+var results = R.Db("lobby").Table<Game>("games", conn))
     .Where(g => g.Points == 10)
     .ToList();
 ```
