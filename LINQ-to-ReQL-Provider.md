@@ -11,8 +11,8 @@ var games = new[]
 
 //Insert the games above...
 
-// Now, query games table via LINQ to ReQL
-var results = R.Db(DbName).Table<Game>(TableName, conn)
+// Now, query the games table via LINQ to ReQL
+var results = R.Db("lobby").Table<Game>("games", conn)
     .Where(g => g.Type == "free" && g.Points > 5)
     .OrderBy(g => g.Points)
     .ToList();
