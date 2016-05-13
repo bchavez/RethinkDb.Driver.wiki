@@ -9,14 +9,9 @@ var games = new[]
        new Game {id = 12, Player = "Alice", Points = 2, Type = "free"},
    };
 
-//Insert some games
-R.Db(DbName)
-   .Table(TableName)
-   .Insert(games)
-   .RunResult(conn)
-   .AssertInserted(4);
+//Insert the games above...
 
-// Query games table via LINQ to ReQL
+// Now, query games table via LINQ to ReQL
 var results = R.Db(DbName).Table<Game>(TableName, conn)
     .Where(g => g.Type == "free" && g.Points > 5)
     .OrderBy(g => g.Points)
