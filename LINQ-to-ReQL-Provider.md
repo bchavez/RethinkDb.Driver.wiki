@@ -1,4 +1,4 @@
-The **C#** driver offers an experimental **LINQ to ReQL** driver for those who are looking for a more idiomatic **.NET** experience when querying data from **RethinkDB**. Here's a quick example:
+Yo. So we heard you like **LINQ** so we put some **LINQ** in your **ReQL** and **RethinkDB**. The **C#** driver offers an experimental **LINQ to ReQL** driver for those who are looking for a more idiomatic **.NET** experience when querying data from **RethinkDB**. Here's a quick example:
 
 ```
 var games = new[]
@@ -42,7 +42,7 @@ results.Dump();
 */
 ```
 
-Pretty awesome right? How does one achieve magical *greatness* like this? Be a developer hero and continue reading below.
+Pretty awesome right? So, how does one achieve magical *greatness* like this? Be a developer hero and continue reading below.
  
 ## Getting Started
 
@@ -70,7 +70,7 @@ Supported **LINQ** methods:
 * `OrderBy`
 * `Where`
 
-We will gladly accept PRs for any missing **LINQ** methods (high-quality, low-maintenance code that is). :sunglasses:
+We will gladly accept PRs for any missing **LINQ** methods but tread carefully. :sunglasses:. **LINQ** providers have godlike complexity :angel: so any PR in this area will be held to the highest scrutiny. Please make an issue and let everyone know if you plan on doing any work on any parts of the **LINQ** provider.
 
 ### Secondary Indexes
 There is ***very*** limited support for indexes. For example, given the following POCO decorated `Game` class:
