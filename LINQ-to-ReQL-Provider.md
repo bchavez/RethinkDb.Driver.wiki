@@ -42,7 +42,7 @@ results.Dump();
 */
 ```
 
-Pretty awesome right? So, how does one achieve magical ***greatness*** like this? Be a developer hero and continue reading below.
+Pretty awesome right? Type-safety all around. So, how does one achieve magical ***greatness*** like this? Be a developer hero and continue reading below.
  
 ## Getting Started
 
