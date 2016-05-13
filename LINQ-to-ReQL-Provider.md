@@ -1,4 +1,4 @@
-Yo. So we heard you like **LINQ** ... so we put some **LINQ** in your **RethinkDB**. The **C#** driver offers an experimental **LINQ to ReQL** alternative to **ReQL** (and more idiomatic **.NET** experience) when querying data from **RethinkDB**. Here's a quick example:
+Yo. So we heard you like **LINQ** ... so we put some **LINQ** in your **RethinkDB**. The **C#** driver offers an experimental **LINQ to ReQL** alternative to **ReQL** (and a more idiomatic **.NET** experience) when querying data from **RethinkDB**. Here's a quick example:
 
 ```
 var games = new[]
