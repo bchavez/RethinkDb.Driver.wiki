@@ -17,12 +17,14 @@ var results = R.Db("lobby").Table<Game>("games", conn)
 results.Dump();
 
 /* OUTPUT:
+[
   {
     "id": 5,
     "Player": "Alice",
     "Points": 7,
     "Type": "free"
   }
+]
 */
 ```
 ## Getting Started
