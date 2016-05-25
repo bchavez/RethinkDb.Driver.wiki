@@ -1,0 +1,35 @@
+## GOTCHA!
+You have entered the dungeon of dragons. A collection of **Gotchas**. Things to lookout for when using the driver or they may cost you pain and headaches. Being aware of these will help you slay dragons should you encounter them in your journey to greatness. Take heed the warnings from your forefathers and foremothers for they have distilled onto you the knowledge so that you may succeed.  ***Beware, dragons ahead!***
+
+---------
+
+#### `$reql_type$` all up in my `JObject`
+This ***won't*** work:
+```
+var items = Table("foo").RunAtomAsync<IEnumerable<JObject>>(conn);
+```
+This **will**:
+```
+var items = Table("foo").RunAtomAsync<JArray>(conn);
+```
+See [Issue 65](https://github.com/bchavez/RethinkDb.Driver/issues/65).
+
+---------
+
+#### `if (expr == null)` and the spirit of `NullReferenceException`
+
+If you're building dynamic queries using ReQL terms if you compare:
+```
+if( expr == null )
+```
+You get a mysterious exception. However, this will work:
+```
+if( ReferenceEquals(expr, null) )
+```
+See [Issue 55](https://github.com/bchavez/RethinkDb.Driver/issues/55).
+
+---------
+
+
+
+
