@@ -11,7 +11,7 @@ Bad things happen when `DateTime.MinValue` is used. For example, this is common 
 DateTime.MinValue = 1/1/0001 12:00:00 AM
 ```
 
-The minimum date time supported by RehtinkDB is:
+The minimum [date time supported by RehtinkDB](https://www.rethinkdb.com/docs/dates-and-times/java/#technical-details) is:
 ```
 1/1/1400
 ```
