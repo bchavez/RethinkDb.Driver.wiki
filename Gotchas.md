@@ -3,6 +3,24 @@ You have entered the forest of goblins! A collection of **gotchas goblins** to l
 
 ---------
 
+#### Avoid using `DateTime.MinValue` in your types
+
+Bad things happen when `DateTime.MinValue` is used. For example, this is common in .NET:
+
+```
+DateTime.MinValue = 1/1/0001 12:00:00 AM
+```
+
+The minimum date time supported by RehtinkDB is:
+```
+1/1/1400
+```
+You will run into problems trying to fit `0001` into `14000`. Use `DateTime?` **nullable** to indicate a time has not been set.
+
+See [Issue 49](https://github.com/bchavez/RethinkDb.Driver/issues/49) and [66](https://github.com/bchavez/RethinkDb.Driver/issues/66)
+
+---------
+
 #### `$reql_type$` all up in my `JObject`
 This ***won't*** work:
 ```
