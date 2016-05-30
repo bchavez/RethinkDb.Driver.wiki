@@ -15,7 +15,7 @@ The minimum [date time supported by RehtinkDB](https://www.rethinkdb.com/docs/da
 ```
 1/1/1400
 ```
-You will run into problems trying to fit `0001` into `14000`. Use `DateTime?` **nullable** to indicate a time has not been set.
+You will run into problems trying to store `0001` when the minimum is `1400`. Use `DateTime?` **nullable** to indicate a time has not been set.
 
 See [Issue 49](https://github.com/bchavez/RethinkDb.Driver/issues/49) and [66](https://github.com/bchavez/RethinkDb.Driver/issues/66)
 
