@@ -17,7 +17,7 @@ The minimum [date time supported by RehtinkDB](https://www.rethinkdb.com/docs/da
 ```
 You will run into problems trying to store `0001` when the minimum is `1400`. Use `DateTime?` **nullable** to indicate a time has not been set.
 
-See [Issue 49](https://github.com/bchavez/RethinkDb.Driver/issues/49) and [66](https://github.com/bchavez/RethinkDb.Driver/issues/66). Additionally, **.NET Core** `MinValue` computations are different between **Windows** and **Linux**. See [dotnet/corefx:Issue 9019](https://github.com/dotnet/corefx/issues/9019).
+See [Issue 49](https://github.com/bchavez/RethinkDb.Driver/issues/49) and [66](https://github.com/bchavez/RethinkDb.Driver/issues/66). Additionally, **.NET Core** `DateTime.MinValue` calculations are different between **Windows** and **Linux** platforms. See [dotnet/corefx:Issue 9019](https://github.com/dotnet/corefx/issues/9019).
 
 The moral of story: Use `DateTime? foo = null` for `MinValue`.
 
