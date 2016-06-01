@@ -31,9 +31,8 @@ Debugging the JSON protocol can be useful when debugging driver issues. This dri
 Use the RethinkDB `EnableRethinkDbLogging()` extension method on an instance of `ILoggerFactory` to enable logging in startup code as shown in the example below:
 
 ```
-loggerFactory.MinimumLevel = LogLevel.Debug;
+//optional, loggerFactory = new LoggerFactory();
 loggerFactory.AddConsole(LogLevel.Debug);
-loggerFactory.AddDebug(LogLevel.Debug);
 loggerFactory.EnableRethinkDbLogging();
 ```
 
