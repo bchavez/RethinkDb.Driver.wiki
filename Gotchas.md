@@ -5,7 +5,7 @@ You have entered the forest of goblins! A collection of **gotchas goblins** to l
 
 #### Avoid using `DateTime.MinValue` in your types
 
-Bad things happen when `DateTime.MinValue` is used. For example, this is common in .NET:
+Bad things happen when `DateTime.MinValue` is used. For example, it is common in .NET to use `DateTime.MinValue`:
 
 ```
 DateTime.MinValue = 1/1/0001 12:00:00 AM
@@ -17,7 +17,9 @@ The minimum [date time supported by RehtinkDB](https://www.rethinkdb.com/docs/da
 ```
 You will run into problems trying to store `0001` when the minimum is `1400`. Use `DateTime?` **nullable** to indicate a time has not been set.
 
-See [Issue 49](https://github.com/bchavez/RethinkDb.Driver/issues/49) and [66](https://github.com/bchavez/RethinkDb.Driver/issues/66)
+See [Issue 49](https://github.com/bchavez/RethinkDb.Driver/issues/49) and [66](https://github.com/bchavez/RethinkDb.Driver/issues/66). Additionally, **.NET Core** `MinValue` computations are different between **Windows** and **Linux**. See [dotnet/corefx:Issue 9019](https://github.com/dotnet/corefx/issues/9019).
+
+The moral of story: Use `DateTime? foo = null` for `MinValue`.
 
 ---------
 
