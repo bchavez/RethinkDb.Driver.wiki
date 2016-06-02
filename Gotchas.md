@@ -5,7 +5,7 @@ You have entered the forest of goblins! A collection of **gotchas goblins** to l
 
 #### Avoid using `DateTime.MinValue` in your types
 
-Bad things happen when `DateTime.MinValue` is used. For example, it is common in .NET to use `DateTime.MinValue`:
+Bad things happen when `DateTime.MinValue` is used. For example, you might be tempted to use `DateTime.MinValue`:
 
 ```
 DateTime.MinValue = 1/1/0001 12:00:00 AM
