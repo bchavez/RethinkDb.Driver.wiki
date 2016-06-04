@@ -230,7 +230,7 @@ When the `Person` document is retrieved via `.Get` (or some other selection meth
 
 ### Document Access Object Support
 
-The `RethinkDb.Driver.Extras.Dao` namespace contains classes to help build Data/Document Access Object (DAOs) for applications. Consider the following:
+The `RethinkDb.Driver.Extras.Dao` namespace contains classes to help build **Data/Document Access Object (DAOs)** for applications. Consider the following:
 
 ```
 //Domain Object
