@@ -1,3 +1,5 @@
+<img src="./archlight.jpg" style="height: 200px; float: right;" />
+
 The **C#** driver supports two types of connections.
 
 * A **single** connection to a **RethinkDB** server.
