@@ -1,4 +1,4 @@
-<img src="./archlight.jpg" style="height: 200px; float: right;" />
+<img src="./archlight2.jpg" />
 
 The **C#** driver supports two types of connections.
 
