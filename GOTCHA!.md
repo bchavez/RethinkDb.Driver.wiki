@@ -1,4 +1,4 @@
-<img src="./Goblin.png" />
+<img src="./Goblin.jpg" />
 
 ------
 
