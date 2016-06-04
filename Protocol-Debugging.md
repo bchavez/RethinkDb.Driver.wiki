@@ -1,3 +1,5 @@
+<img src="./logging.jpg"/>
+
 ### .NET Framework / Mono Logging
 Debugging the JSON protocol can be useful when debugging driver issues. This driver uses `Common.Logging` for the logging infrastructure. To enable driver protocol logging add the following to your **App.config** (or **Web.config**):
 
