@@ -1,4 +1,7 @@
-## GOTCHA!
+<img src="./Goblin.png" />
+
+------
+
 You have entered the forest of goblins! A collection of **gotchas goblins** to lookout for when using the driver or they may cost you pain and headaches. Being aware of these **gotchas** will help you slay goblins should you encounter them in your journey to greatness. Take heed the warnings from your forefathers and foremothers for they have distilled onto you the knowledge so that you may succeed.  ***Beware, ugly goblins ahead!***
 
 ---------
