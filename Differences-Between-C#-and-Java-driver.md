@@ -1,3 +1,5 @@
+<img src="./differences.jpg" />
+
 There are very few differences between the official **Java** and **C#** driver. The minor differences are outlined here:
 
 #### Naming Conventions
