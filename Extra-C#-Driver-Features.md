@@ -226,6 +226,56 @@ public class Person : Document
 ```
 When the `Person` document is retrieved via `.Get` (or some other selection method) the **Id** field will not be empty.
 
+----
+
+### Document Access Object Support
+
+The `RethinkDb.Driver.Extras.Dao` namespace contains classes to help build Data/Document Access Object (DAOs) for applications. Consider the following:
+
+```
+//Domain Object
+public class Person : Document<Guid>
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+}
+
+//Person DAO
+public class PersonDao : RethinkDao<Person, Guid>
+{
+    public PersonDao(IConnection conn, string dbName, string tableName) 
+         : base(conn, dbName, tableName)
+    {
+    }
+
+    public Person FindUserByFirstName(string firstName)
+    {
+        return Table
+            .GetAll(firstName).OptArg("index", "firstNameIdx")
+            .Nth(0)
+            .RunAtom<Person>(conn);
+    }
+}
+```
+And use:
+```
+var dao = new PersonDao(conn, "query", "test");
+
+var person = new Person
+    {
+        FirstName = "Brian",
+        LastName = "Chavez"
+    };
+
+var savedDoc = dao.SaveOrUpdate(person);
+savedDoc.Id.Should().NotBeEmpty();
+
+newDoc.FristName = "Bryan";
+
+var updatedDoc = dao.SaveOrUpdate(newDoc);
+
+```
+*Notice:* All **Domain Objects** derive from `Document<IdT>`. Also, `PersonDao : RethinkDao<T,IdT>` will contain basic operations such as `Save`, `Update`, `Delete`, and `GetById`. The derived DAO can contain custom methods that execute more complex **ReQL** queries such as `FindUserByFirstName` in the example above.
 
 ----
 
