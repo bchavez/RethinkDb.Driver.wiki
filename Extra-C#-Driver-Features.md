@@ -275,7 +275,7 @@ newDoc.FristName = "Bryan";
 var updatedDoc = dao.SaveOrUpdate(newDoc);
 
 ```
-*Notice:* All **Domain Objects** derive from `Document<IdT>`. Also, `PersonDao : RethinkDao<T,IdT>` will contain basic operations such as `Save`, `Update`, `Delete`, and `GetById`. The derived DAO can contain custom methods that execute more complex **ReQL** queries such as `FindUserByFirstName` in the example above.
+*Notice:* All **Domain Objects** would derive from `Document<IdT>`. Also, `PersonDao : RethinkDao<T,IdT>` will contain basic operations such as `Save`, `Update`, `Delete`, and `GetById`. The derived DAO can contain custom methods that execute more complex **ReQL** queries such as `FindUserByFirstName` in the example above.
 
 ----
 
