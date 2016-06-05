@@ -117,7 +117,7 @@ var changeFeed = R.Db("marvel").Table("heros")
 
 ----
 
-#### `.runGrouping<TKey,TItem>()`
+#### `.RunGrouping<TKey,TItem>()`
 
 Consider the following query:
 ```
