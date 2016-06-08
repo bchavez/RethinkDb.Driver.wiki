@@ -9,7 +9,7 @@ The advantage of connection pooling is two fold: ***redundancy*** and ***load ba
 
 ##### Failure Scenarios
 
-While connection pools offer ***redundancy*** and ***load balancing***, the driver will not *retry* a failed query. A **failed query** can occur ***when a node goes down***:
+While connection pools offer ***redundancy*** and ***load balancing***, the driver will not *retry* a failed query. A **failed query** (as a result of a network communication error) can occur ***when connectivity to a node is lost***:
 
 * Incident threads waiting to write a query to the network stream of a down node will fail. An exception is thrown.
 * Threads awaiting responses from a down node will be notified via exception (faulted task). This applies to cursors and change feeds.
