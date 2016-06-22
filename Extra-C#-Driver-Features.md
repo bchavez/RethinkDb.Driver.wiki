@@ -533,7 +533,7 @@ private ReqlExpr IsForbidden(ReqlExpr x)
 var query = R.Expr(R.Array(5, 4, 3)).Filter(n => IsForbidden(n).Not());
 var queryString = query.ToRawString();
 ```
-Transmit the `queryString` over a **network**, store it in a **database**, inside a **config file**, or across **any applicaiton boundary**. Hidrate and bring the query back to life:
+Transmit the `queryString` over a **network**, store it in a **database**, inside a **config file**, or across **any applicaiton boundary**. Hydrate and bring the query back to life:
 
 ```
 var queryAst = R.FromRawString(queryString)
