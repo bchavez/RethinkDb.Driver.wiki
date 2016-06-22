@@ -537,7 +537,7 @@ Transmit the `queryString` over a **network**, store it in a **database**, insid
 
 ```
 var queryAst = R.FromRawString(queryString)
-                .Filter(x => x.Eq(5)); //And Filter Again!
+                .Filter(x => x.Ge(5)); //And Filter Again!
 
 var result = queryAst.Run(conn);
 result.Dump();
