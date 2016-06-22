@@ -537,7 +537,7 @@ var queryString = query.ToRawString();
 Transmit the `queryString` over a **network**, into **outer space**, store it in a **database**, inside a **config file**, or across **any applicaiton boundary**. Hydrate and bring the query back to life:
 
 ```
-var queryAst = R.FromRawString(queryString)
+var queryAst = R.FromRawString(queryString) // So far, numbers 5 and 4
                 .Filter(x => x.Ge(5)); //And Filter Again!
 
 var result = queryAst.Run(conn);
