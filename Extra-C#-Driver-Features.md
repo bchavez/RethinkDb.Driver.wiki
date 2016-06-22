@@ -499,7 +499,7 @@ ReqlFunction1 filter = expr => expr["Bar"].Gt(2);
 // Convert it to a string representation
 string filterSerialized = ReqlRaw.ToRawString(filter);
 ```
-Transmit the `filterSerialized` `string` over a **network**, store it in a **database**, or across **any application boundary**. Homie don't care :smiley_cat:. Bring the **ReQL expression** back to life for use in an executable query by calling `ReqlRaw.FromRawString(string)` as shown below:
+Transmit the `filterSerialized` `string` over a **network**, store it in a **database**, or inside a **config file**, or across **any application boundary**. Homie don't care :smiley_cat:. Bring the **ReQL expression** back to life for use in an executable query by calling `ReqlRaw.FromRawString(string)` as shown below:
 
 ```
 var filterExpr = ReqlRaw.FromRawString(filterSerialized);
@@ -518,6 +518,32 @@ result.Dump();
     "Tim": null
   }
 ]
+*/
+```
+
+###### Advanced: Seralize the whole AST term!
+Take it a step further and serialize the whole AST term. Holly cow :fire:.
+
+```
+private ReqlExpr IsForbidden(ReqlExpr x)
+{
+    return R.Expr(R.Array(1, 2, 3)).Contains(number => number.Eq(x));
+}
+
+var query = R.Expr(R.Array(5, 4, 3)).Filter(n => IsForbidden(n).Not());
+var queryString = query.ToRawString();
+```
+Transmit the `queryString` over a **network**, store it in a **database**, or inside a **config file**, or across **any applicaiton boundary**. Hidrate and bring the query back to life:
+
+```
+var queryAst = R.FromRawString(queryString)
+                .Filter(x => x.Eq(5)); //And Filter Again!
+
+var result = queryAst.Run(conn);
+result.Dump();
+
+/* OUTPUT:
+[5]
 */
 ```
 
