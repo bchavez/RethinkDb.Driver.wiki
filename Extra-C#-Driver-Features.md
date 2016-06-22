@@ -502,9 +502,9 @@ string filterSerialized = ReqlRaw.ToRawString(filter);
 Transmit the `filterSerialized` `string` over a **network**, store it in a **database**, or across **any application boundary**. Homie don't care :smiley_cat:. Bring the **ReQL expression** back to life for use in an executable query by calling `ReqlRaw.FromRawString(string)` as shown below:
 
 ```
-var filterTerm = ReqlRaw.FromRawString(filterSerialized);
+var filterExpr = ReqlRaw.FromRawString(filterSerialized);
 
-var result = R.Db("MyDb").Table("Foobar").Filter(filterTerm).Run(conn);
+var result = R.Db("MyDb").Table("Foobar").Filter(filterExpr).Run(conn);
 
 result.Dump();
 
