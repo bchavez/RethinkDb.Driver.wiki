@@ -478,4 +478,47 @@ The benefit of implicit conversion and operator overloads is better language int
 .Filter(g => g[nameof(Game.points)] > 9)
 ```
 
+----
+
+### Serializing ReQL Expressions
+
+The following is only possible with **C#**.
+
+Sometimes it's useful to serialize a **ReQL expression** across an application boundary. To do so, use the `ReqlRaw` **pseudo AST type** and it's associated `To  
+
+ 
+```
+//Objects inside Foobar table:
+new Foobar {id = "a", Bar = 1, Qux = 1}
+new Foobar {id = "b", Bar = 2, Qux = 2}
+new Foobar {id = "c", Bar = 3, Qux = 3}
+
+// Create a detached filter function
+ReqlFunction1 filter = expr => expr["Bar"].Gt(2);
+
+// Convert it to a string representation
+string filterSerialized = ReqlRaw.ToRawString(filter);
+```
+Transmit the `filterSerialized` `string` over a **network**, store it in a **database**, or across **any application boundary**. Bring the **ReQL expression** back to life for use in an executable query by doing the following:
+
+```
+var filterTerm = ReqlRaw.FromRawString(filterSerialized);
+
+var result = R.Db("MyDb").Table("Foobars").Filter(filterTerm).Run(conn);
+
+result.Dump();
+
+/* OUTPUT:
+[
+  {
+    "id": "c",
+    "Bar": 3,
+    "Baz": 3,
+    "Idx": "qux",
+    "Tim": null
+  }
+]
+*/
+```
+
 Happy ReQL-ing! :rocket:
