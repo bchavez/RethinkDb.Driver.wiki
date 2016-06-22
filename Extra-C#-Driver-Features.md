@@ -530,6 +530,7 @@ private ReqlExpr IsForbidden(ReqlExpr x)
     return R.Expr(R.Array(1, 2, 3)).Contains(number => number.Eq(x));
 }
 
+//Pick numbers that are not 1, 2, or 3 in the sequence 5, 4, 3.
 var query = R.Expr(R.Array(5, 4, 3)).Filter(n => IsForbidden(n).Not());
 var queryString = query.ToRawString();
 ```
