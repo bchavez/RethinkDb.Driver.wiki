@@ -499,7 +499,7 @@ ReqlFunction1 filter = expr => expr["Bar"].Gt(2);
 // Convert it to a string representation
 string filterSerialized = ReqlRaw.ToRawString(filter);
 ```
-Transmit the `filterSerialized` `string` over a **network**, store it in a **database**, inside a **config file**, or across **any application boundary**. Homie don't care :smiley_cat:. Bring the **ReQL expression** back to life for use in an executable query by calling `ReqlRaw.FromRawString(string)` as shown below:
+Transmit the `filterSerialized` `string` over a **network**, into **outer space**, store it in a **database**, inside a **config file**, or across **any application boundary**. Homie don't care :smiley_cat:. Bring the **ReQL expression** back to life for use in an executable query by calling `ReqlRaw.FromRawString(string)` as shown below:
 
 ```
 var filterExpr = ReqlRaw.FromRawString(filterSerialized);
@@ -522,7 +522,7 @@ result.Dump();
 ```
 
 ###### Advanced: Seralize the whole query!
-Take it a step further and serialize the whole query! Holly cow :fire:.
+Take it a step further and serialize the whole query! Holly cow :cow: batman!
 
 ```
 private ReqlExpr IsForbidden(ReqlExpr x)
