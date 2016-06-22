@@ -484,7 +484,7 @@ The benefit of implicit conversion and operator overloads is better language int
 
 The following is only possible with **C#**.
 
-Sometimes it's useful to serialize a **ReQL expression** across an application boundary. To do so, use the `ReqlRaw` **pseudo AST type** and it's associated `To  
+Sometimes it's useful to serialize a **ReQL expression** across an application boundary. To do so, use the `ReqlRaw` **pseudo AST type** and it's associated `ReqlRaw.ToRawString` method as shown below:
 
  
 ```
