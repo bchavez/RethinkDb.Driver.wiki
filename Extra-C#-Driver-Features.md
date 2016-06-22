@@ -499,7 +499,7 @@ ReqlFunction1 filter = expr => expr["Bar"].Gt(2);
 // Convert it to a string representation
 string filterSerialized = ReqlRaw.ToRawString(filter);
 ```
-Transmit the `filterSerialized` `string` over a **network**, store it in a **database**, or across **any application boundary**. Bring the **ReQL expression** back to life for use in an executable query by doing the following:
+Transmit the `filterSerialized` `string` over a **network**, store it in a **database**, or across **any application boundary**. Bring the **ReQL expression** back to life for use in an executable query by calling `ReqlRaw.FromRawString(string)` as shown below:
 
 ```
 var filterTerm = ReqlRaw.FromRawString(filterSerialized);
