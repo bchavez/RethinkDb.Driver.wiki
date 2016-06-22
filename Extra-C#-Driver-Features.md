@@ -548,6 +548,6 @@ result.Dump();
 */
 ```
 
-Let's see **Entity Framework** ***do that!*** Ahhh. ha ha. ha! :smiley_cat:
+Let's see **Entity Framework** ***do that!*** Ahhh, Ha! :smiley_cat:
 
 Happy ReQL-ing! :rocket:
