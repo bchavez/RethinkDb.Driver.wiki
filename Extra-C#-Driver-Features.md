@@ -504,7 +504,7 @@ Transmit the `filterSerialized` `string` over a **network**, store it in a **dat
 ```
 var filterTerm = ReqlRaw.FromRawString(filterSerialized);
 
-var result = R.Db("MyDb").Table("Foobars").Filter(filterTerm).Run(conn);
+var result = R.Db("MyDb").Table("Foobar").Filter(filterTerm).Run(conn);
 
 result.Dump();
 
