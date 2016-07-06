@@ -270,9 +270,9 @@ var person = new Person
 var savedDoc = dao.SaveOrUpdate(person);
 savedDoc.Id.Should().NotBeEmpty();
 
-newDoc.FristName = "Bryan";
+savedDoc.FristName = "Bryan";
 
-var updatedDoc = dao.SaveOrUpdate(newDoc);
+var updatedDoc = dao.SaveOrUpdate(savedDoc);
 
 ```
 *Notice:* All **Domain Objects** would derive from `Document<IdT>`. Also, `PersonDao : RethinkDao<T,IdT>` will contain basic operations such as `Save`, `Update`, `Delete`, and `GetById`. The derived DAO can contain custom methods that execute more complex **ReQL** queries such as `FindUserByFirstName` in the example above.
