@@ -21,7 +21,7 @@ Debugging the JSON protocol can be useful when debugging driver issues. This dri
   </common>
 ```
 
-`Common.Logging` allows customization of the log level and allows use of different log adapters for popular logging libraries like **NLog** or **log4net**.
+`Common.Logging` allows customization of the log level and allows the use of different log adapters for popular logging libraries like **NLog** or **log4net**.
 
 ##### Log Levels
  * `TRACE` - Logs the AST JSON sent to the server and the JSON response.
@@ -44,12 +44,12 @@ loggerFactory.EnableRethinkDbLogging();
 ------
 
 ### Query Debugging
-If you're concerned the C# driver is sending an invalid AST query, you can compare C# AST query sent to the server with the official JavaScript driver in the RethinkDB web-admin console.
+If you're concerned the C# driver is sending an invalid AST query, you can compare C# AST query sent to the server with the official JavaScript driver in the RethinkDB web admin console.
 
-There's two ways to find the JSON AST from the web-admin console:
+There're two ways to find the JSON AST from the web admin console:
 
 ##### Option A: Using `r.expr` and `.build`
-Thanks to [@neumino](https://github.com/rethinkdb/rethinkdb/issues/4812#issuecomment-147144128) the following will output the AST in the web-admin console:
+Thanks to [@neumino](https://github.com/rethinkdb/rethinkdb/issues/4812#issuecomment-147144128) the following will output the AST in the web admin console:
 
 ```
 r.expr(
@@ -59,7 +59,7 @@ r.expr(
 ```
 
 ##### Option B: Using Chrome Developer Console
-1. Browse to the RethinkDb web-admin console.
+1. Browse to the RethinkDb web admin console.
 2. Select the RethinkDB **Data Explorer**. 
 3. Open up the Chrome developer console.
 4. Select the *Sources* tab, and press F8 to pause script execution.
