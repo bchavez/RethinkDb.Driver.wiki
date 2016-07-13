@@ -7,11 +7,11 @@ The C# unit tests have been automatically converted from YAML to C# and reside i
 You can simply run all the unit tests in `RethinkDb.Driver.Tests` to test the driver's correctness.
 
 #### Updating Generated Tests
-The generated unit tests can be updated. The process for updating the auto generated unit tests requires `convert_tests.py` from the Java driver source. The following process updates the C# generated tests from YAML files:
+The generated unit tests can be updated. The process for updating the auto-generated unit tests requires `convert_tests.py` from the Java driver source. The following process updates the C# generated tests from YAML files:
 
 1. Checkout the Java driver.
 2. Ensure you have `java_term_info.json` (if not read [Getting Started](https://github.com/bchavez/RethinkDb.Driver/wiki/Getting-Started) on how to generate it).
-3. Copy our special YAML [**`Test.yaml`**](https://github.com/bchavez/RethinkDb.Driver/blob/master/Source/Templates/CodeGen/Test.yaml) template to the Java driver's `java\template\` directory. The `template\Test.yaml`  file (from our repo) should be along side `template\Test.java` file in the Java driver folder.
+3. Copy our special YAML [**`Test.yaml`**](https://github.com/bchavez/RethinkDb.Driver/blob/master/Source/Templates/CodeGen/Test.yaml) template to the Java driver's `java\template\` directory. The `template\Test.yaml`  file (from our repo) should be alongside `template\Test.java` file in the Java driver folder.
 4. Make two edits to `convert_test.py` to ensure the `Test.yaml` file is used when generating test outputs.
 
 	```
@@ -32,6 +32,6 @@ The generated unit tests can be updated. The process for updating the auto gener
  
    * `Source\Templates\UnitTests` 
   
-   The fresh YAML files from the Java folder will be base64 encoded to keep non-ascii characters intact and avoid complex character escape sequences when making the transition.
+   The fresh YAML files from the Java folder will be base64 encoded to keep non-ASCII characters intact and avoid complex character escape sequences when making the transition.
 7. Next, clean up and decode the imported YAML tests by running `build yamlimport` task. The YAML tasks should now be valid YAML tests with correct escape sequences and character encodings.
 8. Lastly, run `build testgen` to regenerate the C# tests in `Source\RethinkDb.Driver.Tests\Generated` from the newly imported YAML files.
