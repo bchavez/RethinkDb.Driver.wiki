@@ -52,7 +52,7 @@ Install-Package RethinkDb.Driver.Linq -Pre
 
 ## Usage
 
-Currently the **LINQ** provider is still in development and considered experimental. Some **LINQ** methods do not map directly onto **ReQL** so there will be edge cases where the **LINQ** provider will `throw NotImplementedException`. For complex queries that can't be handled by the **LINQ** provider developers will need to use **ReQL** directly.
+Currently, the **LINQ** provider is still in development and considered experimental. Some **LINQ** methods do not map directly onto **ReQL** so there will be edge cases where the **LINQ** provider will `throw NotImplementedException`. For complex queries that can't be handled by the **LINQ** provider developers will need to use **ReQL** directly.
 
 Supported **LINQ** methods:
 * `Any`
