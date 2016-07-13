@@ -5,14 +5,14 @@ The **C#** driver supports two types of connections.
 * A **single** connection to a **RethinkDB** server.
 * A set of **pooled** connections to a **RethinkDB** cluster.
 
-The advantage of connection pooling is two fold: ***redundancy*** and ***load balancing***. When a connection to a node is interrupted, subsequent queries are routed to different nodes in the cluster. Additionally, different pooling strategies can be used to distribute workloads among nodes in a cluster.
+The advantage of connection pooling is two-fold: ***redundancy*** and ***load balancing***. When a connection to a node is interrupted, subsequent queries are routed to different nodes in the cluster. Additionally, different pooling strategies can be used to distribute workloads among nodes in a cluster.
 
 ##### Failure Scenarios
 
 While connection pools offer ***redundancy*** and ***load balancing***, the driver will not *retry* a failed query. A **failed query** (as a result of a network communication error) can occur ***when connectivity to a node is lost***:
 
 * Incident threads waiting to write a query to the network stream of a down node will fail. An exception is thrown.
-* Threads awaiting responses from a down node will be notified via exception (faulted task). This applies to cursors and change feeds.
+* Threads awaiting responses from a down node will be notified via an exception (faulted task). This applies to cursors and change feeds.
 
 In each failure case, *when a node goes down*, it is the responsibility of the developer to retry a query if needed. The connection pool should detect these failures immediately. However, as a best practice, when a faulted query occurs, please wait at least 1.5 seconds before retrying the query. This ensures a higher probability of success on the next retry and allows time for the **supervisor** to mark other dead nodes. When a node is marked dead, the dead node will be skipped from selection until the node's connection can be re-established by the **supervisor**. In the case when all nodes are down, every query will fail.
 
@@ -63,10 +63,10 @@ The `.Seed()` method seeds the driver with IP addresses of well-known cluster no
 
 The `.PoolingStrategy(new RoundRobinHostPool())` provides a round-robin node selection strategy.
 
-There are two construction arguments for `RoundRobinHostPool` that control reconnection intervals. Initially, when a host goes down the pool **supervisor** will wait a time span of `retryDelayInitial` before reconnecting to the node. If the reconnect fails, the retry delay is doubled. Doubling of the retry delay reaches a maximum when the retry delay is greater than `retryDelayMax`; thereafter, every subsequent retry is `retryDelayMax`.
+There are two construction arguments for `RoundRobinHostPool` that control reconnection intervals. Initially, when a host goes down the pool **supervisor** will wait for a time span of `retryDelayInitial` before reconnecting to the node. If the reconnect fails, the retry delay is doubled. Doubling of the retry delay reaches a maximum when the retry delay is greater than `retryDelayMax`; thereafter, every subsequent retry is `retryDelayMax`.
 
-* `retryDelayInitial` - The initial retry delay when a host goes down. How long to wait before immediately retrying the connection. Default is 30 seconds.
-* `retryDelayMax` - The maximum retry delay. Default is 15 minutes.
+* `retryDelayInitial` - The initial retry delay when a host goes down. How long to wait before immediately retrying the connection. The default is 30 seconds.
+* `retryDelayMax` - The maximum retry delay. The default is 15 minutes.
 
 ##### Recommended Use
 Round Robin selection strategy works well as a general algorithm for applications. Round Robin selection offers very little overhead when selecting nodes to run queries. Developers should start with the Round Robin selection strategy until an alternative node selection strategy is needed.
@@ -74,7 +74,7 @@ Round Robin selection strategy works well as a general algorithm for application
 -----
 
 ### Connection Pool (Epsilon Greedy)
-Another connection pooling strategy is Epsilon Greedy. Epsilon Greedy is an algorithm that allows the connection pool to learn about "better" options based on speed and how well they perform. This algorithm gives a weighted request rate to better performing nodes in the cluster, while still distributing requests to all nodes (proportionate to their performance).
+Another connection pooling strategy is Epsilon Greedy. Epsilon Greedy is an algorithm that allows the connection pool to learn about "better" options based on speed and how well they perform. This algorithm gives a weighted request rate to better-performing nodes in the cluster, while still distributing requests to all nodes (proportionate to their performance).
 
 A good overview of Epsilon Greedy can be found [here](http://stevehanov.ca/blog/index.php?id=132).
 
