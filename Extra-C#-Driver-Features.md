@@ -70,7 +70,7 @@ When the result of a query is a `stream` (ie: `query → stream`), be sure to de
 ```
 Cursor<int> result = R.Range(1,4).Run<int>();
 ```
-*Notice* the DLR magic above, `Run<int>` returns `Cursor<int>` not `int`. Since the server's response for the query above is a `stream` it is the responsibility of the driver to return a cursor. Also note, in the example above, `Run<T>` `T` specifies the cursor item type.
+*Notice* the DLR magic above, `Run<int>` returns `Cursor<int>` not `int`. Since the server's response to the query above is a `stream` it is the responsibility of the driver to return a cursor. Also note, in the example above, `Run<T>` `T` specifies the cursor item type.
 
 There is a slight performance cost to `Run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor should use the `.RunCursor<T>()` **run helper**. `.RunCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just as any normal CLR method call.
 
@@ -173,7 +173,7 @@ By default, the primary key for JSON documents stored in tables is the `id` fiel
 There are two ways to generate primary keys for your documents: 1) **client-side** and 2) **server-side**.
 
 ###### 1. Client-side primary key generation
-For client-side key-generation it is particularly important to ensure the PascalCase **Id** property of a POCO object is mapped to the lower-case JSON `id` field. For example:
+For client-side key-generation, it is particularly important to ensure the PascalCase **Id** property of a POCO object is mapped to the lower-case JSON `id` field. For example:
 
 ```
 public abstract class Document
@@ -280,7 +280,7 @@ var updatedDoc = dao.SaveOrUpdate(savedDoc);
 ----
 
 ### JObject Support
-Additionally, **JObject** support is first class. Insert and retrieval of a **JObject** is shown below:
+Additionally, **JObject** support is first class. Insert and retrieval of a **JObject** are shown below:
 
 ```
 var user = new JObject
@@ -434,7 +434,7 @@ See the [Reactive Extensions](#reactive-extensions-rx-support) integration for a
 [**Reactive Extensions (Rx)**](https://www.nuget.org/packages/Rx-Main) work well with this driver. Below is an example of how to subscribe to a change feed using **Rx**:
 
 ```
-var changes = R.Db("marvel").Table("heros")
+var changes = R.Db("marvel").Table("heroes")
                .Changes()
                .RunChanges<Hero>(conn);
 
