@@ -156,7 +156,7 @@ A convenience method `DeleteAllRevisions` exists that deletes file *revisions* o
 
 **Soft** deletes simply set the `status` flag of a `FileInfo` document. This operation is fast and atomic.
 
-**Hard** deletes, like **Soft** deletes, set the `status` flag of a `FileInfo` document. However, **Hard** delete operations involve deleting multiple documents. **RethinkDB** only supports atomic operations per document. So, a full and complete **Hard** delete on a logical **File** and its revision are inherently non-atomic at the physical layer. If the **Hard** delete operation fails and is incomplete the `GridUtility` class contains operations to clean up and restart partially deleted files.
+**Hard** deletes, like **Soft** deletes, set the `status` flag of a `FileInfo` document. However, **Hard** delete operations involve deleting multiple documents. **RethinkDB** only supports atomic operations per document. So, a full and complete **Hard** delete on a logical **File** and its revision is inherently non-atomic at the physical layer. If the **Hard** delete operation fails and is incomplete the `GridUtility` class contains operations to clean up and restart partially deleted files.
 
-**Recommended Usage:** Always use **Soft** delete to delete files. Space can be reclaimed later by using the `GridUtility` class to reclaim space occupied by **Soft** deleted files and associated **chunks**. If ***overwrite*** semantics is desired delete the original file before uploading a new file to the same path. 
+**Recommended Usage:** Always use **Soft** delete to delete files. Space can be reclaimed later by using the `GridUtility` class to reclaim space occupied by **Soft** deleted files and associated **chunks**. If ***overwrite*** semantics are desired, delete the original file before uploading a new file to the same path. 
 
