@@ -17,7 +17,7 @@ Cursor<Change<Hero>> changeFeed = R.Db("marvel").Table("heros")
 The syntax is a bit verbose and it invokes the **DLR** via `.Run<T>()`. The above query can be written more simply (and gain a slight edge in performance) by using the `.RunChanges` helper as shown below:
 
 ```
-var changeFeed = R.Db("marvel").Table("heros")
+var changeFeed = R.Db("marvel").Table("heroes")
                   .Changes().RunChanges<Hero>();
 ```
 
