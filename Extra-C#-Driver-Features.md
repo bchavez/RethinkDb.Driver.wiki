@@ -393,7 +393,7 @@ Suppose we have the following `async` method that consumes a change feed on a `c
 ```
 1  public static async Task HandleUpdates()
 2  {
-3     var conn = R.connection().connect();
+3     var conn = R.Connection().Connect();
 4     var feed = await R.Db("test").Table("chat")
 5                       .Changes().RunChangesAsync<ChatMessage>(conn);
 6
