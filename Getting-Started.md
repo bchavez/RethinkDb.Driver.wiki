@@ -3,9 +3,10 @@
 * NuGet Package Command Line installed in your PATH [via NuGet.org](http://docs.nuget.org/consume/installing-nuget) or [via Chocolatey](https://chocolatey.org/packages/NuGet.CommandLine).
 * (Optional) [RazorGenerator](https://github.com/RazorGenerator/RazorGenerator) to modify CodeGen templates.
 
-#### Checkout
+#### Checkout & Prep
 * `git clone https://github.com/bchavez/RethinkDb.Driver.git`
 * `cd RethinkDb.Driver`
+* `build restore`
 
 #### Build Commands
 The following build tasks are defined in [`build.fsx`](https://github.com/bchavez/RethinkDb.Driver/blob/master/Builder/build.fsx). Execute any of the following build commands in the root project folder. 
