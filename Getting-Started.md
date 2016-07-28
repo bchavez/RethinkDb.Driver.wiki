@@ -1,7 +1,7 @@
 #### Prerequisites
 * [Visual Studio 2015 Community](https://www.visualstudio.com/vs-2015-product-editions) or higher
 * NuGet Package Command Line installed in your PATH [via NuGet.org](http://docs.nuget.org/consume/installing-nuget) or [via Chocolatey](https://chocolatey.org/packages/NuGet.CommandLine).
-* (Optional) [RazorGenerator](https://github.com/RazorGenerator/RazorGenerator) to modify CodeGen templates.
+* (Optional) [RazorGenerator](https://github.com/RazorGenerator/RazorGenerator) / [Visual Studio Extension](https://visualstudiogallery.msdn.microsoft.com/1f6ec6ff-e89b-4c47-8e79-d2d68df894ec) to modify CodeGen templates.
 
 #### Checkout & Prep
 * `git clone https://github.com/bchavez/RethinkDb.Driver.git`
