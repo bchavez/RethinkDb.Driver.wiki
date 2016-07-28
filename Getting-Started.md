@@ -8,7 +8,7 @@
 * `cd RethinkDb.Driver`
 
 #### Build Commands
-The following build tasks are defined in [`BauBuild.cs`](https://github.com/bchavez/RethinkDb.Driver/blob/master/Source/Builder/BauBuild.cs). Execute any of the following build commands in the root project folder. 
+The following build tasks are defined in [`build.fsx`](https://github.com/bchavez/RethinkDb.Driver/blob/master/Builder/build.fsx). Execute any of the following build commands in the root project folder. 
 * `build` - By default, triggers `build msb`.
 * `build msb` - Builds binaries for **.NET Framework v4.5** using **msbuild**.
 * `build dnx` - Builds **CoreCLR** binaries using **dnu build**.
