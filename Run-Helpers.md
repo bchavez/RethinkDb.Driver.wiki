@@ -61,9 +61,10 @@ var all = R.Db("marvel")
 #### `.RunResult<T>`
 `.RunResult<T>()` helps deserialize `T` object atom (`SUCCESS_ATOM`) or finished sequences `List<T>` (`SUCCESS_SEQUENCE`) `List<T>` server responses. 
 
-***WARNING:*** The main purpose of `RunResult<T>` is to handle both `SUCCESS_ATOM` and `SUCCESS_SEQUENCE` which are both fully completed query responses by the time the driver receives the response over the wire. Both response types can be directly built into `T`.
+###### WARNING
+The main purpose of `RunResult<T>` is to handle both `SUCCESS_ATOM` and `SUCCESS_SEQUENCE` response types which are both fully completed query responses. Both response types can be directly built into `T`.
 
-Fundamentally, `SUCCESS_SEQUENCE` is actually a fully completed `Cursor` response. This means the driver has all the data necessary to return a fully satisfied response. Instead of going through the headache of creating a formal `Cursor<T>` object (when a `Cursor<T>` is not needed), `RunResult<T>` simply builds `T` off the completed `Cursor` response. `RunResult` will work anywhere between small to medium response types (up to about 100K items). When the server decides the initial response is "too large" to send down the wire, the server will switch the response type from `SUCCESS_SEQUENCE` to `SUCCESS_PARTIAL`; in which case, `RunResult<T>` will no longer work. `RunCursor` is recommended if the expected query responses to be larger than 100K items.
+Fundamentally, `SUCCESS_SEQUENCE` is actually a fully completed `Cursor` response. This means the driver has all the response data necessary to fully satisfy the query in its totality. Instead of going through the headache of creating a formal `Cursor<T>` object (when a `Cursor<T>` is not really needed), `RunResult<T>` simply builds `T` off the completed `Cursor` response. `RunResult` will work anywhere between small to medium response types (up to about 100K items). When the server decides the initial response is "too large" to send down the wire, the server will switch the response type from `SUCCESS_SEQUENCE` to `SUCCESS_PARTIAL`; in which case, `RunResult<T>` will no longer work. `RunCursor<T>` ***is recommended if query responses to be larger than 100K items.***
 
 ----
 
