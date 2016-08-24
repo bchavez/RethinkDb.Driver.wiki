@@ -49,6 +49,7 @@
 * [RethinkDB + ASP.NET 5](http://www.khalidabuhakmeh.com/getting-started-with-rethinkdb-and-asp-net-5)
 * [Doing stuff with RethinkDB](http://blog.hgaard.dk/doinng-stuff-with-rethinkdb/)
 * [The RethinkDB Java Driver](https://www.youtube.com/watch?v=emjzNpKoNkM)
+* [Docker, .NETCore, RethinkDB](http://tutorials.pluralsight.com/microsoft-net/build-a-scalable-fault-tolerant-system-with-asp-net-core-and-rethinkdb-on-docker-swarm-mode)
 
 ### Driver Development
 * [Contributing](https://github.com/bchavez/RethinkDb.Driver/blob/master/CONTRIBUTING.md)
