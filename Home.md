@@ -32,6 +32,8 @@ The **C#** driver supports additional integrated language ReQL features such as 
 * [Developer Preview: RethinkDB now available for Windows](http://rethinkdb.com/blog/rethinkdb-windows-preview/)
 * [Getting Started with RethinkDB and ASP.NET 5](http://www.khalidabuhakmeh.com/getting-started-with-rethinkdb-and-asp-net-5)
 * [Doing Stuff with RethinkDB](http://blog.hgaard.dk/doinng-stuff-with-rethinkdb/) - Building A Real-Time Dashboard with Serilog
+* [Build a scalable, fault tolerant system with ASP.NET Core and RethinkDB on Docker Swarm mode]
+(http://tutorials.pluralsight.com/microsoft-net/build-a-scalable-fault-tolerant-system-with-asp-net-core-and-rethinkdb-on-docker-swarm-mode)
 
 #### Talks
 <table>
