@@ -431,7 +431,7 @@ See the [Reactive Extensions](#reactive-extensions-rx-support) integration for a
 
 ### Reactive Extensions (Rx) Support
 
-[**Reactive Extensions (Rx)**](https://www.nuget.org/packages/Rx-Main) work well with this driver. Below is an example of how to subscribe to a change feed using **Rx**:
+[**Reactive Extensions (Rx)**](https://www.nuget.org/packages/System.Reactive/) work well with this driver. Below is an example of how to subscribe to a change feed using **Rx**:
 
 ```
 var changes = R.Db("marvel").Table("heroes")
@@ -441,9 +441,8 @@ var changes = R.Db("marvel").Table("heroes")
 var observable = changes.ToObservable();
 observable.Subscribe(OnNext, OnError, OnCompleted);
 ```
-Projects using **Rx** need to reference [**Rx-Main**](https://www.nuget.org/packages/Rx-Main) using **NuGet**. 
+Projects using **Rx** need to reference [**System.Reactive**](https://www.nuget.org/packages/System.Reactive/) using **NuGet**. 
 
-***Note***: **Rx** is currently supported in **.NET 4.5 Framework**. **Rx** for **CoreCLR** isn't supported by **Rx** yet.
 
 More detailed examples can be [found here](https://github.com/bchavez/RethinkDb.Driver/tree/master/Source/RethinkDb.Driver.Tests/ReQL).
 
