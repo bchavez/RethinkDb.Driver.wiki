@@ -35,7 +35,7 @@ var items = Table("foo").RunAtomAsync<JArray>(conn);
 ```
 See [Issue 65](https://github.com/bchavez/RethinkDb.Driver/issues/65).
 
-This also applies for the `.RunChanges<T>` run helper. `.RunChanges<JObject>` is just a simple wrapper for `.RunCursor<Change<T>>`. If the desired call is `.RunChanges<JObject>` simply use `.RunCursor<JObject>()` instead. See [Issue 99](https://github.com/bchavez/RethinkDb.Driver/issues/99).
+This also applies for the `.RunChanges<T>` run helper. `.RunChanges<JObject>` is just a simple wrapper for `.RunCursor<Change<JObject>>`. If the desired call is `.RunChanges<JObject>` simply use `.RunCursor<JObject>()` instead. See [Issue 99](https://github.com/bchavez/RethinkDb.Driver/issues/99).
 
 ---------
 
