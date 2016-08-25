@@ -119,6 +119,10 @@ var changeFeed = R.Db("marvel").Table("heros")
 
 `Change<T>` is a helper type that contains two properties, `NewValue` and `OldValue` of type `T`. When subscribing to `.Changes()` the `changeFeed` cursor will fill with `Change<T>` items when the `changeFeed` cursor is enumerated over and as changes happen.
 
+###### NOTE
+
+`JObject, JArray, JToken` types should not be used with this run helper. Since `.RunChanges<T>` is a wrapper for `.RunCursor<Change<T>>` developers may experience [this GOTCHA](https://github.com/bchavez/RethinkDb.Driver/wiki/GOTCHA!#reql_type-all-up-in-my-jobject). It is recommended that if `T` is any `JToken` type such as `JObject`, you should replace `.RunChanges<JObject>` with `.RunCursor<JObject>`.  
+
 ----
 
 #### `.RunGrouping<TKey,TItem>()`
