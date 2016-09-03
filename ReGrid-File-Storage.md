@@ -34,7 +34,7 @@ The figure below illustrates the logical separation of buckets within a single `
 ###### Figure 2: Logical Buckets in `MyFiles` DB
 ![Figure 2: Physical Layout](BucketFig.png)
 
-In **Figure 2** above, there are three logical file **Bucket** stores in the `MyFiles` **RethinkDB** *database*. It is important to note that `video.mp4` from the `fs` bucket is ***not the same file*** as `video.mp4` from the `dev` bucket. **Buckets** can be used to organize files in anyway app developers see fit.
+In **Figure 2** above, there are three logical file **Bucket** stores in the `MyFiles` **RethinkDB** *database*. It is important to note that `video.mp4` from the `fs` bucket is ***not the same file*** as `video.mp4` from the `dev` bucket. **Buckets** can be used to organize files in any way app developers see fit.
 
 To create a **Bucket** named `dev` in `MyFiles` simply:
 ```
@@ -46,8 +46,7 @@ Mounting the `dev` **Bucket** before use is required. `Mount` is necessary to en
 
 
 ## Files
-
-When a **File** is *uploaded* to a **Bucket** a path is specified in the destination **Bucket**. Multiple *uploads* to the *same* path cause the file to be *revisioned*. **Figure 3** below shows `/video.mp4` uploaded and revisioned 5 times.
+A path is specified when a  **File** is *uploaded* into a **Bucket. Multiple *uploads* to the *same* path cause the file to be *revisioned*. **Figure 3** below shows `/video.mp4` uploaded and revisioned 5 times.
 
 ![Figure 1: Physical Layout](FileRevisionFig.png)
 
@@ -91,7 +90,7 @@ using( var uploadStream = bucket.OpenUploadStream("/video.mp4") )
 `fileId` will be the file reference for that specific *revision*. There are many methods on `bucket` that allow the use of IO streams and `async` methods.
 
 ### `UploadOptions`
-`UploadOptions` can be specified to control the `ChunkSizeBytes`. This value controls the size of the document chunks stored in the **RethinkDB**. Optionally, additional variable `Metadata` can be stored along with the uploaded file.
+`UploadOptions` can be specified to control the `ChunkSizeBytes`. This value controls the size of the document chunks stored in the **RethinkDB**. Optionally, additional variable `Metadata` can also be stored along with the uploaded file.
 
 ```
 var opts = new UploadOptions();
@@ -150,13 +149,12 @@ bucket.DeleteRevision(file.Id, mode: DeleteMode.Soft);
 bucket.DeleteRevision(file.Id, mode: DeleteMode.Hard);
 ```
 
-Remember, multiple uploads to the same file path will not overwrite a file. Uploading files to the same path cause the file to be *revisioned*. Deleting a file is deleting a *revision* of that file.
+Remember, multiple uploads to the same file path do not overwrite a file. Uploading files to the same path cause the file to be *revisioned*. Deleting a file is deleting a *revision* of that file.
 
-A convenience method `DeleteAllRevisions` exists that deletes file *revisions* one-by-one, iteratively. If there is a failure during the iterative deletion some *revisions* of the deleted files might still exist and may not appear fully removed from the file system.
+A convenience method `DeleteAllRevisions` exists that deletes file *revisions* one-by-one, iteratively. If there is a failure during the iterative deletion, some *revisions* of the deleted files might still exist and may not appear fully removed from the file system.
 
 **Soft** deletes simply set the `status` flag of a `FileInfo` document. This operation is fast and atomic.
 
-**Hard** deletes, like **Soft** deletes, set the `status` flag of a `FileInfo` document. However, **Hard** delete operations involve deleting multiple documents. **RethinkDB** only supports atomic operations per document. So, a full and complete **Hard** delete on a logical **File** and its revision is inherently non-atomic at the physical layer. If the **Hard** delete operation fails and is incomplete the `GridUtility` class contains operations to clean up and restart partially deleted files.
+**Hard** deletes, like **Soft** deletes, set the `status` flag of a `FileInfo` document. However, **Hard** delete operations involve deleting multiple documents. **RethinkDB** only supports atomic operations per document. So, a full and complete **Hard** delete on a logical **File** and its revision is inherently non-atomic at the physical layer. If the **Hard** delete operation fails and is incomplete, the `GridUtility` class contains operations to clean up and restart partially deleted files.
 
 **Recommended Usage:** Always use **Soft** delete to delete files. Space can be reclaimed later by using the `GridUtility` class to reclaim space occupied by **Soft** deleted files and associated **chunks**. If ***overwrite*** semantics are desired, delete the original file before uploading a new file to the same path. 
-
