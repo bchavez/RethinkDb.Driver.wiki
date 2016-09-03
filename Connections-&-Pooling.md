@@ -5,7 +5,7 @@ The **C#** driver supports two types of connections.
 * A **single** connection to a **RethinkDB** server.
 * A set of **pooled** connections to a **RethinkDB** cluster.
 
-The advantage of connection pooling is two-fold: ***redundancy*** and ***load balancing***. When a connection to a node is interrupted, subsequent queries get routed to different nodes in the cluster. Additionally, various pooling strategies can be used to distribute workloads among nodes in a cluster.
+The advantage of connection pooling is two-fold: ***redundancy*** and ***load balancing***. When a connection pool is used and a connection to a node is interrupted, subsequent queries get routed to different nodes in the cluster. Additionally, various pooling strategies can be used to distribute workloads among nodes in a cluster.
 
 ##### Failure Scenarios
 
