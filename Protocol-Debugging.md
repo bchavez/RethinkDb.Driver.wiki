@@ -21,7 +21,7 @@ Debugging the JSON protocol can be useful when debugging driver issues. This dri
   </common>
 ```
 
-`Common.Logging` allows customization of the log level and allows the use of different log adapters for popular logging libraries like **NLog** or **log4net**.
+`Common.Logging` allows customization of the log level and permits the use of different log adapters for popular logging libraries like **NLog** or **log4net**.
 
 ##### Log Levels
  * `TRACE` - Logs the AST JSON sent to the server and the JSON response.
