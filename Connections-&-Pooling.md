@@ -5,7 +5,7 @@ The **C#** driver supports two types of connections.
 * A **single** connection to a **RethinkDB** server.
 * A set of **pooled** connections to a **RethinkDB** cluster.
 
-The advantage of connection pooling is two-fold: ***redundancy*** and ***load balancing***. When a connection to a node is interrupted, subsequent queries are routed to different nodes in the cluster. Additionally, different pooling strategies can be used to distribute workloads among nodes in a cluster.
+The advantage of connection pooling is two-fold: ***redundancy*** and ***load balancing***. When a connection to a node is interrupted, subsequent queries get routed to different nodes in the cluster. Additionally, various pooling strategies can be used to distribute workloads among nodes in a cluster.
 
 ##### Failure Scenarios
 
@@ -14,7 +14,7 @@ While connection pools offer ***redundancy*** and ***load balancing***, the driv
 * Incident threads waiting to write a query to the network stream of a down node will fail. An exception is thrown.
 * Threads awaiting responses from a down node will be notified via an exception (faulted task). This applies to cursors and change feeds.
 
-In each failure case, *when a node goes down*, it is the responsibility of the developer to retry a query if needed. The connection pool should detect these failures immediately. However, as a best practice, when a faulted query occurs, please wait at least 1.5 seconds before retrying the query. This ensures a higher probability of success on the next retry and allows time for the **supervisor** to mark other dead nodes. When a node is marked dead, the dead node will be skipped from selection until the node's connection can be re-established by the **supervisor**. In the case when all nodes are down, every query will fail.
+In each failure case, *when a node goes down*, it is the responsibility of the developer to retry a query if needed. The connection pool should detect these failures immediately. However, as a best practice, when a faulted query occurs, please wait at least 1.5 seconds before retrying the query. This delay ensures a higher probability of success on the next retry and allows time for the **supervisor** to mark other dead nodes. When a node is marked dead, the dead node is skipped from selection until the node's connection can be re-established by the **supervisor**. In the case when all nodes are down, all queries fail.
 
 *Tip:* [**Polly**](https://github.com/App-vNext/Polly) is a helpful .NET utility can help write **Circuit Breaker** and **Wait/Retry** code.
 
@@ -39,7 +39,7 @@ var conn = R.Connection()
 var result = R.Now().Run<DateTimeOffset>(conn);
 ```
 
-The connection can be shared by multiple threads. The returned connection is ready to be used. Connection management is explicit. A failed connection must be manually `.reconnect()`ed in the event of a failed node.
+Multiple threads can share the connection. The returned connection is ready to be used. Connection management is explicit. A failed connection must be manually `.reconnect()`ed in the event of a failed node.
 
 -----
 
@@ -59,24 +59,24 @@ var result = R.Now().Run<DateTimeOffset>(conn);
 ```
 The connection can be used by multiple threads. The `.Connect()` method returns when at least one connection to a node has been successfully established.
 
-The `.Seed()` method seeds the driver with IP addresses of well-known cluster nodes. If `.Discover(true)`, the driver attempts to discover new hosts when they are added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), will be discovered.
+The `.Seed()` method seeds the driver with IP addresses of well-known cluster nodes. If `.Discover(true)`, the driver attempts to discover new nodes when nodes added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), are automatically discovered when `.Discover(true)`.
 
 The `.PoolingStrategy(new RoundRobinHostPool())` provides a round-robin node selection strategy.
 
-There are two construction arguments for `RoundRobinHostPool` that control reconnection intervals. Initially, when a host goes down the pool **supervisor** will wait for a time span of `retryDelayInitial` before reconnecting to the node. If the reconnect fails, the retry delay is doubled. Doubling of the retry delay reaches a maximum when the retry delay is greater than `retryDelayMax`; thereafter, every subsequent retry is `retryDelayMax`.
+There are two construction arguments for `RoundRobinHostPool` that control reconnection intervals. When a host goes down the pool **supervisor** waits for a time span of `retryDelayInitial` before reconnecting to the node. If a reconnection attempt fails, the retry delay doubles. Doubling of the retry delay stops when the doubling of the retry delay is greater than `retryDelayMax`; after that, every subsequent retry is `retryDelayMax`.
 
 * `retryDelayInitial` - The initial retry delay when a host goes down. How long to wait before immediately retrying the connection. The default is 30 seconds.
 * `retryDelayMax` - The maximum retry delay. The default is 15 minutes.
 
 ##### Recommended Use
-Round Robin selection strategy works well as a general algorithm for applications. Round Robin selection offers very little overhead when selecting nodes to run queries. Developers should start with the Round Robin selection strategy until an alternative node selection strategy is needed.
+Round Robin selection strategy works well as a general algorithm for applications. Round Robin selection offers little overhead when selecting nodes to run queries. Developers should start with the Round Robin selection strategy until an alternative node selection strategy is needed.
 
 -----
 
 ### Connection Pool (Epsilon Greedy)
 Another connection pooling strategy is Epsilon Greedy. Epsilon Greedy is an algorithm that allows the connection pool to learn about "better" servers based on speed and how well they perform. This algorithm gives a weighted request rate to better-performing nodes in the cluster, while still distributing requests to all nodes (proportionate to their performance).
 
-A good overview of Epsilon Greedy can be found [here](http://stevehanov.ca/blog/index.php?id=132).
+A good overview of Epsilon Greedy is available [here](http://stevehanov.ca/blog/index.php?id=132).
 
 To setup an epsilon greedy host pool:
 
@@ -93,4 +93,4 @@ var conn = R.ConnectionPool()
 * `EpsilonCalculator` - Given the weighted average among `EpsilonBuckets` slot measurements, calculate the node's `EpsilonValue` using `EpsilonCalculator.Linear/Logarithmic/Polynomial(exponent)`.
 
 ##### Recommended Use
-Careful consideration of the `decayDuration` value must be taken into account before using the Epsilon Greedy selection strategy. For example, when the `decayDuration` is 5 minutes it is expected that the average ***sustained*** request rate to a **RethinkDB** cluster will be greater than, on average, 1 request per second per node. The rationale for this is simply the `decayDuration`. The `decayDuration` decays (zeroes) averages over a period of time. If the average request rate per node is below one, the application will not benefit from using the Epsilon Greedy selection strategy. When the average request rate is below one, the algorithm behaves similarly to a purely random selection with unnecessary computational overhead. The computational overhead is due to the calculation of the `EpsilonValue` for every node in the cluster.
+Make careful consideration of the `decayDuration` value before using the Epsilon Greedy selection strategy. For example, when the `decayDuration` is 5 minutes the algorithm is expecting the average ***sustained*** request rate to a **RethinkDB** cluster will be greater than, on average, 1 request per second per node. The rationale for this is simply the `decayDuration`. The `decayDuration` decays (zeroes) averages over a period of time. If the average request rate per node is below one, the application does not benefit from using the Epsilon Greedy selection strategy. When the average request rate is below one, the algorithm behaves similarly to a purely random selection with unnecessary computational overhead. The computational overhead is due to the calculation of the `EpsilonValue` for every node in the cluster.
