@@ -56,7 +56,7 @@ var result = R.Table("foobar").Get("a")["Baz"].Run(conn);
 /* long result is 4 of type long */
 long result = R.Table("foobar").Get("a")["Baz"].Run(conn);
 
-// Give the compiler and run-time more type information with run<T>()
+// Give the compiler and run-time more type information with Run<T>()
 /* int result is 4 of type int */
 int  result = R.Table("foobar").Get("a")["Baz"].Run<int>(conn);
 ```
@@ -461,7 +461,7 @@ new Foobar {id = "c", Baz = 3, Qux = 3}
 var exprA = R.Table("foobar").Get("a")["Baz"]; // 1
 var exprB = R.Table("foobar").Get("b")["Qux"]; // 2
 
-int result = (exprA + exprB + 1).run<int>(conn);
+int result = (exprA + exprB + 1).Run<int>(conn);
 
 // Everything between (...) executes on the server
 // and returns result 4.
