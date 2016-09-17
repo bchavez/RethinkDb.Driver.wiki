@@ -105,7 +105,7 @@ The **C#** driver offers additional run helpers that bypass the **DLR** and offe
 
 ### `async`/`await` support
 
-Every `.Run()` method has a `.RunAsync*()` counterpart. For example:
+Every `.Run*()` method has a `.Run*Async()` counterpart. For example:
 
 ```
 var games = new[]
