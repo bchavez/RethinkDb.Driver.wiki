@@ -8,7 +8,7 @@ This driver also aims for 100% API compatibility and ReQL completeness with the 
 **NuGet Package [RethinkDb.Driver](https://www.nuget.org/packages/RethinkDb.Driver/)**
 
 ```
-Install-Package RethinkDb.Driver -Pre
+Install-Package RethinkDb.Driver
 ```
 
 ### Getting Help
