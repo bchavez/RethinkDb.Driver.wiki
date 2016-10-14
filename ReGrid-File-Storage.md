@@ -46,7 +46,7 @@ Mounting the `dev` **Bucket** before use is required. `Mount` is necessary to en
 
 
 ## Files
-A path is specified when a  **File** is *uploaded* into a **Bucket. Multiple *uploads* to the *same* path cause the file to be *revisioned*. **Figure 3** below shows `/video.mp4` uploaded and revisioned 5 times.
+A path is specified when a  **File** is *uploaded* into a **Bucket**. Multiple *uploads* to the *same* path cause the file to be *revisioned*. **Figure 3** below shows `/video.mp4` uploaded and revisioned 5 times.
 
 ![Figure 1: Physical Layout](FileRevisionFig.png)
 
