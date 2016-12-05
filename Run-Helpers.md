@@ -103,7 +103,7 @@ The example above ensures that there are 0 errors and 1 document inserted. Other
 
 #### `.RunChanges<T>()`
 
-Change feed declaraitons can be combersome with a `dynamic` `.Run()`. For exmaple,
+Change feed declarations can be cumbersome with a `dynamic` `.Run()`. For example,
 
 ```
 Cursor<Change<Hero>> changeFeed = R.Db("marvel").Table("heros")
