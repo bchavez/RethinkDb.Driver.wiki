@@ -48,7 +48,7 @@ Connection Pooling
 
 *Note: Currently, the* ***Java*** *driver does not support connection pooling. The following APIs are subject to change.*
 
-*Note*: The `ConnectonPool` does not allow hostnames as seeds for several reasons [outlined here](https://github.com/bchavez/RethinkDb.Driver/issues/85). Applications that require DNS hostname seeds must resolve hostnames to IPs before seeding the driver's `ConnectionPool`. Applications may experience ***high CPU load*** in **.NET Core / Linux** environments when using **DNS resolution**, please [read this GOTCHA!](https://github.com/bchavez/RethinkDb.Driver/wiki/GOTCHA!#high-cpu-load-connectionpool-net-core-and-linux) for more information.
+*Note*: The `ConnectonPool` does not allow hostnames as seeds for several reasons [outlined here](https://github.com/bchavez/RethinkDb.Driver/issues/85). Applications that require DNS hostname seeds must resolve hostnames to IPs before seeding the driver's `ConnectionPool`. Applications may experience ***high CPU load*** in **.NET Core / Linux** environments when resolving hostnames with **DNS**, please [read this GOTCHA!](https://github.com/bchavez/RethinkDb.Driver/wiki/GOTCHA!#high-cpu-load-connectionpool-net-core-and-linux) for more information.
 
 ### Round-Robin Strategy
 
