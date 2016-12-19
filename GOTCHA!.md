@@ -52,7 +52,8 @@ if( ReferenceEquals(expr, null) )
 See [Issue 55](https://github.com/bchavez/RethinkDb.Driver/issues/55).
 
 ---------
+#### High CPU load, `ConnectionPool`, `.NET Core` and Linux
 
+Some users have experienced high CPU usage with `.NET Core` in **Linux** environments when attempting to use the `ConnectionPool`. This isn't particularly an issue with the driver; however, the reason behind high CPU load has to do with DNS resolution and **IPv4** vs **IPv6** connection addressing. It is recommended that you only use **IPv4** addresses with connection pooling to avoid any high CPU load issues.
 
-
-
+---------
