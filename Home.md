@@ -2,7 +2,7 @@
 
 **RethinkDb.Driver** is a ReQL driver for [RethinkDB](http://rethinkdb.com/). This driver is closely ported from the official **Java** driver. Architecturally, both the **Java** driver and **C#** driver are very similar. This **C#** driver has some extra language features that add some expressiveness over the **Java** driver (such as anonymous type optional arguments). 
 
-This driver also aims for 100% API compatibility and ReQL completeness with the official drivers. This driver is considered a superset of features of the official **Java** driver.
+This driver also aims for 100% API compatibility and ReQL completeness with the official drivers. This driver is considered a superset of features of the official **Java** driver. This driver also passes the *same* battery of ReQL unit tests as the official **RethinkDB** drivers.
 
 ### Getting Started
 **NuGet Package [RethinkDb.Driver](https://www.nuget.org/packages/RethinkDb.Driver/)**
@@ -13,7 +13,7 @@ Install-Package RethinkDb.Driver
 
 ### Getting Help
 ###### Commercial Support
-Independent commercial support and consulting are available for this ***community driver***. To ensure best practices in .NET, proper driver usage, training, and critical bug fixes for the **C#** ***community driver*** contact [**Brian Chavez**](https://github.com/bchavez) ([twitter](https://twitter.com/bchavez), [email](https://github.com/bchavez)) for more information. Commercial support for **RethinkDB** ***server*** out-of-scope of the **C#** ***community driver*** can be found [here](http://rethinkdb.com/services/). 
+Independent commercial support and consulting are available for this ***community driver***. To ensure best practices in .NET, proper driver usage, training, and critical bug fixes for the **C#** ***community driver*** contact [**Brian Chavez**](https://github.com/bchavez) ([twitter](https://twitter.com/bchavez), [email](https://github.com/bchavez)) for more information.
 
 ###### Community Support
 [**Slack** (http://slack.rethinkdb.com)](http://slack.rethinkdb.com) is the primary means of getting help for free. When you signup, if you don't receive an invite, check your spam folder. The `#general` channel has many **RethinkDB** users willing to help. If your **C#** related question can't be answered by anyone tag **@bchavez** in your question.
