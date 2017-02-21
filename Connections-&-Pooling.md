@@ -30,6 +30,7 @@ Initializing a **RethinkDB** connection is expensive. A single `Connection` to a
 
 To create one connection to a **RethinkDB** server (without connection pooling):
 ```
+var R = RethinkDb.Driver.RethinkDB.R;
 var conn = R.Connection()
             .Hostname(AppSettings.TestHost)
             .Port(AppSettings.TestPort)
