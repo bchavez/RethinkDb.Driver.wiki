@@ -1,4 +1,4 @@
-<img src="./crypto3.png" />
+<img src="./crypto4.png" />
 
 The **RethinkDb C# driver** is dual-licensed. Using SSL/TLS encryption features of the driver or connecting any part of the **RethinkDB C# driver** to [**Compose.IO**](https://www.compose.com/) requires a commercial license. Commercial licenses are sold by [**Bit Armory Inc**](http://www.bitarmory.com) and can be purchased at this link:
 
@@ -8,7 +8,7 @@ After a commercial license subscription is purchased, an email containing a uniq
 
 The instructions on connecting to [**Compose.IO** can be found here](#connecting-to-composeio).
 
-### RethinkDB Server Support
+#### RethinkDB Server Support
 
 Currently, the **Linux** binary of **RethinkDB Server** is the only distribution of **RethinkDB Server** that supports TLS encryption. TLS encryption for **RethinkDB Server** on [**Windows**  is still pending](https://github.com/rethinkdb/rethinkdb/issues/5592).
 
@@ -19,13 +19,11 @@ The **RethinkDB C# client driver** supports connecting to TLS instances of **Ret
 | C# driver running on **Windows**  | :white_check_mark: | :x: |
 | C# driver running on **Linux**    | :white_check_mark: |   :x: |
 
------
+## Manual Server Setup
 
-The following instructions walk through setting up TLS with **RethinkDB server** on **Linux**.
+The following instructions walk through setting up TLS with **RethinkDB server** on **Linux**. 
 
-### Manual Server Setup
-
-First follow the official documentation on generating a key (`key.pem`) and matching certificate (`cert.pem`) here: [RethinkDB Docs: Secure your cluster](https://rethinkdb.com/docs/security/).
+To get started follow the official documentation on generating a key (`key.pem`) and matching certificate (`cert.pem`) here: [**RethinkDB Docs: Secure your cluster**](https://rethinkdb.com/docs/security/).
 
 Once a `key.pem` and `cert.pem` exist, an extra `--tls-ciphers` argument must be passed to `rethinkdb` to enable TLS cipher compatibility with **.NET**: 
 ```
@@ -36,7 +34,7 @@ user@test:~/# rethinkdb \
      --tls-ciphers EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH:AES256-SHA
 ```
 
-### Enabling Driver SSL/TLS
+## Enabling Driver SSL/TLS
 
 The following code enables SSL/TLS in the driver:
 ```
@@ -51,9 +49,33 @@ var conn = R.Connection()
     )
     .Connect();
 ```
-Assuming no auth password 
+The `licenseTo` and `licenseKey` are available in the confirmation email when a commercial license subscription has been [purchased here](https://www.bitarmory.com/payments/rethinkdb). `RemoteServerValidation` is the next critical step and discussed below.
 
-------
+### Validating the Remote Server
 
-### Connecting to Compose.IO
+The `RemoteServerValidation` callback is used when a TLS connection is about to be established. When the callback is executed, the remote server's certificate is presented in the `X509Certificate` parameter. Use this parameter to authenticate your server. If this function returns `true` the connection is established. Returning `false` (an indication of an invalid identity), the connection is denied.
+
+```
+private static bool RemoteServerValidation(
+    object sender,
+    X509Certificate certificate,
+    X509Chain chain,
+    SslPolicyErrors sslPolicyErrors)
+{
+    //Implement your own custom remote server validation here
+    //to verify the identity of your server.
+
+    //It might be helpful to cast the certificate to an X509Certificate2
+    //Use the extended properties on cert2 to help verify your server.
+    var cert2 = (X509Certificate2)certificate;
+       
+
+    return true; //Returning true allows the .NET framework to proceed
+                 //forward with the connection.
+}
+``` 
+If the server's `key.pem` and `cert.pem` are self-signed, manual `RemoteServerValidation` is required. However, if the `key.pem` and `cert.pem` are from a trusted root authority, then handling the `RemoteServerValidation` manually is optional as the .NET framework will validate the authenticity of the remote certificate automatically by examining the certificate chain from its trusted root store.
+
+
+## Connecting to Compose.IO
 
