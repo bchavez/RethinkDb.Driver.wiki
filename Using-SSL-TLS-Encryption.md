@@ -10,16 +10,16 @@ After a commercial license subscription is purchased, an email containing a uniq
 
 The instructions on connecting to [**Compose.IO** can be found here](#connecting-to-composeio).
 
-#### RethinkDB Server Support
+#### RethinkDB Server TLS Support
 
 Currently, the **Linux** binary of **RethinkDB Server** is the only distribution of **RethinkDB Server** that supports TLS encryption. TLS encryption for **RethinkDB Server** on [**Windows**  is still pending](https://github.com/rethinkdb/rethinkdb/issues/5592).
 
 The **RethinkDB C# client driver** supports connecting to TLS instances of **RethinkDB Server** on **Linux** from both **Windows** client apps and **Linux** client apps (via **.NET Core**).
 
-|               | Linux<br />RethinkDB Server | Windows<br/>RethinkDB Server |
+|               | Linux<br />RethinkDB Server<br />with TLS | Windows<br/>RethinkDB Server<br />with TLS |
 | ------------- |:-------------:|:-----:|
-| C# driver running on **Windows**  | :white_check_mark: | :x: |
-| C# driver running on **Linux**    | :white_check_mark: |   :x: |
+| C# driver with TLS running on **Windows**  | :white_check_mark: | :x: |
+| C# driver with TLS running on **Linux**    | :white_check_mark: |   :x: |
 
 ## Manual Server Setup
 
