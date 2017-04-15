@@ -112,9 +112,8 @@ private static bool RemoteServerValidation(
 {
     var remoteServer = (X509Certificate2)certificate;
     var composeDashboardPEM = new X509Certificate2("compose.crt");
-    var issuer = composeDashboardPEM.Issuer
     
-    //Now, you can check the attributes in the compose.pem 
+    //Can check the attributes in the compose.pem 
     //and compare them to the remote server's certificate
     //being connecting to.
     
