@@ -81,7 +81,7 @@ If the server's SSL/TLS certificate is self-signed (as with self-generated `key.
 
 ## Connecting to Compose.IO
 
-Connecting to **Compose.IO** is pretty easy since no setup of servers is necessary. Simply configure the driver with the variables from **Compose**'s deployment dashboard as shown below:
+Connecting to **Compose.IO** is pretty easy since no manual setup of servers is necessary. Simply configure the driver with the variables from **Compose**'s deployment dashboard as shown below:
 
 ```
 var conn = R.Connection()
