@@ -76,7 +76,7 @@ private static bool RemoteServerValidation(
                  //forward with the connection.
 }
 ``` 
-If the server's SSL/TLS certificate are self-signed (as with self generated `key.pem`/`cert.pem` or **Compose.IO**), manual `RemoteServerValidation` is required. However, if the `key.pem` and `cert.pem` are from a trusted root authority, then handling the `RemoteServerValidation` callback is optional as the **.NET** framework will validate the authenticity of the remote server's certificate automatically by examining the certificate chain from its trusted root store.
+If the server's SSL/TLS certificate are self-signed (as with self-generated `key.pem`/`cert.pem` or **Compose.IO**), manual `RemoteServerValidation` is required. However, if the `key.pem` and `cert.pem` are from a trusted root authority, then handling the `RemoteServerValidation` callback is optional as the **.NET** framework will validate the authenticity of the remote server's certificate automatically by examining the certificate chain from its trusted root store.
 
 
 ## Connecting to Compose.IO
@@ -98,4 +98,4 @@ var conn = R.Connection()
     .Connect();
 ```
 
-The `licenseTo` and `licenseKey` are available in the confirmation email when a commercial license subscription has been [purchased here](https://www.bitarmory.com/payments/rethinkdb). The PEM certificate in **Compose**'s dashbard is not necessary. `RemoteServerValidation` is the next critical step and [discussed above here](#validating-the-remote-server). Handling the `RemoteServerValidation` callback and returning `true` on a valid connection is required since **Compose** uses self-signed SSL/TLS certificates.
+The `licenseTo` and `licenseKey` are available in the confirmation email when a commercial license subscription has been [purchased here](https://www.bitarmory.com/payments/rethinkdb). The PEM certificate in **Compose**'s dashboard is not necessary. `RemoteServerValidation` is the next critical step and [discussed above here](#validating-the-remote-server). Handling the `RemoteServerValidation` callback and returning `true` on a valid connection is required since **Compose** uses self-signed SSL/TLS certificates.
