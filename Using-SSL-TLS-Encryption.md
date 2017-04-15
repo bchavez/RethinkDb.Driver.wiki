@@ -8,7 +8,7 @@ The **RethinkDB C# driver** is dual-licensed. Using SSL/TLS encryption features 
 
 After a commercial license subscription is purchased, an email containing a unique **license key** is emailed to the purchaser. As long as the subscription remains active, the legal entity is granted exclusive rights to use SSL/TLS encryption features of the **RethinkDB C# driver**. Any licensing / subscription issues can be worked out by contacting support@bitarmory.com or bchavez@bitarmory.com.
 
-The instructions on connecting to [**Compose.IO** can be found here](#connecting-to-composeio).
+Documentation for connecting to [**Compose.IO** can be found here](#connecting-to-composeio).
 
 #### RethinkDB Server TLS Support
 
