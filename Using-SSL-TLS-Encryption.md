@@ -51,7 +51,7 @@ var conn = R.Connection()
     )
     .Connect();
 ```
-The `licenseTo` and `licenseKey` are available in the confirmation email when a commercial license subscription has been [purchased here](https://www.bitarmory.com/payments/rethinkdb). `RemoteServerValidation` callback is the next critical step in the connection setup process and is discussed below.
+The `licenseTo` and `licenseKey` are available in the confirmation email when a commercial license subscription has been [purchased here](https://www.bitarmory.com/payments/rethinkdb). `RemoteServerValidation` callback is the next critical step in the connection setup and is discussed below.
 
 ### Validating the Remote Server
 
