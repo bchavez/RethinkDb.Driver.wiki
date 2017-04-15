@@ -86,8 +86,8 @@ Connecting to **Compose.IO** is pretty easy since no setup of servers is necessa
 ```
 var conn = R.Connection()
     .Hostname("compose.host.dblayer.com") //Compose's Hostname
-    .Port(15327) // Compose's Port Number
-    .AuthKey("ac3da82d91adeb...") // Compose's Authentication Credential
+    .Port(15327)                          //Compose's Port Number
+    .AuthKey("ac3da82d91adeb...")         //Compose's Authentication Credential
     .EnableSsl(new SslContext
             {
                 ServerCertificateValidationCallback = RemoteServerValidation
