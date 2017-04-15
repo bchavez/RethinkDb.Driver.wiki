@@ -74,7 +74,7 @@ private static bool RemoteServerValidation(
                  //forward with the connection.
 }
 ``` 
-If the server's `key.pem` and `cert.pem` are self-signed, manual `RemoteServerValidation` is required. However, if the `key.pem` and `cert.pem` are from a trusted root authority, then handling the `RemoteServerValidation` manually is optional as the .NET framework will validate the authenticity of the remote certificate automatically by examining the certificate chain from its trusted root store.
+If the server's `key.pem` and `cert.pem` are self-signed, manual `RemoteServerValidation` is required. However, if the `key.pem` and `cert.pem` are from a trusted root authority, then handling the `RemoteServerValidation` callback is optional as the .NET framework will validate the authenticity of the remote certificate automatically by examining the certificate chain from its trusted root store.
 
 
 ## Connecting to Compose.IO
