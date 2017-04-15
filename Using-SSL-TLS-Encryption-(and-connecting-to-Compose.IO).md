@@ -99,3 +99,30 @@ var conn = R.Connection()
 ```
 
 The `licenseTo` and `licenseKey` are available in the confirmation email when a commercial license subscription has been [purchased here](https://www.bitarmory.com/payments/rethinkdb). The PEM certificate in **Compose**'s dashboard is not necessary. `RemoteServerValidation` is the next critical step and [discussed above in the previous section](#validating-the-remote-server). Handling the `RemoteServerValidation` callback and returning `true` on a valid connection is required since **Compose** uses self-signed SSL/TLS certificates.
+
+### Using Compose.IO's Dashboard PEM certificate
+*This section is optional*. The PEM certificate provided by **Compose.IO** can be helpful in manually validating the remote server in the `RemoteServerValidation` callback. The PEM certificate provided by **Compose.IO** can be loaded by the **.NET** framework. First save the **Compose.IO**'s dashboard certificate in a file called `compose.crt`. Next, load the `compose.crt` as follows:   
+
+```
+private static bool RemoteServerValidation(
+    object sender,
+    X509Certificate certificate,
+    X509Chain chain,
+    SslPolicyErrors sslPolicyErrors)
+{
+    var remoteServer = (X509Certificate2)certificate;
+    var composeDashboardPEM = new X509Certificate2("compose.crt");
+    var issuer = composeDashboardPEM.Issuer
+    
+    //Now, you can check the attributes in the compose.pem 
+    //and compare them to the remote server's certificate
+    //being connecting to.
+    
+    var isFromSameIssuer = remoteServer.Issuer == composeDashboardPEM.Issuer;
+
+    //and do other checks to validate the remote certificate
+    //using compose's PEM certificate
+
+    return true; 
+}
+```
