@@ -2,7 +2,7 @@
 
 -------
 
-The **RethinkDb C# driver** is dual-licensed. Using SSL/TLS encryption features of the driver or connecting any part of the **RethinkDB C# driver** to [**Compose.IO**](https://www.compose.com/) requires a commercial license. Commercial licenses are sold by [**Bit Armory Inc**](http://www.bitarmory.com) and can be purchased at this link:
+The **RethinkDB C# driver** is dual-licensed. Using SSL/TLS encryption features of the driver or connecting any part of the **RethinkDB C# driver** to [**Compose.IO**](https://www.compose.com/) requires a commercial license. Commercial licenses are sold by [**Bit Armory Inc**](http://www.bitarmory.com) and can be purchased at this link:
 
 * **https://www.bitarmory.com/payments/rethinkdb**
 
