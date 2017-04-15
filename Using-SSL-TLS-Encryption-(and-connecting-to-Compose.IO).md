@@ -55,7 +55,7 @@ The `licenseTo` and `licenseKey` are available in the confirmation email when a 
 
 ### Validating the Remote Server
 
-The `RemoteServerValidation` callback is used when a TLS connection is about to be established. When the callback is executed, the remote server's certificate is presented in the `X509Certificate` parameter. Use the   `X509Certificate` parameter to validate the identity of the remote host server. If the `RemoteServerValidation` callback returns `true` the connection is established. Returning `false` (an indication of an invalid identity), the connection is denied and an exception is thrown.
+The `RemoteServerValidation` callback is executed when a TLS connection is about to be established. When the callback is executed, the remote server's certificate is presented in the `X509Certificate` parameter. Use the   `X509Certificate` parameter to validate the identity of the remote host server. If the `RemoteServerValidation` callback returns `true` the connection is established. Returning `false` (an indication of an invalid identity), the connection is denied and an exception is thrown.
 
 ```
 private static bool RemoteServerValidation(
