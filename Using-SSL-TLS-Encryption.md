@@ -76,7 +76,7 @@ private static bool RemoteServerValidation(
                  //forward with the connection.
 }
 ``` 
-If the server's SSL/TLS certificate is self-signed (as with self-generated `key.pem`/`cert.pem` or **Compose.IO**), implementing a `RemoteServerValidation` callback is required. However, if the `key.pem` and `cert.pem` are from a trusted root authority, then handling the `RemoteServerValidation` callback is optional as the **.NET** framework will validate the authenticity of the remote server's certificate automatically by examining the certificate chain from its trusted root store.
+If the server's SSL/TLS certificate is self-signed (as with self-generated `key.pem`/`cert.pem` or **Compose.IO**), implementing a `RemoteServerValidation` callback is required. However, if the `key.pem` and `cert.pem` are from a trusted root authority, then handling the `RemoteServerValidation` callback is optional. When the certificates are from a trusted root authorty the **.NET** framework will validate the authenticity of the remote server's certificate automatically by examining the certificate chain from its trusted root store.
 
 
 ## Connecting to Compose.IO
