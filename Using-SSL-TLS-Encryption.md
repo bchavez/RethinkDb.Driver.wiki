@@ -27,7 +27,7 @@ The following instructions walk through setting up TLS with **RethinkDB server**
 
 Start by following the official documentation on generating a key (`key.pem`) and matching certificate (`cert.pem`) here: [**RethinkDB Docs: Secure your cluster**](https://rethinkdb.com/docs/security/).
 
-Once a `key.pem` and `cert.pem` exist, an extra `--tls-ciphers` argument must be passed to `rethinkdb` to enable TLS cipher compatibility with **.NET**: 
+Once a `key.pem` and `cert.pem` exist, add an extra command line argument `--tls-ciphers` to `rethinkdb` that enables TLS cipher compatibility with **.NET**: 
 ```
 user@test:~/# rethinkdb \
      --driver-tls-key key.pem \
