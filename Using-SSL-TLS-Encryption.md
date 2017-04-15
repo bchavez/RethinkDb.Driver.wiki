@@ -38,7 +38,7 @@ user@test:~/# rethinkdb \
 
 ## Enabling Driver SSL/TLS
 
-To create a server connection in the C# driver, use the `.EnableSsl` API and the `SslContext` class when building a new connection as shown below:
+To create a server TLS encrypted connection in the C# driver, use the `.EnableSsl` API and the `SslContext` class when building a new connection as shown below:
 ```
 var conn = R.Connection()
     .Hostname("my.secure.rethinkdb.server.com")
