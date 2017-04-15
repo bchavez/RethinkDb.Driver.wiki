@@ -18,8 +18,8 @@ The **RethinkDB C# client driver** supports connecting to TLS instances of **Ret
 
 |               | Linux<br />RethinkDB Server<br />with TLS | Windows<br/>RethinkDB Server<br />with TLS |
 | ------------- |:-------------:|:-----:|
-| C# driver with TLS running on **Windows**  | :white_check_mark: | :x: |
-| C# driver with TLS running on **Linux**    | :white_check_mark: |   :x: |
+| C# driver with TLS<br />running on **Windows**  | :white_check_mark: | :x: |
+| C# driver with TLS<br />running on **Linux**    | :white_check_mark: |   :x: |
 
 ## Manual Server Setup
 
