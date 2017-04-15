@@ -25,7 +25,7 @@ The **RethinkDB C# client driver** supports connecting to TLS instances of **Ret
 
 The following instructions walk through setting up TLS with **RethinkDB server** on **Linux**. 
 
-To get started follow the official documentation on generating a key (`key.pem`) and matching certificate (`cert.pem`) here: [**RethinkDB Docs: Secure your cluster**](https://rethinkdb.com/docs/security/).
+Start by following the official documentation on generating a key (`key.pem`) and matching certificate (`cert.pem`) here: [**RethinkDB Docs: Secure your cluster**](https://rethinkdb.com/docs/security/).
 
 Once a `key.pem` and `cert.pem` exist, an extra `--tls-ciphers` argument must be passed to `rethinkdb` to enable TLS cipher compatibility with **.NET**: 
 ```
