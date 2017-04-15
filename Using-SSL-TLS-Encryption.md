@@ -98,4 +98,4 @@ var conn = R.Connection()
     .Connect();
 ```
 
-The `licenseTo` and `licenseKey` are available in the confirmation email when a commercial license subscription has been [purchased here](https://www.bitarmory.com/payments/rethinkdb). The PEM certificate in **Compose**'s dashboard is not necessary. `RemoteServerValidation` is the next critical step and [discussed above here](#validating-the-remote-server). Handling the `RemoteServerValidation` callback and returning `true` on a valid connection is required since **Compose** uses self-signed SSL/TLS certificates.
+The `licenseTo` and `licenseKey` are available in the confirmation email when a commercial license subscription has been [purchased here](https://www.bitarmory.com/payments/rethinkdb). The PEM certificate in **Compose**'s dashboard is not necessary. `RemoteServerValidation` is the next critical step and [discussed above](#validating-the-remote-server). Handling the `RemoteServerValidation` callback and returning `true` on a valid connection is required since **Compose** uses self-signed SSL/TLS certificates.
