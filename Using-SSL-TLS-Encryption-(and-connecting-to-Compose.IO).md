@@ -122,6 +122,7 @@ private static bool RemoteServerValidation(
     //and do other checks to validate the remote certificate
     //using compose's PEM certificate
 
-    return true; 
+    return true; //If everything looks valid, return true and continue
+                 //connecting.
 }
 ```
