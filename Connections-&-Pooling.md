@@ -40,7 +40,7 @@ var conn = R.Connection()
 var result = R.Now().Run<DateTimeOffset>(conn);
 ```
 
-Multiple threads can share the connection. The returned connection is ready to be used. Connection management is explicit. A failed connection must be manually `.reconnect()`ed in the event of a failed node.
+Multiple threads can share the connection. The returned connection is ready to be used when `.Connect()` method returns `conn`. Connection management is explicit. A failed connection must be manually `.reconnect()`ed in the event of a failed node.
 
 -----
 
