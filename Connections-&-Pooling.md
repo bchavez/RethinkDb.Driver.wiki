@@ -68,7 +68,7 @@ var result = R.Now().Run<DateTimeOffset>(conn);
 ```
 The connection can be used by multiple threads. The `.Connect()` method returns when at least one connection to a node has been successfully established.
 
-The `.Seed()` method seeds the driver with IP addresses of well-known cluster nodes. If `.Discover(true)`, the driver attempts to discover new nodes when nodes added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), are automatically discovered (and connected to) when `.Discover(true)`.
+The `.Seed()` method seeds the driver with IP addresses of well-known cluster nodes. If `.Discover(true)`, the driver attempts to discover new nodes when nodes added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), are automatically discovered and connected to when `.Discover(true)`.
 
 The `.PoolingStrategy(new RoundRobinHostPool())` provides a round-robin node selection strategy.
 
