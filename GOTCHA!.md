@@ -57,3 +57,10 @@ See [Issue 55](https://github.com/bchavez/RethinkDb.Driver/issues/55).
 Some users have experienced high CPU usage with `.NET Core` in **Linux** environments when attempting to use the `ConnectionPool`. This isn't particularly an issue with the driver; however, the reason behind high CPU load has to do with DNS resolution and **IPv4** vs **IPv6** connection addressing. It is recommended that you only use **IPv4** addresses with connection pooling to avoid any high CPU load issues.
 
 ---------
+#### Exception: `Threads may not SendQuery because the connection is shutting down`
+
+You'll want to make sure there is no additional hardware (like load balancers) that exist between the client application and the RethinkDB database. Some network devices (like **HAProxy**) can interfere with the driver connection leading to intermittent connection issues that produce log messages similar to *"Threads may not SendQuery because the connection is shutting down."*
+
+In more detail, the problem is the underlying **TCP/IP** connection getting closed (or reset). The error message indicates that the thread in charge of reading server responses off network socket received an exception from the operating system that a fatal networking error occurred. IE: The network error is fatal (and the driver failing hard and early in this case to prevent surprises) such as queries possibly being sent and responses never being read back. Additionally, setting the driver's *log level* to `Debug` can provide more information about the error.
+
+---------
