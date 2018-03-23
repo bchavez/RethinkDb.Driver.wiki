@@ -9,7 +9,7 @@ The advantage of connection pooling is two-fold: ***redundancy*** and ***load ba
 
 ##### Failure Scenarios
 
-The C# driver will not *retry* a failed query under any circumstance (**single** or **pooled** type). A **failed query** can result from a network communication error ***when connectivity to a node is lost***. The moment when the underlying network connection fails the following occurs:
+The C# driver will not *retry* a failed query under any circumstance (**single** or **pooled** type connections). A **failed query** can result from a network communication error ***when connectivity to a node is lost***. The moment when the underlying network connection fails the following occurs:
 
 * If there are multiple threads waiting to write to a network stream of a down node, an exception is thrown on those incident threads.
 * If there are multiple threads awaiting responses from a down node, an exception (via faulted task) is thrown on those awaiting tasks. This applies to cursors and changefeeds.
