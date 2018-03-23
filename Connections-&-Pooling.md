@@ -9,12 +9,12 @@ The advantage of connection pooling is two-fold: ***redundancy*** and ***load ba
 
 ##### Failure Scenarios
 
-The C# driver will not *retry* a failed query. A **failed query** can result from a network communication error ***when connectivity to a node is lost***. The moment when the underlying network connection fails the following occurs:
+The C# driver will not *retry* a failed query under any circumstance (**single** or **pooled** type). A **failed query** can result from a network communication error ***when connectivity to a node is lost***. The moment when the underlying network connection fails the following occurs:
 
 * If there are multiple threads waiting to write to a network stream of a down node, an exception is thrown on those incident threads.
 * If there are multiple threads awaiting responses from a down node, an exception (via faulted task) is thrown on those awaiting tasks. This applies to cursors and changefeeds.
 
-In each failure case as described above when a node goes down it is the responsibility of the developer to retry a query if needed. The connection pool should detect these failures immediately. However, as a best practice, when a faulted query occurs, please wait at least 1.5 seconds before retrying the query. This delay ensures a higher probability of success on the next retry and allows time for the **supervisor** to mark other dead nodes. When a node is marked dead, the dead node is skipped from selection until the node's connection can be re-established by the **supervisor**. In the case when all nodes are down, all queries fail.
+In each failure case as described above, when a node goes down, it is the responsibility of the developer to retry a query if needed. Under a connection pool scenario, when a faulted query occurs, as a best practice wait at least 1.5 seconds before retrying the query. This delay ensures a higher probability of success on the next retry and allows time for the connection pool **supervisor** to mark other dead nodes. When a node is marked dead, the dead node is skipped from selection until the node's connection can be re-established by the **supervisor**. In the case when all nodes are down in a connection pool, all queries will fail.
 
 *Tip:* [**Polly**](https://github.com/App-vNext/Polly) is a helpful .NET utility can help write **Circuit Breaker** and **Wait/Retry** code.
 
