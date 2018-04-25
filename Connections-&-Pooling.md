@@ -36,8 +36,8 @@ To create one connection to a **RethinkDB** server (without connection pooling):
 var R = RethinkDb.Driver.RethinkDB.R;
 var conn = R.Connection()
             .Hostname("192.168.0.100") // Hostnames and IP addresses work.
-            .Port(28015) // .Port() is optional. Default port number
-            .Timeout(60) //           used by RethinkDB is 28015.
+            .Port(28015) // .Port() is optional. Default driver port number.
+            .Timeout(60)
             .Connect();
             
 var result = R.Now().Run<DateTimeOffset>(conn);
