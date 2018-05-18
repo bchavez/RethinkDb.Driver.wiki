@@ -1,23 +1,45 @@
 #### Prerequisites
-* [Visual Studio 2015 Community](https://www.visualstudio.com/vs-2015-product-editions) or higher
+* [**Visual Studio 2017** Community](https://www.visualstudio.com/vs/community/) **v15.3** or higher.
+   * **C# 7.1** compiler features (included in **Visual Studio 2017 v15.3** or higher)
+* [**.NET Core SDK 2.1**](https://get.dot.net) or higher. 
+    ```
+    C:\>dotnet --info
+     .NET Command Line Tools (2.1.200)
+     
+     Product Information:
+      Version:            2.1.200
+      Commit SHA-1 hash:  2edba8d7f1
+     
+     Runtime Environment:
+      Base Path:   C:\Program Files\dotnet\sdk\2.1.200\
+     
+     Microsoft .NET Core Shared Framework Host
+       Version  : 2.0.7
+    Build    : 2d61d0b043915bc948ebf98836fefe9ba942be11
+    ```
 * NuGet Package Command Line installed in your PATH [via NuGet.org](http://docs.nuget.org/consume/installing-nuget) or [via Chocolatey](https://chocolatey.org/packages/NuGet.CommandLine).
 * (Optional) [RazorGenerator](https://github.com/RazorGenerator/RazorGenerator) / [Visual Studio Extension](https://visualstudiogallery.msdn.microsoft.com/1f6ec6ff-e89b-4c47-8e79-d2d68df894ec) to modify CodeGen templates.
 
 #### Checkout & Prep
 * `git clone https://github.com/bchavez/RethinkDb.Driver.git`
 * `cd RethinkDb.Driver`
-* `build restore`
+* `build restore` :warning: ***You must run this command before opening the `.sln` file in Visual Studio.***
 
 #### Build Commands
 The following build tasks are defined in [`build.fsx`](https://github.com/bchavez/RethinkDb.Driver/blob/master/Builder/build.fsx). Execute any of the following build commands in the root project folder. 
 * `build` - By default, triggers `build msb`.
 * `build msb` - Builds binaries for **.NET Framework v4.5** using **msbuild**.
-* `build dnx` - Builds **CoreCLR** binaries using **dnu build**.
-* `build mono` - Builds **Mono** binaries using **xbuild**.
+* `build dnx` - Builds **CoreCLR** binaries using **dotnet** command line.
 * `build clean` - Cleans up build.
 * `build astgen` - Regenerates C# AST classes from `*.json` files.
 * `build nuget` - Builds local NuGet packages.
-* `build restore` - Restores NuGet (runtime and devtime) packages. ***You must run this first before opening `.sln` files in Visual Studio.***
+* `build restore` - Restores NuGet (runtime and devtime) packages.
+* `build serverup` - Downloads the latest **rethinkdb.exe** server from the official [rethinkdb.com](https://rethinkdb.com/docs/install/windows/) site and sets up a locally running server. Useful for getting a server up and running on localhost for unit tests. 
+* `build test` - Run full **ReQL** unit test battery. This RethinkDB server should be running locally. Connection string for unit tests can be found in `RethinkDb.Driver.Tests\App.config` under `configuration/appSettings/key=TestServer,value=127.0.0.1` XML Xpath.
+ 
+Internal build commands used by **AppVeyor** CI server:
+* `build ci` - Used only by CI server to kick off the entire build process. This build task should not be used for local development.
+* `build citest` - Used only by CI server to run the full **ReQL** test battery. This build task should not be used for local development.
 
 The following folders at the root checkout level be generated:
 * `__compile` - Contains the result of the build process.
