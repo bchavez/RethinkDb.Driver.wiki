@@ -43,11 +43,11 @@ var conn = R.Connection()
 var result = R.Now().Run<DateTimeOffset>(conn);
 ```
 
-In the example above, the connection object `conn` should be configured as a singleton an **IoC** container. The `RethinkDb.Driver.Net.IConnection` interface is a convenient interface to register the instance `conn` with an **IoC** container.
+In the example above, the connection object `conn` should be configured as a singleton an **IoC** container. The `RethinkDb.Driver.Net.IConnection` interface is a convenient interface to register the `conn` object instance with an **IoC** container.
 
 Additionally, multiple threads can share the connection `conn` variable. The connection is ready to be used when the `.Connect()` method returns `conn`. Connection management is explicit. A failed connection must be manually `.Reconnect()`ed in the event of a failed node.
 
-Lastly, the *root query object* variable `R`, as shown in the example above, should ***not*** be configured with an **IoC** container. The variable `R` is in no way associated with the connection `conn` and is a free standing variable that can be accessed anywhere by multiple threads in an application. In fact, the variable `R` can be used across logically separated database clusters to construct queries. Simply reference to the static field `RethinkDb.Driver.RethinkDB.R` to begin writing a query. As standard practice, store a reference to `RethinkDb.Driver.RethinkDB.R` in a  ***variable***, ***field***, or ***property*** named `R` as a shorter way to write **ReQL** queries.
+Lastly, the *root query object* variable `R`, as shown in the example above, should ***not*** be configured with an **IoC** container. The variable `R` is in no way associated with the connection object `conn`. `R` is a free standing variable (or static) that can be accessed anywhere by multiple threads in an application. In fact, the variable `R` can be used across logically separated database clusters to compose queries. Simply reference to the static field `RethinkDb.Driver.RethinkDB.R` to begin writing a query. As standard practice, store a reference to `RethinkDb.Driver.RethinkDB.R` in a  ***variable***, ***field***, or ***property*** named `R` as a shorter way to compose **ReQL** queries.
 
 -----
 
@@ -73,9 +73,9 @@ var result = R.Now().Run<DateTimeOffset>(conn);
 ```
 The connection can be used by multiple threads. The `.Connect()` method returns when at least one connection to a node has been successfully established.
 
-In the example above, the connection object `conn` should be configured as a singleton an **IoC** container. The `RethinkDb.Driver.Net.IConnection` interface is a convenient interface to register the instance `conn` with an **IoC** container.
+In the example above, the connection object `conn` should be configured as a singleton an **IoC** container. The `RethinkDb.Driver.Net.IConnection` interface is a convenient interface to register the `conn` object instance with an **IoC** container.
 
-The *root query object* variable `R`, as shown in the example above, should ***not*** be configured with an **IoC** container. The variable `R` is in no way associated with the connection `conn` and is a free standing variable that can be accessed anywhere by multiple threads in an application. In fact, the variable `R` can be used across logically separated database clusters to construct queries. Simply reference to the static field `RethinkDb.Driver.RethinkDB.R` to begin writing a query. As standard practice, store a reference to `RethinkDb.Driver.RethinkDB.R` in a  ***variable***, ***field***, or ***property*** named `R` as a shorter way to write **ReQL** queries.
+The *root query object* variable `R`, as shown in the example above, should ***not*** be configured with an **IoC** container. The variable `R` is in no way associated with the connection object `conn`. `R` is a free standing variable (or static) that can be accessed anywhere by multiple threads in an application. In fact, the variable `R` can be used across logically separated database clusters to compose queries. Simply reference to the static field `RethinkDb.Driver.RethinkDB.R` to begin writing a query. As standard practice, store a reference to `RethinkDb.Driver.RethinkDB.R` in a  ***variable***, ***field***, or ***property*** named `R` as a shorter way to compose **ReQL** queries.
 
 The `.Seed()` method seeds the driver with IP addresses of well-known cluster nodes. If `.Discover(true)`, the driver attempts to discover new nodes when nodes added to the **RethinkDB** cluster. The driver does this by setting up a change feed on a system table and listens for changes. Additionally, pre-existing nodes (not originally part of the seed list), are automatically discovered and connected to when `.Discover(true)`.
 
