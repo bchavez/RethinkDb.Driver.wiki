@@ -16,7 +16,8 @@ Install-Package RethinkDb.Driver
 Independent commercial support and consulting are available for this ***community driver***. To ensure best practices in .NET, proper driver usage, training, and critical bug fixes for the **C#** ***community driver*** contact [**Brian Chavez**](https://github.com/bchavez) ([twitter](https://twitter.com/bchavez), [email](https://github.com/bchavez)) for more information.
 
 ###### Community Support
-[**Slack** (https://rethinkdb.slack.com)](https://rethinkdb.slack.com) is the primary means of getting help for free. When you signup, if you don't receive an invite, check your spam folder. The `#general` channel has many **RethinkDB** users willing to help. If your **C#** related question can't be answered by anyone tag **@bchavez** in your question.
+Gitter.im (https://gitter.im/bchavez/RethinkDb.Driver) is the primary means of getting help for free. If you don't receive the invite, check your spam folder. If your C# related question can't be answered by anyone tag @bchavez in your question.
+
 ### Documentation
 
 Developers can follow the examples found in the official [ReQL documentation](http://rethinkdb.com/api/java/) for the ***Java*** driver. In general, the **C#** driver and **Java** driver are both API compatible.
