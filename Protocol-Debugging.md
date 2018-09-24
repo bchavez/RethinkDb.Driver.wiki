@@ -68,8 +68,8 @@ r.expr(
 6. Once inside `clsuter-min.js` type the following in the JavaScript console: `n.timers`. You'll get output similar to:
 	* `Object {1: Object, 2: Object}`
 6. Next, disable the timers by typing:
-	* `driver.stop_timer(1)`
-	* `driver.stop_timer(2)`
+	* `driver.stop_timer(1)` (or `n.stop_timer(1)` in 2.3.6+)
+	* `driver.stop_timer(2)` (or `n.stop_timer(2)` in 2.3.6+)
 7. Press F8 to resume script execution. 
 8. Select the *Network* tab, and clear the requests.
 9. Now finally, type your query in the **Data Explorer** and press *Run*.
