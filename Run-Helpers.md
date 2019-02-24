@@ -41,7 +41,7 @@ var result = R.Db("marvel").Table("heros")
 ----
 
 #### `.RunWrite` for Inserts, Updates, and Deletes
-`.RunWrite()` helps with DML (data manipulation language) type of result queries:
+`.RunWrite()` helps with DML (data manipulation language) type of result queries. `.RunWrite()` should be used to perform inserts, updates and deletes as shown below:
 ```
 var result = R.Db("marvel").Table("heros")
               .Insert({"name":"Iron Man"})
@@ -57,7 +57,7 @@ var result = R.Db("marvel").Table("heros")
 }
 */
 ```
-In the example above, `result` is a strongly typed `Result` helper type with strongly typed properties.
+In the example above, `.RunWrite` returns a `result` that is a strongly typed `Result` helper object with strongly typed properties.
 
 ###### Result Assertions
 With `Result` types, assertions can be made about the result. For example:
