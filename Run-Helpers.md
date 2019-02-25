@@ -45,7 +45,7 @@ var result = R.Db("marvel").Table("heros")
 ```
 var result = R.Db("marvel").Table("heros")
               .Insert({"name":"Iron Man"})
-              .RunResult(conn);
+              .RunWrite(conn);
 /*
 {
     "deleted": 0,
@@ -65,7 +65,7 @@ With `Result` types, assertions can be made about the result. For example:
 ```
 var result = R.Db("marvel").Table("heros")
               .Insert({"name":"Iron Man"})
-              .RunResult(conn)
+              .RunWrite(conn)
               .AssertNoErrors()
               .AssertInserted(1);
 ```
