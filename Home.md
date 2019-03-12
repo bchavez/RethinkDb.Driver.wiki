@@ -16,7 +16,7 @@ Install-Package RethinkDb.Driver
 Independent commercial support and consulting are available for this ***community driver***. To ensure best practices in .NET, proper driver usage, training, and critical bug fixes for the **C#** ***community driver*** contact [**Brian Chavez**](https://github.com/bchavez) ([twitter](https://twitter.com/bchavez), [email](https://github.com/bchavez)) for more information.
 
 ###### Community Support
-Gitter.im (https://gitter.im/bchavez/RethinkDb.Driver) is the primary means of getting help for free. If you don't receive the invite, check your spam folder. If your C# related question can't be answered by anyone tag @bchavez in your question.
+[**Discord Server**](https://discord.gg/ZeEq5TE) and [**Gitter.im**](https://gitter.im/bchavez/RethinkDb.Driver) the primary means of getting help for free. If you don't receive the invite, check your spam folder. If your C# related question can't be answered by anyone tag @bchavez in your question.
 
 ### Documentation
 
