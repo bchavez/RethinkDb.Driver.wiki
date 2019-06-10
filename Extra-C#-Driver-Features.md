@@ -29,10 +29,10 @@ R.Table("marvel").GetAll("man_of_steel")[new {index="code_name"}]
 ### Bracket
 
 **Java**, **Python**, **JavaScript** and **C#**
-```csharp
+```python
 r.table("marvel").get("12345")["field"]["subfield"] // Python
 r.table("marvel").get("12345")("field")("subfield") // JavaScript
-r.table("marvel").get("12345").getField("field").getField("subfield") //Java
+r.table("marvel").get("12345").getField("field").getField("subfield") // Java
 R.Table("marvel").Get("12345").GetField("field").GetField("subfield") // C#
 ```
 
@@ -390,7 +390,7 @@ result.ShouldBeEquivalentTo(new[]
 ##### Synchronous Consumption
 Suppose we have the following `async` method that consumes a change feed on a `chat` table. Assume a single thread named **Thread A** enters `HandleUpdates()`:
 
-```csharp
+```java
 1  public static async Task HandleUpdates()
 2  {
 3     var conn = R.Connection().Connect();
@@ -411,7 +411,7 @@ Suppose we have the following `async` method that consumes a change feed on a `c
 ##### Asynchronous Consumption
 If *asynchronous* consumption of change feed items is desired, the iteration must be driven manually as there is no `IEumerableAsync` pattern in **C#**/.NET. *Asynchronous* consumption of change feed items is achieved by using a `while` loop and `await MoveNextAsync()` as shown below:
 
-```csharp
+```java
 1  public static async Task HandleUpdates()
 2  {
 3     var conn = R.Connection().Connect();
