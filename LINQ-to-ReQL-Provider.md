@@ -46,7 +46,7 @@ Pretty awesome right? Type-safety all around. So, how does one achieve magical *
 ### Download & Install
 **NuGet Package [RethinkDb.Driver.Linq](https://www.nuget.org/packages/RethinkDb.Driver.Linq/)**
 
-```csharp
+```powershell
 Install-Package RethinkDb.Driver.Linq -Pre
 ```
 
