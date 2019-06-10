@@ -3,7 +3,7 @@
 ### .NET Framework / Mono Logging
 Debugging the JSON protocol can be useful when debugging driver issues. This driver uses Common.Logging for the logging infrastructure. To enable driver protocol log tracing add the following to your App.config (or Web.config):
 
-```
+```xml
   <configSections>
     <sectionGroup name="common">
       <section name="logging" type="Common.Logging.ConfigurationSectionHandler, Common.Logging" />
@@ -32,7 +32,7 @@ Debugging the JSON protocol can be useful when debugging driver issues. This dri
 
 Use the RethinkDB `EnableRethinkDbLogging()` extension method on an instance of `ILoggerFactory` to enable logging in startup code as shown in the example below:
 
-```
+```csharp
 var loggerFactory = new LoggerFactory(); //optional
 loggerFactory.AddConsole(LogLevel.Debug);
 loggerFactory.EnableRethinkDbLogging();
@@ -51,7 +51,7 @@ There're two ways to find the JSON AST from the web admin console:
 ##### Option A: Using `r.expr` and `.build`
 Thanks to [@neumino](https://github.com/rethinkdb/rethinkdb/issues/4812#issuecomment-147144128) the following will output the AST in the web admin console:
 
-```
+```csharp
 r.expr(
   r.Table("foo").map(function(x) { return x.merge({foo: "bar"})}).build()
   // Or <your_query>.build()

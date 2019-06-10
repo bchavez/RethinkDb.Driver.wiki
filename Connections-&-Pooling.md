@@ -32,7 +32,7 @@ The driver supports connecting to a **RethinkDB server** using **SSL/TLS**. More
 ### Single Connection (No Pooling)
 
 To create one connection to a **RethinkDB** server (without connection pooling):
-```
+```csharp
 var R = RethinkDb.Driver.RethinkDB.R;
 var conn = R.Connection()
             .Hostname("192.168.0.100") // Hostnames and IP addresses work.
@@ -61,7 +61,7 @@ Connection Pooling
 ### Round-Robin Strategy
 
 To create a connection pool using a round-robin node selection strategy:
-```
+```csharp
 var R = RethinkDb.Driver.RethinkDB.R;
 var conn = R.ConnectionPool()
             .Seed(new[] {"192.168.0.11:28015", "192.168.0.12:28015"})
@@ -96,7 +96,7 @@ A good overview of Epsilon Greedy is available [here](http://stevehanov.ca/blog/
 
 To setup an epsilon greedy host pool:
 
-```
+```csharp
 var conn = R.ConnectionPool()
        .Seed(new[] { "192.168.0.11:28015" })
        .PoolingStrategy(

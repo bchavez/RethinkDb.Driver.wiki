@@ -14,7 +14,7 @@ The generated unit tests can be updated. The process for updating the auto-gener
 3. Copy our special YAML [**`Test.yaml`**](https://github.com/bchavez/RethinkDb.Driver/blob/master/Source/Templates/CodeGen/Test.yaml) template to the Java driver's `java\template\` directory. The `template\Test.yaml`  file (from our repo) should be alongside `template\Test.java` file in the Java driver folder.
 4. Make two edits to `convert_test.py` to ensure the `Test.yaml` file is used when generating test outputs.
 
-	```
+	```python
     class TestFile(object): def render(self)
         ....
         self.renderer.render(

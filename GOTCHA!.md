@@ -26,11 +26,11 @@ The moral of story: Use `DateTime? foo = null` for `MinValue`.
 
 #### `$reql_type$` all up in my `JObject`
 This ***won't*** work:
-```
+```csharp
 var items = Table("foo").RunAtomAsync<IEnumerable<JObject>>(conn);
 ```
 This **will**:
-```
+```csharp
 var items = Table("foo").RunAtomAsync<JArray>(conn);
 ```
 See [Issue 65](https://github.com/bchavez/RethinkDb.Driver/issues/65).
@@ -42,11 +42,11 @@ This also applies for the `.RunChanges<T>` run helper. `.RunChanges<JObject>` is
 #### `if (expr == null)` and the spirit of `NullReferenceException`
 
 If you are building dynamic queries using ReQL terms, you might do something like:
-```
+```csharp
 if( expr == null )
 ```
 And you'll get a mysterious exception. However, this will work:
-```
+```csharp
 if( ReferenceEquals(expr, null) )
 ```
 See [Issue 55](https://github.com/bchavez/RethinkDb.Driver/issues/55).

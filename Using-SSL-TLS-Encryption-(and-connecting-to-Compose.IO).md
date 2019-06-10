@@ -28,7 +28,7 @@ The following instructions walk through setting up TLS with **RethinkDB server**
 Start by following the official documentation on generating a key (`key.pem`) and matching certificate (`cert.pem`) here: [**RethinkDB Docs: Secure your cluster**](https://rethinkdb.com/docs/security/).
 
 Once a `key.pem` and `cert.pem` exist, add an extra command line argument `--tls-ciphers` to `rethinkdb` that enables TLS cipher compatibility with **.NET**: 
-```
+```csharp
 user@test:~/# rethinkdb \
      --driver-tls-key key.pem \
      --driver-tls-cert cert.pem \
@@ -39,7 +39,7 @@ user@test:~/# rethinkdb \
 ## Enabling Driver SSL/TLS
 
 To create a server TLS encrypted connection in the C# driver, use the `.EnableSsl` API and the `SslContext` class when building a new connection as shown below:
-```
+```csharp
 var conn = R.Connection()
     .Hostname("my.secure.rethinkdb.server.com")
     .EnableSsl(new SslContext
@@ -57,7 +57,7 @@ The `licenseTo` and `licenseKey` are available in the confirmation email when a 
 
 The `RemoteServerValidation` callback is executed when a TLS connection is about to be established. When the callback is executed, the remote server's certificate is presented in the `X509Certificate` parameter. Use the   `X509Certificate` parameter to validate the identity of the remote host server. If the `RemoteServerValidation` callback returns `true` the connection is established. Returning `false` (an indication of an invalid identity), the connection is denied and an exception is thrown.
 
-```
+```csharp
 private static bool RemoteServerValidation(
     object sender,
     X509Certificate certificate,
@@ -83,7 +83,7 @@ If the server's SSL/TLS certificate is self-signed (as with self-generated `key.
 
 Connecting to **Compose.IO** is pretty easy since no manual setup of servers is necessary. Simply configure the driver with the variables from **Compose**'s deployment dashboard as shown below:
 
-```
+```csharp
 var conn = R.Connection()
     .Hostname("compose.host.dblayer.com") //Compose's Hostname
     .Port(15327)                          //Compose's Port Number
@@ -103,7 +103,7 @@ The `licenseTo` and `licenseKey` are available in the confirmation email when a 
 ### Using Compose.IO's Dashboard PEM certificate
 *This section is optional*. The PEM certificate provided by **Compose.IO** can be helpful in manually validating the remote server in the `RemoteServerValidation` callback. The PEM certificate provided by **Compose.IO** can be loaded by the **.NET** framework. First save the **Compose.IO**'s dashboard certificate in a file called `compose.crt`. Next, load the `compose.crt` as follows:   
 
-```
+```csharp
 private static bool RemoteServerValidation(
     object sender,
     X509Certificate certificate,

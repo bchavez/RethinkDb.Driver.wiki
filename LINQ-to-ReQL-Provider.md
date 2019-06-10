@@ -2,7 +2,7 @@
 
 Yo. So we heard you like **LINQ** ... so we put some **LINQ** in your **RethinkDB**. The **C#** driver offers an experimental **LINQ to ReQL** provider as an alternative to **ReQL** when querying data from **RethinkDB**. The **LINQ to ReQL** provider provides a more idiomatic **.NET** experience when working with **RethinkDB**. Here's a quick example:
 
-```
+```csharp
 var games = new[]
    {
        new Game {id = 2, Player = "Bob", Points = 15, Type = "ranked"},
@@ -46,7 +46,7 @@ Pretty awesome right? Type-safety all around. So, how does one achieve magical *
 ### Download & Install
 **NuGet Package [RethinkDb.Driver.Linq](https://www.nuget.org/packages/RethinkDb.Driver.Linq/)**
 
-```
+```csharp
 Install-Package RethinkDb.Driver.Linq -Pre
 ```
 
@@ -72,7 +72,7 @@ We will gladly accept PRs for any missing **LINQ** methods but tread carefully. 
 ### Secondary Indexes
 There is ***very*** limited support for indexes. For example, given the following POCO decorated `Game` class:
 
-```
+```csharp
 public class Game
 {
     public int id { get; set; }
@@ -85,7 +85,7 @@ public class Game
 ```
 
 and the following query:
-```
+```csharp
 // Query games table via LINQ to ReQL
 var results = R.Db("lobby").Table<Game>("games", conn)
     .Where(g => g.Points == 10)

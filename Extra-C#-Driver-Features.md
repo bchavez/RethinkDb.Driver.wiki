@@ -9,7 +9,7 @@ The **C#** driver, however, offers additional language syntax that goes beyond t
 ### Optional Arguments
 
 **Java** and **C#**
-```
+```csharp
 //Java
 r.table("marvel").getAll("man_of_steel").optArg("index", "code_name")
                  .run(conn);
@@ -19,7 +19,7 @@ R.Table("marvel").GetAll("man_of_steel").OptArg("index", "code_name")
 ```
 
 Additionally, the **C#** driver supports indexer operators allowing the use of anonymous types as optional arguments.
-```
+```csharp
 R.Table("marvel").GetAll("man_of_steel")[new {index="code_name"}]
                  .Run(conn);
 ```
@@ -29,7 +29,7 @@ R.Table("marvel").GetAll("man_of_steel")[new {index="code_name"}]
 ### Bracket
 
 **Java**, **Python**, **JavaScript** and **C#**
-```
+```csharp
 r.table("marvel").get("12345")["field"]["subfield"] // Python
 r.table("marvel").get("12345")("field")("subfield") // JavaScript
 r.table("marvel").get("12345").getField("field").getField("subfield") //Java
@@ -37,7 +37,7 @@ R.Table("marvel").Get("12345").GetField("field").GetField("subfield") // C#
 ```
 
 Additionally, the **C#** driver also supports `.bracket()` via indexer operator:
-```
+```csharp
 R.Table("marvel").Get("12345")["field"]["subfield"] // C#
 ```
 
@@ -46,7 +46,7 @@ R.Table("marvel").Get("12345")["field"]["subfield"] // C#
 ### Dynamic Language Runtime (DLR) Integration
 The **Python**, **JavaScript**, and **Java** drivers all expect the developer to know the shape of a query result. The **C#** driver follows a similar paradigm. However, supplying additional generic type information can help the DLR to perform a cast into a specific type.
 
-```
+```csharp
 new Foobar {id = "a", Baz = 4, Qux = 4}
 
 // DLR dynamic
@@ -67,14 +67,14 @@ int  result = R.Table("foobar").Get("a")["Baz"].Run<int>(conn);
 ### `Cursor<T>` support
 
 When the result of a query is a `stream` (i.e., `query → stream`), be sure to declare that the expected result as a `Cursor<T>`. The following example below shows how to expect a cursor:
-```
+```csharp
 Cursor<int> result = R.Range(1,4).Run<int>();
 ```
 *Notice* the DLR magic above, `Run<int>` returns `Cursor<int>` not `int`. Since the server's response to the query above is a `stream` it is the responsibility of the driver to return a cursor. Also note, in the example above, `Run<T>` `T` specifies the cursor item type.
 
 There is a slight performance cost to `Run<T>` since the execution context involves the DLR. As a best practice, queries that return a cursor should use the `.RunCursor<T>()` **run helper**. `.RunCursor<T>` bypasses the DLR and the execution context remains within the CLR type system to return a `Cursor<T>` just like any normal CLR method call.
 
-```
+```csharp
 Cursor<int> result = R.Range(1,4).RunCursor<int>(conn);
 
 foreach(var i in result){
@@ -107,7 +107,7 @@ The **C#** driver offers additional run helpers that bypass the **DLR** and offe
 
 Every `.Run*()` method has a `.Run*Async()` counterpart. For example:
 
-```
+```csharp
 var games = new[]
     {
         new Game {id = 2, player = "Bob", points = 15, type = "ranked"},
@@ -135,7 +135,7 @@ Additionally, in regards to `Cursor<T>.MoveNextAsync()`, the `CancellationToken`
 
 ### Poco Support
 This **C#** driver supports POCO serialization to RethinkDB via `Newtonsoft.Json`. The default serializer can be overridden by replacing the `JsonSerializer` in the `Converter.Serializer` static property.
-```
+```csharp
 RethinkDb.Driver.Net.Converter.Serializer = new JsonSerializer(/*custom*/);
 ```
 Keep in mind, however, there are native types that RethinkDB expects in a specific JSON format. Native ReQL types like **time**, **dates**, **binary data**, and **arrays** (`DateTime`, `DateTimeOffset`, `byte[]`, `IEnumerable`) need to be in a specific JSON format over-the-wire in order to perform ReQL operations on them. By default, native ReQL types are converted automatically if the default `Converter.Serializer` is used. More information about ReQL **pseudo types** can be [found here](https://rethinkdb.com/docs/data-types/).
@@ -150,7 +150,7 @@ Overriding the default `Converter.Serializer` requires including the **pseudo ty
 
 The example below shows how to insert and retrieve a `User` POCO object into and from a table:
 
-```
+```csharp
 var user = new User
            {
                Name = "Brian",
@@ -175,7 +175,7 @@ There are two ways to generate primary keys for your documents: 1) **client-side
 ###### 1. Client-side primary key generation
 For client-side key-generation, it is of particular importance to ensure the PascalCase **Id** property of a POCO object maps to a lower-case JSON `id` field. For example:
 
-```
+```csharp
 public abstract class Document
 {
     [JsonProperty("id")]
@@ -202,7 +202,7 @@ If no `id` primary field in the JSON document is specified upon insert, RethinkD
 
 For example,
 
-```
+```csharp
 public abstract class Document
 {
     //Id as string (string reference type)
@@ -232,7 +232,7 @@ When the `Person` document is retrieved via `.Get` (or some other selection meth
 
 The `RethinkDb.Driver.Extras.Dao` namespace contains classes to help build **Data/Document Access Object (DAOs)** for applications. Consider the following:
 
-```
+```csharp
 //Domain Object
 public class Person : Document<Guid>
 {
@@ -258,7 +258,7 @@ public class PersonDao : RethinkDao<Person, Guid>
 }
 ```
 And use:
-```
+```csharp
 var dao = new PersonDao(conn, "query", "test");
 
 var person = new Person
@@ -282,7 +282,7 @@ var updatedDoc = dao.SaveOrUpdate(savedDoc);
 ### JObject Support
 Additionally, **JObject** support is first class. Insert and retrieval of a **JObject** are shown below:
 
-```
+```csharp
 var user = new JObject
     {
         ["Name"] = "Brian",
@@ -309,7 +309,7 @@ The **Java** and **C#** driver allow ***format*** options when calling `.Run(con
 
 ##### Using `raw` types in C# driver
 To bypass the **C#** pseudo type conversion and leave `$reql_type$` **pseudo types** as is, simply declare your expected types as `JObject` (or `JArray` depending on your result) and specify a format option. For example, 
-```
+```csharp
 JObject result = R.Now().Run<JObject>(conn, new {time_format = "raw"});
 
 {
@@ -326,7 +326,7 @@ result["$reql_type$"].ToString().Should().Be("TIME");
 ### Anonymous Type Insert Support
 The **C#** driver supports the use of anonymous types in place of POCOs. For example, inserting an anonymous type into a table:
 
-```
+```csharp
 var user = new {
              Name = "Brian",
              Phone = "555.555.5555",
@@ -345,7 +345,7 @@ Similar to POCO support the `RethinkDb.Driver.Net.Converter.Serializer` is used 
 
 The following is only possible with **C#**
 
-```
+```csharp
 public class TopPlayer
 {
      public int PlayerId { get; set; }
@@ -378,7 +378,7 @@ result.ShouldBeEquivalentTo(new[]
 
 **Tip**: Use `nameof` in C#6 to maintain refactorable queries:
 
-```
+```csharp
 .Filter(g => g["points"].Gt(9))
 .Filter(g => g[nameof(Game.points)].Gt(9))
 ```
@@ -390,7 +390,7 @@ result.ShouldBeEquivalentTo(new[]
 ##### Synchronous Consumption
 Suppose we have the following `async` method that consumes a change feed on a `chat` table. Assume a single thread named **Thread A** enters `HandleUpdates()`:
 
-```
+```csharp
 1  public static async Task HandleUpdates()
 2  {
 3     var conn = R.Connection().Connect();
@@ -411,7 +411,7 @@ Suppose we have the following `async` method that consumes a change feed on a `c
 ##### Asynchronous Consumption
 If *asynchronous* consumption of change feed items is desired, the iteration must be driven manually as there is no `IEumerableAsync` pattern in **C#**/.NET. *Asynchronous* consumption of change feed items is achieved by using a `while` loop and `await MoveNextAsync()` as shown below:
 
-```
+```csharp
 1  public static async Task HandleUpdates()
 2  {
 3     var conn = R.Connection().Connect();
@@ -433,7 +433,7 @@ See the [Reactive Extensions](#reactive-extensions-rx-support) integration for a
 
 [**Reactive Extensions (Rx)**](https://www.nuget.org/packages/System.Reactive/) work well with this driver. Below is an example of how to subscribe to a change feed using **Rx**:
 
-```
+```csharp
 var changes = R.Db("marvel").Table("heroes")
                .Changes()
                .RunChanges<Hero>(conn);
@@ -452,7 +452,7 @@ More detailed examples can be [found here](https://github.com/bchavez/RethinkDb.
 
 The following is only possible with **C#**
 
-```
+```csharp
 //Objects inside Foobar table:
 new Foobar {id = "a", Baz = 1, Qux = 1}
 new Foobar {id = "b", Baz = 2, Qux = 2}
@@ -472,7 +472,7 @@ The compiler/run-time knows `exprA` is type `ReqlExpr`, moves right to `exprB` (
 
 The benefit of implicit conversion and operator overloads is better language integration. For example, both `Filter`s are equivalent:
 
-```
+```csharp
 .Filter(g => g[nameof(Game.points)].Gt(9))
 .Filter(g => g[nameof(Game.points)] > 9)
 ```
@@ -486,7 +486,7 @@ The following is only possible with **C#**.
 Sometimes it's useful to serialize a **ReQL expression** across an application boundary. To do so, use the `ReqlRaw` **pseudo AST type** and it's associated `ReqlRaw.ToRawString` method as shown below:
 
  
-```
+```csharp
 //Objects inside Foobar table:
 new Foobar {id = "a", Bar = 1, Qux = 1}
 new Foobar {id = "b", Bar = 2, Qux = 2}
@@ -500,7 +500,7 @@ string filterSerialized = ReqlRaw.ToRawString(filter);
 ```
 Transmit the `filterSerialized` `string` over a **network**, into **outer space**, store it in a **database**, inside a **config file**, or across **any application boundary**. Homie don't care :smiley_cat:. Bring the **ReQL expression** back to life for use in an executable query by calling `ReqlRaw.FromRawString(string)` as shown below:
 
-```
+```csharp
 var filterExpr = ReqlRaw.FromRawString(filterSerialized);
 
 var result = R.Db("MyDb").Table("Foobar").Filter(filterExpr).Run(conn);
@@ -523,7 +523,7 @@ result.Dump();
 ###### Advanced: Seralize the whole query!
 Take it a step further and serialize the whole query! Holly cow :cow: batman!
 
-```
+```csharp
 private ReqlExpr IsForbidden(ReqlExpr x)
 {
     return R.Expr(R.Array(1, 2, 3)).Contains(number => number.Eq(x));
@@ -535,7 +535,7 @@ var queryString = query.ToRawString();
 ```
 Transmit the `queryString` over a **network**, into **outer space**, store it in a **database**, inside a **config file**, or across **any applicaiton boundary**. Hydrate and bring the query back to life:
 
-```
+```csharp
 var queryAst = R.FromRawString(queryString) // So far, numbers 5 and 4
                 .Filter(x => x.Ge(5)); //And Filter Again!
 

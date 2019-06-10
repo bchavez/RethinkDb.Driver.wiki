@@ -9,14 +9,14 @@ There are two consequences to using the `.Run()` method:
 
 The use of run helpers solve both issues above. To illustrate, consider the following example:
 
-```
+```csharp
 Cursor<Change<Hero>> changeFeed = R.Db("marvel").Table("heros")
                                    .Changes().Run<Cursor<Change<Foo>>();
 ```
 
 The syntax is a bit verbose and it invokes the **DLR** via `.Run<T>()`. The above query can be written more simply (and gain a slight edge in performance) by using the `.RunChanges` helper as shown below:
 
-```
+```csharp
 var changeFeed = R.Db("marvel").Table("heroes")
                   .Changes().RunChanges<Hero>();
 ```
@@ -28,7 +28,7 @@ The full list of **Run Helpers** are outlined here:
 #### `.RunAtom`
 When the response type for a query is a `SUCCESS_ATOM` the driver is expected to return an object of `T`. Typically, queries that return `singleRowSelection` are **atom** responses.
 
-```
+```csharp
 Hero result = R.Db("marvel").Table("heros")
               .Get("iron_man")
               .Run<Hero>(conn);
@@ -42,7 +42,7 @@ var result = R.Db("marvel").Table("heros")
 
 #### `.RunWrite` for Inserts, Updates, and Deletes
 `.RunWrite()` helps with DML (data manipulation language) type of result queries. `.RunWrite()` should be used to perform inserts, updates and deletes as shown below:
-```
+```csharp
 var result = R.Db("marvel").Table("heros")
               .Insert({"name":"Iron Man"})
               .RunWrite(conn);
@@ -62,7 +62,7 @@ In the example above, `.RunWrite` returns a `result` that is a strongly typed `R
 ###### Result Assertions
 With `Result` types, assertions can be made about the result. For example:
 
-```
+```csharp
 var result = R.Db("marvel").Table("heros")
               .Insert({"name":"Iron Man"})
               .RunWrite(conn)
@@ -77,7 +77,7 @@ The example above ensures that there are 0 errors and 1 document inserted. Other
 
 When the response type for a query is a `SUCCESS_SEQUENCE` or `SUCCESS_PARTIAL` the driver is expected to return a cursor.
 
-```
+```csharp
 Cursor<Hero> all = R.Db("marvel")
                     .Table("heros")
                     .GetAll("iron_man", "hulk", "thor")
@@ -105,14 +105,14 @@ Fundamentally, `SUCCESS_SEQUENCE` is actually a fully completed `Cursor` respons
 
 Change feed declarations can be cumbersome with a `dynamic` `.Run()`. For example,
 
-```
+```csharp
 Cursor<Change<Hero>> changeFeed = R.Db("marvel").Table("heros")
                                    .Changes().Run<Cursor<Change<Foo>>();
 ```
 
 Using the `RunChanges<T>` helper reduces verbosity while type safety for `changeFeed` is preserved as `Cursor<Change<Hero>>`:
 
-```
+```csharp
 var changeFeed = R.Db("marvel").Table("heros")
                   .Changes().RunChanges<Hero>();
 ```
@@ -128,7 +128,7 @@ var changeFeed = R.Db("marvel").Table("heros")
 #### `.RunGrouping<TKey,TItem>()`
 
 Consider the following query:
-```
+```csharp
 IEnumerable<GroupedResult<string,Game>> result = 
     R.Expr(games).Group("player")
      .Run<GroupedResult<string, Game>>(conn);
@@ -140,7 +140,7 @@ foreach( var group in result )
 }
 ```
 The same query can be simplified with the `RunGrouping` helper:
-```
+```csharp
 var result = 
     R.Expr(games).Group("player")
      .RunGrouping<string, Game>(conn);

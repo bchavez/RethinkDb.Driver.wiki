@@ -16,7 +16,7 @@
 ### Download & Install
 **NuGet Package [RethinkDb.Driver.ReGrid](https://www.nuget.org/packages/RethinkDb.Driver.ReGrid/)**
 
-```
+```csharp
 Install-Package RethinkDb.Driver.ReGrid -Pre
 ```
 
@@ -37,7 +37,7 @@ The figure below illustrates the logical separation of buckets within a single `
 In **Figure 2** above, there are three logical file **Bucket** stores in the `MyFiles` **RethinkDB** *database*. It is important to note that `video.mp4` from the `fs` bucket is ***not the same file*** as `video.mp4` from the `dev` bucket. **Buckets** can be used to organize files in any way app developers see fit.
 
 To create a **Bucket** named `dev` in `MyFiles` simply:
-```
+```csharp
 var bucket = new Bucket(conn, "MyFiles", bucketName: "dev" );
 bucket.Mount(); // required before use...
 ```
@@ -74,7 +74,7 @@ A path is specified when a  **File** is *uploaded* into a **Bucket**. Multiple *
 
 ## Upload
 The following code uploads a file to a **Bucket**:
-```
+```csharp
 // Upload a file using byte[]
 var fileId = bucket.Upload("/video.mp4", videoBytes);
 
@@ -92,7 +92,7 @@ using( var uploadStream = bucket.OpenUploadStream("/video.mp4") )
 ### `UploadOptions`
 `UploadOptions` can be specified to control the `ChunkSizeBytes`. This value controls the size of the document chunks stored in the **RethinkDB**. Optionally, additional variable `Metadata` can also be stored along with the uploaded file.
 
-```
+```csharp
 var opts = new UploadOptions();
 
 opts.SetMetadata(new
@@ -112,7 +112,7 @@ fileInfo.Metadata["UserId"].Value<string>().Should().Be("123");
 
 
 ## Download
-```
+```csharp
 // Downloads to a byte[]
 var bytes = bucket.DownloadAsBytesByName("/video.mp4");
 
@@ -126,7 +126,7 @@ Caution using `DownloadAsBytes` as it returns a `byte[]` with `int.MaxValue` as 
 ### Seekable Download Streams
 **ReGrid** supports starting downloads at an offset by seeking into part of a large file.
 
-```
+```csharp
 var opts = new DownloadOptions {Seekable = true};
 
 using( var stream = bucket.OpenDownloadStream("/video.mp4", options: opts) )
@@ -139,7 +139,7 @@ using( var stream = bucket.OpenDownloadStream("/video.mp4", options: opts) )
 
 ## Delete
 By default, **ReGrid** will ***Soft*** delete files. Below shows a few examples of how to delete a file in **ReGrid**:
-```
+```csharp
 var file = bucket.GetFileInfoByName(testfile);
 
 // Soft delete
