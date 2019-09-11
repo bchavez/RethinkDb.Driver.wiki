@@ -17,7 +17,7 @@
 **NuGet Package [RethinkDb.Driver.ReGrid](https://www.nuget.org/packages/RethinkDb.Driver.ReGrid/)**
 
 ```powershell
-Install-Package RethinkDb.Driver.ReGrid -Pre
+Install-Package RethinkDb.Driver.ReGrid
 ```
 
 ## Buckets
